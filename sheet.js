@@ -78,7 +78,7 @@
   function correctText(q) {
     if (q.type === "choice") return q.lettersOnly ? LET[q.a] : LET[q.a] + ". " + q.opts[q.a];
     if (q.type === "sent") return "Câu có dùng từ " + (Array.isArray(q.a) ? q.a[0] : q.a) + " (viết tự do, từ 6 chữ trở lên)";
-    if (q.type === "order") return q.a;
+    if (q.type === "order") return Array.isArray(q.a) ? q.a[0] : q.a;
     if (q.fields) return q.fields.map(function (f) { return f.a[0]; }).join("  →  ");
     if (q.type === "multi") return "Cần ít nhất " + q.min + " từ, ví dụ: " + q.valid.join("、");
     return q.show || (Array.isArray(q.a) ? q.a[0] : q.a);
@@ -133,7 +133,7 @@
     if (q.type === "trans") return tDiff(v || "", q.a).r >= 0.9;
     if (!isDone(q, v)) return false;
     if (q.type === "choice") return v === q.a;
-    if (q.type === "order") return norm(v.map(function (k) { return q.pool.filter(function (p) { return p.k === k; })[0].w; }).join("")) === norm(q.a);
+    if (q.type === "order") { var ov = norm(v.map(function (k) { return q.pool.filter(function (p) { return p.k === k; })[0].w; }).join("")); return (Array.isArray(q.a) ? q.a : [q.a]).some(function (a) { return norm(a) === ov; }); }
     if (q.type === "multi") return multiCount(q, v) >= q.min;
     if (q.fields) return q.fields.every(function (f, i) { return f.a.some(function (a) { return okAns(a, v[i], f.pre || q.pre); }); });
     PREQ = q.pre ? norm(q.q) : "";
@@ -205,7 +205,7 @@
     sheet.parts.forEach(function (p, pi) {
       p.items.forEach(function (it) {
         n++;
-        var c = it.sent ? "Câu có từ " + (Array.isArray(it.a) ? it.a[0] : it.a) : it.opts ? (it.opts.every(function (o, j) { return o === LET[j]; }) ? LET[it.a] : LET[it.a] + ". " + it.opts[it.a]) : it.w ? it.a : it.fields ? it.fields.map(function (f) { return f.a[0]; }).join(" → ") : it.valid ? "Cần ít nhất " + it.min + " từ: " + it.valid.join("、") : (it.show || (Array.isArray(it.a) ? it.a[0] : it.a));
+        var c = it.sent ? "Câu có từ " + (Array.isArray(it.a) ? it.a[0] : it.a) : it.opts ? (it.opts.every(function (o, j) { return o === LET[j]; }) ? LET[it.a] : LET[it.a] + ". " + it.opts[it.a]) : it.w ? (Array.isArray(it.a) ? it.a[0] : it.a) : it.fields ? it.fields.map(function (f) { return f.a[0]; }).join(" → ") : it.valid ? "Cần ít nhất " + it.min + " từ: " + it.valid.join("、") : (it.show || (Array.isArray(it.a) ? it.a[0] : it.a));
         out.push({ n: n, part: p.title, q: it.q || it.word || (it.w ? it.w.join(" / ") : "") || it.vi || "", correct: c });
       });
     });
