@@ -16437,5 +16437,2048 @@ window.HD_TB = {
     ]
    }
   ]
+ },
+ "3-11": {
+  "zh": "看来我没办法解决这个问题",
+  "py": "Kànlái wǒ méi bànfǎ jiějué zhège wèntí",
+  "vi": "Xem ra em không thể giải quyết vấn đề này",
+  "texts": [
+   {
+    "title": "课文一",
+    "scene": {
+     "zh": "在办公室里，王一雪跟杨同乐在讨论工作。",
+     "py": "Zài bàngōngshì li, Wáng Yīxuě gēn Yáng Tónglè zài tǎolùn gōngzuò.",
+     "vi": "Trong văn phòng, Vương Nhất Tuyết và Dương Đồng Lạc đang bàn công việc."
+    },
+    "img": "img/tb/3-11-1.jpg",
+    "audio": "audio/tb/3-11-1.mp3",
+    "words": [
+     0,
+     9
+    ],
+    "lines": [
+     {
+      "who": "王一雪",
+      "zh": "会议下午几点开始？",
+      "py": "Huìyì xiàwǔ jǐ diǎn kāishǐ?",
+      "vi": "Cuộc họp chiều mấy giờ bắt đầu?"
+     },
+     {
+      "who": "杨同乐",
+      "zh": "今天下午经理不在，不开会了。",
+      "py": "Jīntiān xiàwǔ jīnglǐ bú zài, bù kāihuì le.",
+      "vi": "Chiều nay giám đốc không có mặt, không họp nữa."
+     },
+     {
+      "who": "王一雪",
+      "zh": "那什么时候开会？",
+      "py": "Nà shénme shíhou kāihuì?",
+      "vi": "Vậy khi nào họp?"
+     },
+     {
+      "who": "杨同乐",
+      "zh": "后天上午十点，会议地点换到第一会议室。我正要给大家发邮件。",
+      "py": "Hòutiān shàngwǔ shí diǎn, huìyì dìdiǎn huàndào dì-yī huìyìshì. Wǒ zhèng yào gěi dàjiā fā yóujiàn.",
+      "vi": "Mười giờ sáng ngày kia, địa điểm họp đổi sang phòng họp số một. Em đang định gửi email cho mọi người."
+     },
+     {
+      "who": "王一雪",
+      "zh": "开会的时候，我们用会议室的电脑还是自己的笔记本电脑？",
+      "py": "Kāihuì de shíhou, wǒmen yòng huìyìshì de diànnǎo háishi zìjǐ de bǐjìběn diànnǎo?",
+      "vi": "Lúc họp, mình dùng máy tính phòng họp hay laptop của mình?"
+     },
+     {
+      "who": "杨同乐",
+      "zh": "会议室的电脑或者自己的电脑都可以。",
+      "py": "Huìyìshì de diànnǎo huòzhě zìjǐ de diànnǎo dōu kěyǐ.",
+      "vi": "Máy phòng họp hoặc máy của mình đều được."
+     },
+     {
+      "who": "王一雪",
+      "zh": "那到时候咱们早点儿过去，你帮我把电脑接好吧。",
+      "py": "Nà dào shíhou zánmen zǎo diǎnr guòqu, nǐ bāng wǒ bǎ diànnǎo jiēhǎo ba.",
+      "vi": "Vậy đến lúc đó mình qua sớm một chút, em giúp chị nối máy tính nhé."
+     }
+    ],
+    "qs": [
+     [
+      "今天为什么不开会了？",
+      "因为今天下午经理不在。",
+      "Vì chiều nay giám đốc không có mặt."
+     ],
+     [
+      "会议换到了什么时间和地点？",
+      "后天上午十点，第一会议室。",
+      "Mười giờ sáng ngày kia, phòng họp số một."
+     ],
+     [
+      "王一雪需要杨同乐帮忙做什么？",
+      "帮她把电脑接好。",
+      "Giúp cô ấy nối máy tính."
+     ]
+    ]
+   },
+   {
+    "title": "课文二",
+    "scene": {
+     "zh": "在会议室，王一雪跟杨同乐在做会前准备。",
+     "py": "Zài huìyìshì, Wáng Yīxuě gēn Yáng Tónglè zài zuò huì qián zhǔnbèi.",
+     "vi": "Ở phòng họp, Vương Nhất Tuyết và Dương Đồng Lạc đang chuẩn bị trước cuộc họp."
+    },
+    "img": "img/tb/3-11-2.jpg",
+    "audio": "audio/tb/3-11-2.mp3",
+    "words": [
+     9,
+     15
+    ],
+    "lines": [
+     {
+      "who": "王一雪",
+      "zh": "电脑接好了吗？",
+      "py": "Diànnǎo jiēhǎo le ma?",
+      "vi": "Máy tính nối xong chưa?"
+     },
+     {
+      "who": "杨同乐",
+      "zh": "已经接好了，您开机看看有没有问题。",
+      "py": "Yǐjīng jiēhǎo le, nín kāijī kànkan yǒu méiyǒu wèntí.",
+      "vi": "Nối xong rồi, chị bật máy xem có vấn đề gì không."
+     },
+     {
+      "who": "王一雪",
+      "zh": "现在什么都看不见。",
+      "py": "Xiànzài shénme dōu kàn bu jiàn.",
+      "vi": "Bây giờ chẳng thấy gì cả."
+     },
+     {
+      "who": "杨同乐",
+      "zh": "我检查一下哪里出问题了……您再试一下。",
+      "py": "Wǒ jiǎnchá yíxià nǎli chū wèntí le…… Nín zài shì yíxià.",
+      "vi": "Để em kiểm tra xem chỗ nào có vấn đề… Chị thử lại xem."
+     },
+     {
+      "who": "王一雪",
+      "zh": "看见了，但是听不见声音。",
+      "py": "Kànjiàn le, dànshì tīng bu jiàn shēngyīn.",
+      "vi": "Thấy rồi, nhưng không nghe thấy tiếng."
+     },
+     {
+      "who": "杨同乐",
+      "zh": "现在呢？",
+      "py": "Xiànzài ne?",
+      "vi": "Bây giờ thì sao?"
+     },
+     {
+      "who": "王一雪",
+      "zh": "听得见声音，但是声音有点儿小，听不清楚。",
+      "py": "Tīng de jiàn shēngyīn, dànshì shēngyīn yǒudiǎnr xiǎo, tīng bu qīngchu.",
+      "vi": "Nghe được tiếng rồi, nhưng tiếng hơi nhỏ, nghe không rõ."
+     },
+     {
+      "who": "杨同乐",
+      "zh": "看来我没办法解决这个问题，只能找别人来帮帮忙了。",
+      "py": "Kànlái wǒ méi bànfǎ jiějué zhège wèntí, zhǐ néng zhǎo biérén lái bāngbang máng le.",
+      "vi": "Xem ra em không giải quyết được vấn đề này, chỉ có thể nhờ người khác đến giúp thôi."
+     }
+    ],
+    "qs": [
+     [
+      "开机以后，电脑有什么问题？",
+      "什么都看不见。",
+      "Chẳng thấy gì cả."
+     ],
+     [
+      "杨同乐检查以后，电脑怎么样了？",
+      "看得见了，但是听不见声音。",
+      "Thấy được rồi, nhưng không nghe thấy tiếng."
+     ],
+     [
+      "听见声音以后，又出现了什么问题？",
+      "声音有点儿小，听不清楚。",
+      "Tiếng hơi nhỏ, nghe không rõ."
+     ]
+    ]
+   },
+   {
+    "title": "课文三",
+    "scene": {
+     "zh": "在办公室里，王一雪跟杨同乐在聊天儿。",
+     "py": "Zài bàngōngshì li, Wáng Yīxuě gēn Yáng Tónglè zài liáotiānr.",
+     "vi": "Trong văn phòng, Vương Nhất Tuyết và Dương Đồng Lạc đang trò chuyện."
+    },
+    "img": "img/tb/3-11-3.jpg",
+    "audio": "audio/tb/3-11-3.mp3",
+    "words": [
+     15,
+     20
+    ],
+    "lines": [
+     {
+      "who": "王一雪",
+      "zh": "同乐，你看见老张了吗？",
+      "py": "Tónglè, nǐ kànjiàn Lǎo Zhāng le ma?",
+      "vi": "Đồng Lạc, em có thấy anh Trương không?"
+     },
+     {
+      "who": "杨同乐",
+      "zh": "老张没来。他说家里有点儿事，所以请假了。",
+      "py": "Lǎo Zhāng méi lái. Tā shuō jiā li yǒu diǎnr shì, suǒyǐ qǐngjià le.",
+      "vi": "Anh Trương không đến. Anh ấy nói nhà có chút việc nên xin nghỉ rồi."
+     },
+     {
+      "who": "王一雪",
+      "zh": "好几个同事都休假了，开会前这么多工作我怕干不完。",
+      "py": "Hǎo jǐ ge tóngshì dōu xiūjià le, kāihuì qián zhème duō gōngzuò wǒ pà gàn bu wán.",
+      "vi": "Mấy đồng nghiệp đều nghỉ phép, trước buổi họp nhiều việc thế này chị sợ làm không xong."
+     },
+     {
+      "who": "杨同乐",
+      "zh": "十二点多了，咱们先去吃饭吧。吃完饭，我跟您一起把这些工作做完。",
+      "py": "Shí'èr diǎn duō le, zánmen xiān qù chī fàn ba. Chīwán fàn, wǒ gēn nín yìqǐ bǎ zhèxiē gōngzuò zuòwán.",
+      "vi": "Hơn mười hai giờ rồi, mình đi ăn trước đã. Ăn xong em cùng chị làm xong mấy việc này."
+     },
+     {
+      "who": "王一雪",
+      "zh": "你先去吃，我想再干一会儿。明天开会前要发到公司的邮箱里。",
+      "py": "Nǐ xiān qù chī, wǒ xiǎng zài gàn yíhuìr. Míngtiān kāihuì qián yào fādào gōngsī de yóuxiāng li.",
+      "vi": "Em đi ăn trước đi, chị muốn làm thêm một lúc. Trước cuộc họp ngày mai phải gửi vào hộp thư công ty."
+     },
+     {
+      "who": "杨同乐",
+      "zh": "您没看到邮件吗？经理还没回来呢，下周才能开会。",
+      "py": "Nín méi kàndào yóujiàn ma? Jīnglǐ hái méi huílai ne, xià zhōu cái néng kāihuì.",
+      "vi": "Chị chưa xem email à? Giám đốc vẫn chưa về, tuần sau mới họp được."
+     },
+     {
+      "who": "王一雪",
+      "zh": "那不着急了。走，吃饭去。",
+      "py": "Nà bù zháojí le. Zǒu, chī fàn qù.",
+      "vi": "Vậy không vội nữa. Đi, đi ăn thôi."
+     }
+    ],
+    "qs": [
+     [
+      "老张今天为什么没来上班？",
+      "因为他家里有点儿事，所以请假了。",
+      "Vì nhà anh ấy có chút việc nên xin nghỉ."
+     ],
+     [
+      "王一雪为什么没时间吃饭？",
+      "因为好几个同事都休假了，开会前工作很多，她怕干不完。",
+      "Vì mấy đồng nghiệp nghỉ phép, trước buổi họp nhiều việc, cô ấy sợ làm không xong."
+     ],
+     [
+      "明天公司开会吗？",
+      "不开，经理还没回来，下周才能开会。",
+      "Không, giám đốc chưa về, tuần sau mới họp."
+     ]
+    ]
+   },
+   {
+    "title": "课文四",
+    "scene": {
+     "zh": "在家里，王一雪在写日记。",
+     "py": "Zài jiā li, Wáng Yīxuě zài xiě rìjì.",
+     "vi": "Ở nhà, Vương Nhất Tuyết đang viết nhật ký."
+    },
+    "img": "img/tb/3-11-4.jpg",
+    "audio": "audio/tb/3-11-4.mp3",
+    "words": [
+     20,
+     27
+    ],
+    "prose": true,
+    "lines": [
+     {
+      "who": "",
+      "zh": "前几天，上海的同事来北京了。",
+      "py": "Qián jǐ tiān, Shànghǎi de tóngshì lái Běijīng le.",
+      "vi": "Mấy hôm trước, đồng nghiệp ở Thượng Hải đến Bắc Kinh."
+     },
+     {
+      "who": "",
+      "zh": "一起吃饭时，他们跟我说最近有不少同事去上海工作了，问我愿意不愿意也去上海。",
+      "py": "Yìqǐ chī fàn shí, tāmen gēn wǒ shuō zuìjìn yǒu bù shǎo tóngshì qù Shànghǎi gōngzuò le, wèn wǒ yuànyì bu yuànyì yě qù Shànghǎi.",
+      "vi": "Lúc cùng ăn cơm, họ kể dạo này có khá nhiều đồng nghiệp đã sang Thượng Hải làm việc, hỏi tôi có sẵn lòng sang Thượng Hải không."
+     },
+     {
+      "who": "",
+      "zh": "我是这样想的：现在丈夫和孩子都在北京，刘明的工作很忙，小雪和小明也还小，我去别的城市工作就要离开他们。",
+      "py": "Wǒ shì zhèyàng xiǎng de: xiànzài zhàngfu hé háizi dōu zài Běijīng, Liú Míng de gōngzuò hěn máng, Xiǎoxuě hé Xiǎomíng yě hái xiǎo, wǒ qù biéde chéngshì gōngzuò jiù yào líkāi tāmen.",
+      "vi": "Tôi nghĩ thế này: bây giờ chồng và con đều ở Bắc Kinh, công việc của Lưu Minh rất bận, Tiểu Tuyết và Tiểu Minh còn nhỏ, tôi đi thành phố khác làm việc thì phải rời xa họ."
+     },
+     {
+      "who": "",
+      "zh": "虽然去上海可能会有更好的机会，但是对我来说，生活也很重要，我不愿意为工作或学习离开家人。",
+      "py": "Suīrán qù Shànghǎi kěnéng huì yǒu gèng hǎo de jīhuì, dànshì duì wǒ lái shuō, shēnghuó yě hěn zhòngyào, wǒ bú yuànyì wèi gōngzuò huò xuéxí líkāi jiārén.",
+      "vi": "Tuy sang Thượng Hải có thể có cơ hội tốt hơn, nhưng với tôi, cuộc sống cũng rất quan trọng, tôi không muốn vì công việc hay học tập mà rời xa gia đình."
+     }
+    ],
+    "qs": [
+     [
+      "上海的同事告诉王一雪什么了？",
+      "最近有不少同事去上海工作了，问她愿意不愿意也去上海。",
+      "Dạo này nhiều đồng nghiệp đã sang Thượng Hải làm, hỏi cô ấy có muốn sang không."
+     ],
+     [
+      "王一雪觉得去上海工作有什么好处？",
+      "可能会有更好的机会。",
+      "Có thể có cơ hội tốt hơn."
+     ],
+     [
+      "对王一雪来说，工作和生活哪个更重要？",
+      "生活也很重要，她不愿意为工作离开家人。",
+      "Cuộc sống cũng rất quan trọng, cô ấy không muốn vì công việc mà rời xa gia đình."
+     ]
+    ]
+   }
+  ],
+  "words": [
+   {
+    "w": "会议",
+    "py": "huìyì",
+    "mean": "cuộc họp, hội nghị (danh từ)",
+    "lines": [
+     "Danh từ, trang trọng. Muốn nói hành động “họp” thì dùng 开会. Phòng họp: 会议室.",
+     "会议室 huìyìshì - phòng họp｜开会 kāihuì - họp",
+     "明天的会议很重要，大家别迟到。"
+    ]
+   },
+   {
+    "w": "经理",
+    "py": "jīnglǐ",
+    "mean": "giám đốc, quản lý (danh từ)",
+    "lines": [
+     "Người phụ trách một bộ phận / công ty. Gọi kèm họ: 王经理. Tổng giám đốc: 总经理.",
+     "总经理 zǒng jīnglǐ - tổng giám đốc｜王经理 Wáng jīnglǐ",
+     "王经理对我们都很热情，有问题就可以问他。"
+    ]
+   },
+   {
+    "w": "开会",
+    "py": "kāihuì",
+    "mean": "họp (động từ ly hợp)",
+    "lines": [
+     "Từ ly hợp: 开了两个小时会、开完会. Không mang tân ngữ: 开会议 (✗).",
+     "开完会 kāi wán huì - họp xong｜开了一个小时会",
+     "我们开了两个小时会，大家都累坏了。"
+    ]
+   },
+   {
+    "w": "后天",
+    "py": "hòutiān",
+    "mean": "ngày kia (danh từ)",
+    "lines": [
+     "Dãy ngày: 前天 - 昨天 - 今天 - 明天 - 后天.",
+     "前天 qiántiān - hôm kia｜后年 hòunián - năm sau nữa",
+     "后天就要考试了，我得好好复习一下。"
+    ]
+   },
+   {
+    "w": "地点",
+    "py": "dìdiǎn",
+    "mean": "địa điểm (danh từ)",
+    "lines": [
+     "Nơi cụ thể diễn ra một việc, hay đi với 时间: 时间和地点. Trang trọng hơn 地方 (dìfang, nơi, chỗ).",
+     "时间和地点 shíjiān hé dìdiǎn｜地方 dìfang - nơi, chỗ",
+     "会议的时间和地点，我已经告诉大家了。"
+    ]
+   },
+   {
+    "w": "室",
+    "py": "shì",
+    "mean": "phòng (danh từ)",
+    "lines": [
+     "Không đứng một mình, chỉ dùng trong từ ghép: 会议室、教室、办公室. Đếm phòng ở nhà thì dùng 房间.",
+     "会议室 huìyìshì｜教室 jiàoshì｜办公室 bàngōngshì",
+     "第二会议室在三楼，电梯旁边。"
+    ]
+   },
+   {
+    "w": "发",
+    "py": "fā",
+    "mean": "gửi (động từ)",
+    "lines": [
+     "Gửi tin nhắn, email, ảnh qua mạng: 发邮件、发照片、发给 + người. 发 còn có nghĩa “phát ra, bị” trong từ ghép: 发烧.",
+     "发邮件 fā yóujiàn｜发给 fā gěi - gửi cho｜发烧 fāshāo",
+     "我把昨天拍的照片都发给你了，你看看吧。"
+    ]
+   },
+   {
+    "w": "笔记本（电脑）",
+    "py": "bǐjìběn (diànnǎo)",
+    "mean": "máy tính xách tay (danh từ)",
+    "lines": [
+     "笔记本 có hai nghĩa - Nghĩa 1: quyển vở ghi chép :",
+     "老师讲的重要句子，我都记在笔记本上了。",
+     "Nghĩa 2: máy tính xách tay; nói đủ là 笔记本电脑, khẩu ngữ hay gọi tắt 笔记本.",
+     "电脑 diànnǎo - máy tính｜手机 shǒujī - điện thoại",
+     "我的笔记本电脑坏了，今天得用手机写邮件。"
+    ]
+   },
+   {
+    "w": "或者",
+    "py": "huòzhě",
+    "mean": "hoặc, hoặc là (liên từ)",
+    "lines": [
+     "Nối các khả năng trong câu TRẦN THUẬT, ý là chọn cái nào cũng được. Câu hỏi lựa chọn phải dùng 还是.",
+     "还是 háishi - hay là (câu hỏi)｜或 huò",
+     "你可以星期六或者星期天来我家玩儿。"
+    ]
+   },
+   {
+    "w": "声音",
+    "py": "shēngyīn",
+    "mean": "âm thanh, tiếng (danh từ)",
+    "lines": [
+     "Tiếng người, tiếng vật nói chung. Đi với 大 / 小: 声音太小. Tiếng nói = 说话的声音.",
+     "声音大 shēngyīn dà｜小声 xiǎo shēng - nói nhỏ",
+     "你说话的声音太小了，后面的同学听不清楚。"
+    ]
+   },
+   {
+    "w": "看来",
+    "py": "kànlái",
+    "mean": "xem ra, có vẻ như (động từ)",
+    "lines": [
+     "Dựa vào điều thấy / biết được mà đưa ra kết luận, suy đoán. Đứng đầu vế câu.",
+     "看上去 kàn shàngqu｜好像 hǎoxiàng",
+     "他还没到，看来路上车很多。"
+    ]
+   },
+   {
+    "w": "办法",
+    "py": "bànfǎ",
+    "mean": "biện pháp, cách (danh từ)",
+    "lines": [
+     "Cách để GIẢI QUYẾT một khó khăn: 想办法 (nghĩ cách), 有办法. Khác 方法 là cách làm, phương pháp có hệ thống.",
+     "你有什么好办法吗？我的电脑开不了机了。",
+     "没办法 - hết cách, đành chịu: thường đứng giữa câu, vế sau nói việc đành phải làm.",
+     "想办法 xiǎng bànfǎ - nghĩ cách｜没办法 méi bànfǎ - hết cách｜方法 fāngfǎ",
+     "下大雨了，没办法，我们今天不去爬山了。"
+    ]
+   },
+   {
+    "w": "解决",
+    "py": "jiějué",
+    "mean": "giải quyết (động từ)",
+    "lines": [
+     "Tân ngữ thường là 问题 / 事情. Hay đi với bổ ngữ: 解决好、解决不了.",
+     "解决问题 jiějué wèntí｜解决不了 jiějué bù liǎo - không giải quyết nổi",
+     "这个问题有点儿难，我们一起想办法解决吧。"
+    ]
+   },
+   {
+    "w": "只能",
+    "py": "zhǐ néng",
+    "mean": "chỉ có thể",
+    "lines": [
+     "只 (chỉ) + 能 (có thể): không còn lựa chọn nào khác. Gần nghĩa 只好 (đành phải).",
+     "只好 zhǐhǎo - đành phải｜不能 bù néng - không thể",
+     "已经没有地铁了，我们只能打车回去。"
+    ]
+   },
+   {
+    "w": "别人",
+    "py": "biérén",
+    "mean": "người khác (đại từ)",
+    "lines": [
+     "Chỉ người ngoài mình (hoặc ngoài người đang nói tới). Đứng một mình làm chủ ngữ / tân ngữ: 帮助别人. Khác 别的 phải có danh từ đi sau: 别的人.",
+     "别的 biéde｜别人的 biérén de - của người khác",
+     "这是别人的笔记本，不是我的，你别拿走。"
+    ]
+   },
+   {
+    "w": "请假",
+    "py": "qǐngjià",
+    "mean": "xin nghỉ phép (động từ ly hợp)",
+    "lines": [
+     "Xin phép người khác (thầy, sếp) để nghỉ: 跟 / 向 + người + 请假. Ly hợp: 请了两天假.",
+     "请了两天假 qǐng le liǎng tiān jià｜跟经理请假 gēn jīnglǐ qǐngjià",
+     "我感冒了，跟经理请了两天假。"
+    ]
+   },
+   {
+    "w": "同事",
+    "py": "tóngshì",
+    "mean": "đồng nghiệp (danh từ)",
+    "lines": [
+     "Người làm cùng cơ quan. 同 = cùng: 同学 (bạn học), 同事 (đồng nghiệp).",
+     "同学 tóngxué - bạn học｜老同事 lǎo tóngshì - đồng nghiệp cũ",
+     "他是我的同事，我们在一个办公室工作。"
+    ]
+   },
+   {
+    "w": "休假",
+    "py": "xiūjià",
+    "mean": "nghỉ phép (động từ)",
+    "lines": [
+     "Nghỉ theo chế độ, nghỉ dài ngày của người đi làm. So sánh: 请假 = xin phép nghỉ (thường ngắn, có lý do); 放假 = trường học / cả nước được nghỉ.",
+     "请假 qǐngjià｜放假 fàngjià - được nghỉ (lễ, hè)｜假期 jiàqī",
+     "经理下个星期休假，要去海边住几天。"
+    ]
+   },
+   {
+    "w": "怕",
+    "py": "pà",
+    "mean": "sợ (động từ)",
+    "lines": [
+     "Nghĩa 1 - sợ người / vật / việc gì: 怕狗、怕冷、怕热.",
+     "我妹妹很怕狗，看见狗就跑。",
+     "Nghĩa 2 - 怕 + một câu: lo rằng, e rằng (điều không tốt sẽ xảy ra).",
+     "怕冷 pà lěng - sợ lạnh｜不怕 bú pà - không sợ｜担心 dānxīn",
+     "我怕明天下雨，所以今天就把衣服洗了。"
+    ]
+   },
+   {
+    "w": "邮箱",
+    "py": "yóuxiāng",
+    "mean": "hộp thư điện tử (danh từ)",
+    "lines": [
+     "Địa chỉ / hộp thư email. 邮件 là bức thư, 邮箱 là nơi nhận thư.",
+     "邮件 yóujiàn｜发到邮箱 fā dào yóuxiāng - gửi vào hộp thư",
+     "我的邮箱里有好几封新邮件，还没看呢。"
+    ]
+   },
+   {
+    "w": "愿意",
+    "py": "yuànyì",
+    "mean": "sẵn lòng, bằng lòng (động từ năng nguyện)",
+    "lines": [
+     "愿意 + động từ: đồng ý, sẵn lòng làm (dù có thể không thích lắm). Khác 想 (muốn) là tự mình muốn. Có thể trả lời một mình: 我愿意.",
+     "不愿意 bú yuànyì｜愿意不愿意 - có sẵn lòng không｜想 xiǎng - muốn",
+     "他不愿意一个人去，想让我跟他一起去。"
+    ]
+   },
+   {
+    "w": "城市",
+    "py": "chéngshì",
+    "mean": "thành phố (danh từ)",
+    "lines": [
+     "Khác 农村 (nóngcūn, nông thôn). Thành phố lớn: 大城市.",
+     "大城市 dà chéngshì｜城市生活 chéngshì shēnghuó",
+     "我很喜欢这个城市，这里的人都很热情。"
+    ]
+   },
+   {
+    "w": "离开",
+    "py": "líkāi",
+    "mean": "rời khỏi (động từ)",
+    "lines": [
+     "离开 + nơi chốn / người. Khác 离 (cách): 离家很近 là khoảng cách.",
+     "离开家 líkāi jiā｜离 lí - cách (khoảng cách)",
+     "他十八岁就离开了家，一个人去北京上大学。"
+    ]
+   },
+   {
+    "w": "机会",
+    "py": "jīhuì",
+    "mean": "cơ hội (danh từ)",
+    "lines": [
+     "有机会 (có dịp), 好机会. Câu quen: 如果有机会…… = nếu có dịp thì…",
+     "有机会 yǒu jīhuì｜好机会 hǎo jīhuì｜没有机会 méiyǒu jīhuì",
+     "如果有机会，我想去上海看看。"
+    ]
+   },
+   {
+    "w": "生活",
+    "py": "shēnghuó",
+    "mean": "cuộc sống (danh từ) / sinh sống (động từ)",
+    "lines": [
+     "Danh từ - cuộc sống, sinh hoạt: 生活习惯、城市生活.",
+     "来中国以后，我的生活越来越忙了。",
+     "Động từ - sống, sinh sống ở đâu: 在 + nơi chốn + 生活.",
+     "生活习惯 shēnghuó xíguàn｜在北京生活 zài Běijīng shēnghuó",
+     "他在上海生活了十年，已经习惯那里的天气了。"
+    ]
+   },
+   {
+    "w": "为",
+    "py": "wèi",
+    "mean": "vì, cho (giới từ)",
+    "lines": [
+     "Nghĩa 1 - cho, vì (người được hưởng): 为 + người + làm gì.",
+     "妈妈为我做了很多好吃的菜。",
+     "Nghĩa 2 - vì (nguyên nhân của cảm xúc): 为……高兴 / 担心 / 难过. Khác 为了 chỉ mục đích.",
+     "为了 wèile｜为……高兴 wèi… gāoxìng - mừng cho…",
+     "听说他找到了好工作，大家都为他高兴。"
+    ]
+   },
+   {
+    "w": "或",
+    "py": "huò",
+    "mean": "hoặc, hoặc là (liên từ)",
+    "lines": [
+     "= 或者 nhưng ngắn gọn, mang tính văn viết, hay nối hai từ ngắn: 工作或学习、今天或明天.",
+     "或者 huòzhě",
+     "你可以用邮件或电话告诉我。"
+    ]
+   }
+  ],
+  "grammar": [
+   {
+    "title": "“还是” 和 “或者”",
+    "sub": "Hay là (câu hỏi lựa chọn) / hoặc là (câu trần thuật)",
+    "intro": "还是 và 或者 đều dịch là “hay / hoặc”, nhưng dùng khác nhau. 还是 dùng trong CÂU HỎI LỰA CHỌN: đưa ra hai hay nhiều khả năng để người nghe chọn một. 或者 dùng trong CÂU TRẦN THUẬT: nêu các khả năng, cái nào cũng được.",
+    "formula": [
+     "A",
+     "还是 / 或者",
+     "B"
+    ],
+    "keys": [
+     1
+    ],
+    "uses": [
+     [
+      "还是 · câu hỏi lựa chọn",
+      "A 还是 B？ Cuối câu KHÔNG có 吗.",
+      "你喝茶还是喝咖啡？"
+     ],
+     [
+      "或者 · câu trần thuật",
+      "A 或者 B (都可以 / 都行).",
+      "星期六或者星期天都可以，你选吧。"
+     ],
+     [
+      "Câu hỏi có / không (cuối câu có 吗) dùng 或者 được",
+      "Vì câu hỏi không bắt chọn.",
+      "你明天或者后天有时间吗？"
+     ],
+     [
+      "Câu trần thuật chứa một câu hỏi bên trong: vẫn dùng 还是",
+      "Hay đứng sau 不知道、没想好、问.",
+      "我不知道他今天来还是明天来。"
+     ]
+    ],
+    "compare": [
+     [
+      "你喝茶还是喝咖啡？",
+      "hỏi, bắt chọn một"
+     ],
+     [
+      "喝茶或者喝咖啡都可以。",
+      "trần thuật, cái nào cũng được"
+     ],
+     [
+      "还是……吧",
+      "phó từ: tốt hơn là — 外面太冷了，你还是别出去了。"
+     ],
+     [
+      "还是 = vẫn",
+      "phó từ: 老师讲了两遍，他还是不明白。"
+     ]
+    ],
+    "notes": [
+     [
+      "Có 还是 thì bỏ 吗:",
+      "你喝茶还是咖啡吗？",
+      "✗ → 你喝茶还是咖啡？ ✓"
+     ],
+     [
+      "Không dùng 或者 để hỏi lựa chọn:",
+      "你喝茶或者咖啡？",
+      "✗ → 你喝茶还是咖啡？ ✓"
+     ]
+    ],
+    "ex": [
+     {
+      "zh": "你喝茶还是喝咖啡？",
+      "py": "Nǐ hē chá háishi hē kāfēi?",
+      "vi": "Bạn uống trà hay uống cà phê?"
+     },
+     {
+      "zh": "你是坐地铁来的还是打车来的？",
+      "py": "Nǐ shì zuò dìtiě lái de háishi dǎchē lái de?",
+      "vi": "Bạn đến bằng tàu điện ngầm hay bằng taxi?"
+     },
+     {
+      "zh": "星期六或者星期天都可以，你选吧。",
+      "py": "Xīngqīliù huòzhě xīngqītiān dōu kěyǐ, nǐ xuǎn ba.",
+      "vi": "Thứ Bảy hoặc Chủ nhật đều được, bạn chọn đi."
+     },
+     {
+      "zh": "我一般坐地铁或者骑车去公司。",
+      "py": "Wǒ yìbān zuò dìtiě huòzhě qí chē qù gōngsī.",
+      "vi": "Tôi thường đi tàu điện ngầm hoặc đạp xe đến công ty."
+     },
+     {
+      "zh": "我还没想好去北京还是去上海。",
+      "py": "Wǒ hái méi xiǎnghǎo qù Běijīng háishi qù Shànghǎi.",
+      "vi": "Tôi vẫn chưa nghĩ kỹ là đi Bắc Kinh hay đi Thượng Hải."
+     }
+    ],
+    "tasks": [
+     {
+      "t": "choice",
+      "q": "你想坐飞机去 ____ 坐高铁去？",
+      "opts": [
+       "还是",
+       "或者"
+      ],
+      "a": 0,
+      "exp": "Câu hỏi lựa chọn → 还是."
+     },
+     {
+      "t": "choice",
+      "q": "星期天我一般在家看书 ____ 出去跑步。",
+      "opts": [
+       "还是",
+       "或者"
+      ],
+      "a": 1,
+      "exp": "Câu trần thuật → 或者."
+     },
+     {
+      "t": "choice",
+      "q": "我还没决定买黑色的 ____ 白色的。",
+      "opts": [
+       "还是",
+       "或者"
+      ],
+      "a": 0,
+      "exp": "Trần thuật chứa câu hỏi bên trong (没决定) → 还是."
+     },
+     {
+      "t": "choice",
+      "q": "你用我的电脑 ____ 他的电脑都可以。",
+      "opts": [
+       "还是",
+       "或者"
+      ],
+      "a": 1,
+      "exp": "… 都可以 → 或者."
+     },
+     {
+      "t": "choice",
+      "q": "A：这个问题问谁好呢？　B：你问经理 ____ 问老张都行。",
+      "opts": [
+       "还是",
+       "或者"
+      ],
+      "a": 1,
+      "exp": "… 都行 → 或者."
+     },
+     {
+      "t": "choice",
+      "q": "Câu nào đúng?",
+      "opts": [
+       "你喝茶还是咖啡吗？",
+       "你喝茶还是咖啡？"
+      ],
+      "a": 1,
+      "exp": "Có 还是 thì bỏ 吗."
+     },
+     {
+      "t": "choice",
+      "q": "Câu nào đúng?",
+      "opts": [
+       "你喝茶或者咖啡？",
+       "你喝茶还是咖啡？"
+      ],
+      "a": 1,
+      "exp": "Hỏi lựa chọn phải dùng 还是."
+     },
+     {
+      "t": "choice",
+      "q": "你明天 ____ 后天有时间吗？",
+      "opts": [
+       "还是",
+       "或者"
+      ],
+      "a": 1,
+      "exp": "Câu hỏi có / không (có 吗) → 或者."
+     },
+     {
+      "t": "choice",
+      "q": "外面太冷了，你 ____ 别出去了。",
+      "opts": [
+       "还是",
+       "或者"
+      ],
+      "a": 0,
+      "exp": "还是……吧 / 还是别… = tốt hơn là."
+     },
+     {
+      "t": "order",
+      "q": "Sắp xếp thành câu đúng:",
+      "tok": [
+       "你",
+       "想喝",
+       "茶",
+       "还是",
+       "咖啡"
+      ],
+      "a": "你想喝茶还是咖啡"
+     },
+     {
+      "t": "open",
+      "q": "完成对话。Hoàn thành hội thoại.",
+      "items": [
+       [
+        "A：今天的晚饭你想吃什么？\nB：______________________________。",
+        "我想吃饺子或者面条。"
+       ],
+       [
+        "A：下周放假你有什么打算？\nB：______________________________。",
+        "我想去旅游或者在家休息。"
+       ],
+       [
+        "A：______________________________？\nB：是明天，下午两点在第一会议室。",
+        "会议是今天还是明天？"
+       ]
+      ]
+     }
+    ],
+    "after": 0
+   },
+   {
+    "badge": "小语助力",
+    "title": "“接”",
+    "sub": "Nối, kết nối — và các nghĩa khác",
+    "intro": "Ở bài này 接 nghĩa là NỐI, KẾT NỐI (dây, máy móc): 你帮我把电脑接好吧。 接 còn nhiều nghĩa khác rất hay gặp.",
+    "uses": [
+     [
+      "接 · nối, kết nối",
+      "",
+      "电脑已经接好了，你开机看看吧。"
+     ],
+     [
+      "接人 · đón người",
+      "",
+      "明天我去机场接你。"
+     ],
+     [
+      "接电话 · nghe máy",
+      "",
+      "他在开会，没接电话。"
+     ]
+    ],
+    "after": 0
+   },
+   {
+    "title": "固定短语 “看来”",
+    "sub": "Xem ra, có vẻ như (suy ra từ căn cứ)",
+    "intro": "看来 + KẾT LUẬN: người nói dựa vào điều mình THẤY / BIẾT để phân tích, đoán ra tình hình hiện tại. Căn cứ thường nói ở vế trước. Vế kết luận hay có 要 / 会 / 不会 / 只能 / 得.",
+    "formula": [
+     "căn cứ",
+     "，看来",
+     "kết luận"
+    ],
+    "keys": [
+     1
+    ],
+    "uses": [
+     [
+      "Căn cứ ，看来 + kết luận",
+      "Vị trí thường gặp nhất: đầu vế câu.",
+      "他的灯还开着，看来他还没睡。"
+     ],
+     [
+      "Chủ ngữ + 看来 + …",
+      "Đặt ngay sau chủ ngữ.",
+      "他看来不太高兴，你别问了。"
+     ],
+     [
+      "Hay đi với 要 / 会 / 只能 / 得",
+      "",
+      "路上车这么多，看来我们要晚到了。"
+     ]
+    ],
+    "compare": [
+     [
+      "看上去 / 看起来",
+      "nhận xét theo BỀ NGOÀI: 他看上去很年轻。"
+     ],
+     [
+      "看来",
+      "SUY RA từ thông tin: 他的孩子都上大学了，看来他不年轻了。"
+     ],
+     [
+      "好像",
+      "cảm giác mơ hồ, không có căn cứ rõ: 我好像在哪儿见过他。"
+     ]
+    ],
+    "notes": [
+     [
+      "Không dùng 看来 cho điều đang nhìn thấy trực tiếp:",
+      "看来他穿着红衣服",
+      "✗ → 他穿着红衣服 ✓"
+     ]
+    ],
+    "ex": [
+     {
+      "zh": "他的灯还开着，看来他还没睡。",
+      "py": "Tā de dēng hái kāizhe, kànlái tā hái méi shuì.",
+      "vi": "Đèn phòng anh ấy vẫn sáng, xem ra anh ấy chưa ngủ."
+     },
+     {
+      "zh": "大家都不说话，看来这个问题不好回答。",
+      "py": "Dàjiā dōu bù shuōhuà, kànlái zhège wèntí bù hǎo huídá.",
+      "vi": "Mọi người đều không nói gì, xem ra câu hỏi này khó trả lời."
+     },
+     {
+      "zh": "路上车这么多，看来我们要晚到了。",
+      "py": "Lù shang chē zhème duō, kànlái wǒmen yào wǎn dào le.",
+      "vi": "Đường đông xe thế này, xem ra chúng ta sẽ đến muộn."
+     },
+     {
+      "zh": "下雨了，看来比赛只能后天再比了。",
+      "py": "Xià yǔ le, kànlái bǐsài zhǐ néng hòutiān zài bǐ le.",
+      "vi": "Mưa rồi, xem ra trận đấu đành phải để ngày kia đấu."
+     },
+     {
+      "zh": "他这几天都没来上班，看来是生病了。",
+      "py": "Tā zhè jǐ tiān dōu méi lái shàngbān, kànlái shì shēngbìng le.",
+      "vi": "Mấy hôm nay anh ấy đều không đi làm, xem ra bị ốm rồi."
+     }
+    ],
+    "tasks": [
+     {
+      "t": "choice",
+      "q": "他的灯还开着，____ 他还没睡。",
+      "opts": [
+       "看来",
+       "看上去"
+      ],
+      "a": 0,
+      "exp": "Suy ra từ căn cứ → 看来."
+     },
+     {
+      "t": "choice",
+      "q": "他 ____ 很年轻。（nhìn mặt thấy trẻ）",
+      "opts": [
+       "看来",
+       "看上去"
+      ],
+      "a": 1,
+      "exp": "Nhận xét bề ngoài → 看上去."
+     },
+     {
+      "t": "choice",
+      "q": "Câu nào đúng?",
+      "opts": [
+       "看来他今天穿着红衣服。",
+       "他今天穿着红衣服。"
+      ],
+      "a": 1,
+      "exp": "Điều nhìn thấy trực tiếp thì không dùng 看来."
+     },
+     {
+      "t": "choice",
+      "q": "Câu nào dùng 看来 đúng?",
+      "opts": [
+       "大家都不说话，看来这个问题不好回答。",
+       "看来，这件衣服很漂亮。"
+      ],
+      "a": 0,
+      "exp": "看来 cần căn cứ + kết luận."
+     },
+     {
+      "t": "choice",
+      "q": "我 ____ 在哪儿见过他。",
+      "opts": [
+       "好像",
+       "看来"
+      ],
+      "a": 0,
+      "exp": "Cảm giác mơ hồ, không có căn cứ → 好像."
+     },
+     {
+      "t": "order",
+      "q": "Sắp xếp thành câu đúng:",
+      "tok": [
+       "下雨了，",
+       "看来",
+       "比赛",
+       "只能",
+       "后天再比了"
+      ],
+      "a": "下雨了看来比赛只能后天再比了"
+     },
+     {
+      "t": "open",
+      "q": "完成句子。Hoàn thành câu.",
+      "items": [
+       [
+        "现在外面天阴得很，____________________。",
+        "现在外面天阴得很，看来要下雨了。"
+       ],
+       [
+        "他最近工作太忙了，____________________。",
+        "他最近工作太忙了，看来没时间休息。"
+       ],
+       [
+        "他一直没接电话，____________________。",
+        "他一直没接电话，看来他在开会。"
+       ]
+      ]
+     },
+     {
+      "t": "open",
+      "q": "看情况，用“看来”说一句话。Dùng 看来 nói một câu theo tình huống.",
+      "items": [
+       [
+        "Đã 9 giờ tối mà văn phòng của giám đốc vẫn sáng đèn.",
+        "已经九点了，经理的办公室还开着灯，看来他还在工作。"
+       ],
+       [
+        "Bạn gọi ba lần mà đồng nghiệp đều không nghe máy.",
+        "我给同事打了三次电话他都没接，看来他很忙。"
+       ],
+       [
+        "Máy tính đã khởi động lại hai lần mà vẫn không nghe thấy tiếng.",
+        "电脑开了两次机还是没有声音，看来电脑坏了。"
+       ],
+       [
+        "Ai cũng mặc áo khoác, mặt đỏ ửng vì lạnh.",
+        "大家都穿着大衣，看来外面冷得很。"
+       ]
+      ]
+     }
+    ],
+    "after": 1
+   },
+   {
+    "title": "“把”字句（3）",
+    "sub": "Xử lý đối tượng và tạo ra kết quả: 把 + vật + V + bổ ngữ kết quả",
+    "intro": "Câu chữ 把 loại 3: hành động tác động lên người / vật XÁC ĐỊNH và tạo ra một KẾT QUẢ cụ thể. Bổ ngữ kết quả cho biết đối tượng thành ra thế nào: xong, ổn, sạch, hỏng… Phủ định và động từ năng nguyện vẫn đặt TRƯỚC 把.",
+    "formula": [
+     "chủ ngữ",
+     "把 + tân ngữ",
+     "động từ",
+     "bổ ngữ kết quả"
+    ],
+    "keys": [
+     1,
+     3
+    ],
+    "uses": [
+     [
+      "V + 完 · xong",
+      "",
+      "你先把这些问题解决完，再去休息。"
+     ],
+     [
+      "V + 好 · xong xuôi, ổn thỏa",
+      "",
+      "开会以前，我们得把电脑准备好。"
+     ],
+     [
+      "V + 干净 · sạch",
+      "",
+      "他把碗洗干净了。"
+     ],
+     [
+      "V + 坏 · hỏng",
+      "",
+      "弟弟把我的相机用坏了。"
+     ],
+     [
+      "V + 清楚 · rõ",
+      "",
+      "你把会议的地点说清楚，别让大家找不到。"
+     ]
+    ],
+    "compare": [
+     [
+      "我做完了工作。",
+      "kể việc đã làm"
+     ],
+     [
+      "我把这些工作做完了。",
+      "nhấn mạnh xử lý đối tượng xác định"
+     ],
+     [
+      "把 (1): V + 在 / 到 + nơi chốn",
+      "我把书放在桌子上了。"
+     ],
+     [
+      "把 (2): V + 给 + người",
+      "我把书还给老师了。"
+     ],
+     [
+      "把 (3): V + kết quả",
+      "我把这本书看完了。"
+     ]
+    ],
+    "notes": [
+     [
+      "Phủ định đặt TRƯỚC 把:",
+      "我把邮件还没发完",
+      "✗ → 我还没把邮件发完 ✓"
+     ],
+     [
+      "Động từ không đứng một mình, phải có kết quả:",
+      "我把作业写",
+      "✗ → 我把作业写完了 ✓"
+     ],
+     [
+      "Tân ngữ phải xác định:",
+      "我把一个碗洗干净了",
+      "✗ → 我把这些碗洗干净了 ✓"
+     ]
+    ],
+    "ex": [
+     {
+      "zh": "我已经把作业写完了。",
+      "py": "Wǒ yǐjīng bǎ zuòyè xiěwán le.",
+      "vi": "Tôi đã làm xong bài tập rồi."
+     },
+     {
+      "zh": "同乐把会议室的电脑接好了。",
+      "py": "Tónglè bǎ huìyìshì de diànnǎo jiēhǎo le.",
+      "vi": "Đồng Lạc đã nối xong máy tính phòng họp."
+     },
+     {
+      "zh": "妈妈把房间打扫得很干净。",
+      "py": "Māma bǎ fángjiān dǎsǎo de hěn gānjìng.",
+      "vi": "Mẹ dọn phòng rất sạch sẽ."
+     },
+     {
+      "zh": "我还没把邮件发完呢。",
+      "py": "Wǒ hái méi bǎ yóujiàn fāwán ne.",
+      "vi": "Tôi vẫn chưa gửi xong email."
+     },
+     {
+      "zh": "别把我的笔记本电脑用坏了。",
+      "py": "Bié bǎ wǒ de bǐjìběn diànnǎo yònghuài le.",
+      "vi": "Đừng làm hỏng laptop của tôi nhé."
+     },
+     {
+      "zh": "下班以前，你得把这些工作做完。",
+      "py": "Xiàbān yǐqián, nǐ děi bǎ zhèxiē gōngzuò zuòwán.",
+      "vi": "Trước khi tan làm, bạn phải làm xong những việc này."
+     }
+    ],
+    "tasks": [
+     {
+      "t": "choice",
+      "q": "Câu nào đúng?",
+      "opts": [
+       "我把邮件还没发完。",
+       "我还没把邮件发完。"
+      ],
+      "a": 1,
+      "exp": "还没 đặt trước 把."
+     },
+     {
+      "t": "choice",
+      "q": "Câu nào đúng?",
+      "opts": [
+       "我把作业写了。",
+       "我把作业写完了。"
+      ],
+      "a": 1,
+      "exp": "Động từ cần bổ ngữ kết quả."
+     },
+     {
+      "t": "choice",
+      "q": "弟弟把我的相机用 ____ 了。",
+      "opts": [
+       "在",
+       "坏",
+       "给"
+      ],
+      "a": 1,
+      "exp": "用坏 = dùng hỏng."
+     },
+     {
+      "t": "choice",
+      "q": "我把书还 ____ 老师了。",
+      "opts": [
+       "完",
+       "在",
+       "给"
+      ],
+      "a": 2,
+      "exp": "Chuyển cho người → 把 (2): V + 给."
+     },
+     {
+      "t": "choice",
+      "q": "你把会议的地点说 ____，别让大家找不到。",
+      "opts": [
+       "清楚",
+       "给",
+       "到"
+      ],
+      "a": 0,
+      "exp": "说清楚 = nói rõ."
+     },
+     {
+      "t": "choice",
+      "q": "Câu nào đúng?",
+      "opts": [
+       "把我的笔记本电脑别用坏了。",
+       "别把我的笔记本电脑用坏了。"
+      ],
+      "a": 1,
+      "exp": "别 đặt trước 把."
+     },
+     {
+      "t": "order",
+      "q": "Sắp xếp thành câu đúng:",
+      "tok": [
+       "同乐",
+       "把",
+       "会议室的电脑",
+       "接好了"
+      ],
+      "a": "同乐把会议室的电脑接好了"
+     },
+     {
+      "t": "order",
+      "q": "Sắp xếp thành câu đúng:",
+      "tok": [
+       "下班以前，",
+       "你",
+       "得",
+       "把这些工作",
+       "做完"
+      ],
+      "a": "下班以前你得把这些工作做完"
+     },
+     {
+      "t": "open",
+      "q": "完成对话。Hoàn thành hội thoại.",
+      "items": [
+       [
+        "A：会议开始前，我们得把 ______________________。\nB：好的，我帮你。",
+        "会议开始前，我们得把电脑接好。"
+       ],
+       [
+        "A：妈妈，我饿了，现在可以吃晚饭吗？\nB：再等一会儿，我还 ______________________。",
+        "我还没把饭做好呢。"
+       ],
+       [
+        "A：你有时间来一下我的办公室。\nB：好的，刘经理。我把 ______________ 就去您的办公室。",
+        "我把这封邮件发完就去您的办公室。"
+       ]
+      ]
+     },
+     {
+      "t": "open",
+      "q": "用“把”字句改写句子。Viết lại thành câu chữ 把.",
+      "items": [
+       [
+        "今天的工作我已经做完了。",
+        "我已经把今天的工作做完了。"
+       ],
+       [
+        "我还没洗干净这些碗。",
+        "我还没把这些碗洗干净。"
+       ],
+       [
+        "那封邮件你发好了吗？",
+        "你把那封邮件发好了吗？"
+       ],
+       [
+        "同事的笔记本电脑我用坏了。",
+        "我把同事的笔记本电脑用坏了。"
+       ]
+      ]
+     }
+    ],
+    "after": 2
+   },
+   {
+    "title": "固定格式 “对……来说”",
+    "sub": "Đối với…, với… mà nói",
+    "intro": "对 + người / nhóm người + 来说: xét theo GÓC NHÌN, CẢM NHẬN, HOÀN CẢNH của người đó. Thường đứng ĐẦU CÂU, sau là dấu phẩy và một nhận xét, đánh giá.",
+    "formula": [
+     "对 + người / nhóm người + 来说",
+     "，",
+     "nhận xét / đánh giá"
+    ],
+    "keys": [
+     0
+    ],
+    "uses": [
+     [
+      "Đánh giá theo góc nhìn của một người",
+      "",
+      "对我来说，写汉字比说汉语难。"
+     ],
+     [
+      "Theo hoàn cảnh của một nhóm người",
+      "",
+      "对第一次来中国的人来说，这里的天气有点儿冷。"
+     ]
+    ],
+    "compare": [
+     [
+      "他对同事很热情。",
+      "对: thái độ HƯỚNG VÀO đối tượng"
+     ],
+     [
+      "对他来说，同事就像家人一样。",
+      "对……来说: đứng Ở VỊ TRÍ của đối tượng mà đánh giá"
+     ]
+    ],
+    "notes": [
+     [
+      "Thiếu 来说:",
+      "对我，这个工作很合适",
+      "✗ → 对我来说，这个工作很合适 ✓"
+     ],
+     [
+      "Lặp ý với 我觉得:",
+      "对我来说，我觉得工作很重要",
+      "thừa → 对我来说，工作很重要。"
+     ],
+     [
+      "Vế sau phải là NHẬN XÉT, không kể hành động:",
+      "对我来说，我昨天去上班了",
+      "✗"
+     ]
+    ],
+    "ex": [
+     {
+      "zh": "对我来说，写汉字比说汉语难。",
+      "py": "Duì wǒ lái shuō, xiě Hànzì bǐ shuō Hànyǔ nán.",
+      "vi": "Với tôi, viết chữ Hán khó hơn nói tiếng Trung."
+     },
+     {
+      "zh": "对爷爷奶奶来说，身体健康最重要。",
+      "py": "Duì yéye nǎinai lái shuō, shēntǐ jiànkāng zuì zhòngyào.",
+      "vi": "Với ông bà, sức khỏe là quan trọng nhất."
+     },
+     {
+      "zh": "对第一次来中国的人来说，这里的天气有点儿冷。",
+      "py": "Duì dì-yī cì lái Zhōngguó de rén lái shuō, zhèli de tiānqì yǒudiǎnr lěng.",
+      "vi": "Với người lần đầu đến Trung Quốc, thời tiết ở đây hơi lạnh."
+     },
+     {
+      "zh": "对我来说，生活也很重要。",
+      "py": "Duì wǒ lái shuō, shēnghuó yě hěn zhòngyào.",
+      "vi": "Với tôi, cuộc sống cũng rất quan trọng."
+     }
+    ],
+    "tasks": [
+     {
+      "t": "choice",
+      "q": "Câu nào đúng?",
+      "opts": [
+       "对我，这个工作很合适。",
+       "对我来说，这个工作很合适。"
+      ],
+      "a": 1,
+      "exp": "Không được thiếu 来说."
+     },
+     {
+      "t": "choice",
+      "q": "Câu nào đúng?",
+      "opts": [
+       "对我来说，我昨天去上班了。",
+       "对我来说，在家工作比去公司方便多了。"
+      ],
+      "a": 1,
+      "exp": "Vế sau phải là nhận xét, không kể hành động."
+     },
+     {
+      "t": "choice",
+      "q": "Câu nào nói đánh giá theo góc nhìn của anh ấy?",
+      "opts": [
+       "他对同事很热情。",
+       "对他来说，同事很重要。"
+      ],
+      "a": 1,
+      "exp": "对……来说 = theo góc nhìn của …"
+     },
+     {
+      "t": "choice",
+      "q": "对爷爷奶奶 ____，身体健康最重要。",
+      "opts": [
+       "来说",
+       "看来",
+       "还是"
+      ],
+      "a": 0,
+      "exp": "对……来说."
+     },
+     {
+      "t": "order",
+      "q": "Sắp xếp thành câu đúng:",
+      "tok": [
+       "对我来说，",
+       "写汉字",
+       "比说汉语",
+       "难"
+      ],
+      "a": "对我来说写汉字比说汉语难"
+     },
+     {
+      "t": "open",
+      "q": "完成对话。Hoàn thành hội thoại.",
+      "items": [
+       [
+        "A：对你来说，什么样的工作比较合适？\nB：______________________________。",
+        "对我来说，离家近的工作比较合适。"
+       ],
+       [
+        "A：对年轻人来说，找工作的时候什么最重要？\nB：______________________________。",
+        "对年轻人来说，找工作的时候机会最重要。"
+       ],
+       [
+        "A：我觉得工作的时候开心最重要。\nB：我跟你不一样，______________________________。",
+        "我跟你不一样，对我来说，工作的时候能学到东西最重要。"
+       ]
+      ]
+     },
+     {
+      "t": "open",
+      "q": "用“对……来说”回答问题。Dùng 对……来说 trả lời câu hỏi.",
+      "items": [
+       [
+        "学汉语，什么最难？",
+        "对我来说，学汉语写汉字最难。"
+       ],
+       [
+        "你觉得在大城市生活好还是在小城市生活好？",
+        "对我来说，在大城市生活比较好，机会多。"
+       ],
+       [
+        "工作和家人，哪个更重要？",
+        "对我来说，家人更重要。"
+       ]
+      ]
+     }
+    ],
+    "after": 3
+   }
+  ],
+  "practice": [
+   {
+    "bank": [
+     "发",
+     "怕",
+     "为",
+     "或者",
+     "机会"
+    ],
+    "items": [
+     [
+      "这是同事们 ___ 你准备的礼物。",
+      "为"
+     ],
+     [
+      "下班以前我得把这封邮件 ___ 给大家。",
+      "发"
+     ],
+     [
+      "今天好几个人请假了，我们明天 ___ 后天再开会吧。",
+      "或者"
+     ],
+     [
+      "每次开会我都不说话，因为我总是 ___ 说错话。",
+      "怕"
+     ],
+     [
+      "这次去上海开会是个好 ___ ，你可以多认识一些新同事。",
+      "机会"
+     ]
+    ]
+   },
+   {
+    "bank": [
+     "办法",
+     "解决",
+     "只能",
+     "离开",
+     "愿意"
+    ],
+    "items": [
+     [
+      "A：你为什么要 ___ 现在的公司？\nB：对我来说，多跟家人在一起比工作更重要。",
+      "离开"
+     ],
+     [
+      "A：工作中遇到不能 ___ 的问题，你怎么办？\nB：请同事帮忙，多跟他们学习。",
+      "解决"
+     ],
+     [
+      "A：每次遇到问题，他都会帮我们一起想 ___ 。\nB：所以大家都喜欢和他做朋友。",
+      "办法"
+     ],
+     [
+      "A：你 ___ 去别的城市工作吗？\nB：经理已经问过我了，我还没想好呢。",
+      "愿意"
+     ],
+     [
+      "A：这么多工作今天做不完了， ___ 明天再说。\nB：行，明天我和你一起把这些做完。",
+      "只能"
+     ]
+    ]
+   },
+   {
+    "title": "短文填空 · Điền từ vào đoạn văn",
+    "bank": [
+     "后天",
+     "发",
+     "地点",
+     "笔记本",
+     "声音",
+     "办法",
+     "看来",
+     "只能",
+     "愿意"
+    ],
+    "passage": "经理今天不在，下午的会不开了，___上午十点再开。我得给同事们___邮件，告诉大家会议的时间和___。开会前，我想用自己的___电脑，但是电脑没有___。同事帮我检查了很久，也没有___解决。___，我们___找别人来帮忙了。",
+    "items": [
+     [
+      null,
+      "后天"
+     ],
+     [
+      null,
+      "发"
+     ],
+     [
+      null,
+      "地点"
+     ],
+     [
+      null,
+      "笔记本"
+     ],
+     [
+      null,
+      "声音"
+     ],
+     [
+      null,
+      "办法"
+     ],
+     [
+      null,
+      "看来"
+     ],
+     [
+      null,
+      "只能"
+     ]
+    ]
+   }
+  ],
+  "extra": [
+   {
+    "title": "看图说话",
+    "sub": "Dùng từ ngữ và điểm ngữ pháp của bài để hoàn thành các hội thoại theo tranh.",
+    "tasks": [
+     {
+      "t": "open",
+      "img": "img/tb/3-11-p1.jpg",
+      "q": "图一",
+      "items": [
+       [
+        "A：已经好几天了，看来 ______________ 。",
+        "看来这个问题不好解决。"
+       ],
+       [
+        "B：我有一个办法，不知道 ____________ 。\nA：咱们试一试吧，做错事也是一种学习。",
+        "不知道你愿意不愿意试一试。"
+       ],
+       [
+        "B：对 ________ 来说，什么办法都比没办法好。",
+        "对我们来说，什么办法都比没办法好。"
+       ]
+      ]
+     },
+     {
+      "t": "open",
+      "img": "img/tb/3-11-p2.jpg",
+      "q": "图二",
+      "items": [
+       [
+        "A：这个工作机会挺好的，但是要一个人去上海，你 ________ 吗？",
+        "你愿意去吗？"
+       ],
+       [
+        "B：不行，对 ________ ，家人比工作更重要。",
+        "对我来说，家人比工作更重要。"
+       ],
+       [
+        "A：我也是。如果 ________ ，我也不愿意去。",
+        "如果要离开家人，我也不愿意去。"
+       ],
+       [
+        "B：看来 ______________ 。",
+        "看来我们都一样。"
+       ]
+      ]
+     },
+     {
+      "t": "open",
+      "img": "img/tb/3-11-p3.jpg",
+      "q": "图三",
+      "items": [
+       [
+        "A：你看见小王和小李了吗？\nB：小王感冒了，他今天 ________ ；小李上个星期就 ________ 。",
+        "小王今天请假了；小李上个星期就休假了。"
+       ],
+       [
+        "A：那你来第一会议室吧，马上要 ________ 了。",
+        "马上要开会了。"
+       ],
+       [
+        "B：好的，我把这几封 ______________ 。",
+        "我把这几封邮件发完就去。"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "title": "语法专练 · Ôn ngữ pháp",
+    "sub": "Ôn kỹ 还是 / 或者, 看来, câu chữ 把 (cả ba loại) và 对……来说.",
+    "tasks": [
+     {
+      "t": "choice",
+      "q": "你星期天想看电影 ____ 去爬山？",
+      "opts": [
+       "还是",
+       "或者"
+      ],
+      "a": 0,
+      "exp": "Câu hỏi lựa chọn → 还是."
+     },
+     {
+      "t": "choice",
+      "q": "星期天我一般看电影 ____ 去爬山。",
+      "opts": [
+       "还是",
+       "或者"
+      ],
+      "a": 1,
+      "exp": "Câu trần thuật → 或者."
+     },
+     {
+      "t": "choice",
+      "q": "我还没想好去上海 ____ 去北京。",
+      "opts": [
+       "或者",
+       "还是"
+      ],
+      "a": 1,
+      "exp": "没想好 + câu hỏi bên trong → 还是."
+     },
+     {
+      "t": "choice",
+      "q": "他一直不接电话，____ 他很忙。",
+      "opts": [
+       "看上去",
+       "还是",
+       "看来"
+      ],
+      "a": 2,
+      "exp": "Suy ra từ căn cứ → 看来."
+     },
+     {
+      "t": "choice",
+      "q": "Câu nào đúng?",
+      "opts": [
+       "我把这本书看了。",
+       "我看完了把这本书。",
+       "我把这本书看完了。"
+      ],
+      "a": 2,
+      "exp": "把 + vật + V + kết quả."
+     },
+     {
+      "t": "choice",
+      "q": "我还 ____ 把今天的工作做完。",
+      "opts": [
+       "没",
+       "不",
+       "别"
+      ],
+      "a": 0,
+      "exp": "还没 + 把."
+     },
+     {
+      "t": "choice",
+      "q": "Câu nào đúng?",
+      "opts": [
+       "对我来说，我觉得家人最重要。",
+       "对我来说，家人最重要。"
+      ],
+      "a": 1,
+      "exp": "Không lặp 我觉得."
+     },
+     {
+      "t": "choice",
+      "q": "____ 学生来说，考试成绩很重要。",
+      "opts": [
+       "给",
+       "对",
+       "为"
+      ],
+      "a": 1,
+      "exp": "对……来说."
+     },
+     {
+      "t": "choice",
+      "q": "他把房间打扫 ____ 了。",
+      "opts": [
+       "干净",
+       "给",
+       "在"
+      ],
+      "a": 0,
+      "exp": "把 (3): V + kết quả."
+     },
+     {
+      "t": "choice",
+      "q": "请把这些书放 ____ 桌子上。",
+      "opts": [
+       "完",
+       "给",
+       "在"
+      ],
+      "a": 2,
+      "exp": "把 (1): V + 在 + nơi chốn."
+     },
+     {
+      "t": "choice",
+      "q": "我已经把照片发 ____ 你了。",
+      "opts": [
+       "在",
+       "给",
+       "完"
+      ],
+      "a": 1,
+      "exp": "把 (2): V + 给 + người."
+     },
+     {
+      "t": "choice",
+      "q": "Câu nào SAI?",
+      "opts": [
+       "你喝茶还是咖啡？",
+       "你喝茶或者咖啡？",
+       "喝茶或者咖啡都可以。"
+      ],
+      "a": 1,
+      "exp": "Hỏi lựa chọn phải dùng 还是."
+     },
+     {
+      "t": "open",
+      "q": "改错。Tìm lỗi sai và sửa lại.",
+      "items": [
+       [
+        "你去北京或者上海？",
+        "你去北京还是上海？"
+       ],
+       [
+        "你喝茶还是喝咖啡吗？",
+        "你喝茶还是喝咖啡？"
+       ],
+       [
+        "我把作业没写完。",
+        "我没把作业写完。"
+       ],
+       [
+        "我把这封邮件发。",
+        "我把这封邮件发完了。"
+       ],
+       [
+        "对我，学汉语很有意思。",
+        "对我来说，学汉语很有意思。"
+       ],
+       [
+        "看来他穿着一件红衣服。",
+        "他穿着一件红衣服。"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "title": "选择正确答案",
+    "sub": "Chọn đáp án đúng (từ vựng của bài).",
+    "tasks": [
+     {
+      "t": "choice",
+      "q": "明天的 ____ 几点开始？",
+      "opts": [
+       "经理",
+       "会议",
+       "地点"
+      ],
+      "a": 1,
+      "exp": "会议 = cuộc họp."
+     },
+     {
+      "t": "choice",
+      "q": "今天星期一，____ 是星期三。",
+      "opts": [
+       "后天",
+       "明天",
+       "昨天"
+      ],
+      "a": 0,
+      "exp": "后天 = ngày kia."
+     },
+     {
+      "t": "choice",
+      "q": "会议的时间和 ____ 都换了。",
+      "opts": [
+       "声音",
+       "机会",
+       "地点"
+      ],
+      "a": 2,
+      "exp": "时间和地点."
+     },
+     {
+      "t": "choice",
+      "q": "他说话的 ____ 太小了，我听不清楚。",
+      "opts": [
+       "声音",
+       "办法",
+       "邮箱"
+      ],
+      "a": 0,
+      "exp": "声音 = âm thanh, tiếng."
+     },
+     {
+      "t": "choice",
+      "q": "我生病了，得跟经理 ____。",
+      "opts": [
+       "休假",
+       "请假",
+       "离开"
+      ],
+      "a": 1,
+      "exp": "跟 + người + 请假 = xin nghỉ."
+     },
+     {
+      "t": "choice",
+      "q": "他是我的 ____，我们在一个办公室工作。",
+      "opts": [
+       "城市",
+       "邮箱",
+       "同事"
+      ],
+      "a": 2,
+      "exp": "同事 = đồng nghiệp."
+     },
+     {
+      "t": "choice",
+      "q": "我很 ____ 冷，天冷的时候不想出门。",
+      "opts": [
+       "怕",
+       "愿意",
+       "解决"
+      ],
+      "a": 0,
+      "exp": "怕冷 = sợ lạnh."
+     },
+     {
+      "t": "choice",
+      "q": "这是一个很好的 ____，你一定要去试试。",
+      "opts": [
+       "声音",
+       "机会",
+       "城市"
+      ],
+      "a": 1,
+      "exp": "机会 = cơ hội."
+     },
+     {
+      "t": "choice",
+      "q": "他十八岁就 ____ 了家，一个人去北京上大学。",
+      "opts": [
+       "解决",
+       "请假",
+       "离开"
+      ],
+      "a": 2,
+      "exp": "离开 + nơi chốn = rời khỏi."
+     }
+    ]
+   },
+   {
+    "title": "连词成句",
+    "sub": "Sắp xếp các từ thành câu hoàn chỉnh.",
+    "tasks": [
+     {
+      "t": "order",
+      "q": "（1）",
+      "tok": [
+       "你",
+       "喝茶",
+       "还是",
+       "喝咖啡"
+      ],
+      "a": "你喝茶还是喝咖啡"
+     },
+     {
+      "t": "order",
+      "q": "（2）",
+      "tok": [
+       "星期六",
+       "或者",
+       "星期天",
+       "都可以"
+      ],
+      "a": "星期六或者星期天都可以"
+     },
+     {
+      "t": "order",
+      "q": "（3）",
+      "tok": [
+       "他一直没接电话，",
+       "看来",
+       "他",
+       "在开会"
+      ],
+      "a": "他一直没接电话看来他在开会"
+     },
+     {
+      "t": "order",
+      "q": "（4）",
+      "tok": [
+       "我",
+       "已经",
+       "把作业",
+       "写完了"
+      ],
+      "a": "我已经把作业写完了"
+     },
+     {
+      "t": "order",
+      "q": "（5）",
+      "tok": [
+       "对我来说，",
+       "家人",
+       "比工作",
+       "更重要"
+      ],
+      "a": "对我来说家人比工作更重要"
+     },
+     {
+      "t": "order",
+      "q": "（6）",
+      "tok": [
+       "我",
+       "不愿意",
+       "离开",
+       "这个城市"
+      ],
+      "a": "我不愿意离开这个城市"
+     }
+    ]
+   },
+   {
+    "title": "阅读理解",
+    "sub": "Đọc đoạn văn rồi chọn đáp án đúng.",
+    "tasks": [
+     {
+      "t": "choice",
+      "pass": "小李在一家公司工作。上个星期，经理问他愿意不愿意去上海工作。对很多年轻人来说，去大城市工作是一个好机会，但是小李还没想好去还是不去。他的妈妈一个人在北京生活，他不愿意离开妈妈。最后，他跟经理说：“对我来说，家人比工作更重要。”经理说：“没关系，看来你是一个好儿子。”",
+      "q": "（1）★ 经理问小李什么？",
+      "opts": [
+       "愿意不愿意去上海工作",
+       "想不想休假",
+       "会不会用电脑"
+      ],
+      "a": 0,
+      "exp": ""
+     },
+     {
+      "t": "choice",
+      "q": "（2）★ 小李为什么还没想好？",
+      "opts": [
+       "他不喜欢上海",
+       "他不愿意离开妈妈",
+       "他的工作太忙"
+      ],
+      "a": 1,
+      "exp": ""
+     },
+     {
+      "t": "choice",
+      "q": "（3）★ 对小李来说，什么更重要？",
+      "opts": [
+       "工作",
+       "机会",
+       "家人"
+      ],
+      "a": 2,
+      "exp": ""
+     },
+     {
+      "t": "choice",
+      "q": "（4）★ 经理觉得小李怎么样？",
+      "opts": [
+       "工作不认真",
+       "是一个好儿子",
+       "应该去上海"
+      ],
+      "a": 1,
+      "exp": ""
+     }
+    ]
+   },
+   {
+    "title": "翻译",
+    "sub": "Dịch các câu sau sang tiếng Trung (ôn 还是 / 或者, 看来, câu chữ 把, 对……来说), rồi so với câu gợi ý.",
+    "tasks": [
+     {
+      "t": "open",
+      "q": "Dịch sang tiếng Trung:",
+      "items": [
+       [
+        "Bạn đi tàu điện ngầm hay đi taxi?",
+        "你坐地铁还是打车？"
+       ],
+       [
+        "Thứ Bảy hoặc Chủ nhật đều được.",
+        "星期六或者星期天都可以。"
+       ],
+       [
+        "Tôi vẫn chưa nghĩ kỹ là đi Thượng Hải hay đi Bắc Kinh.",
+        "我还没想好去上海还是去北京。"
+       ],
+       [
+        "Trời âm u lắm, xem ra sắp mưa rồi.",
+        "天阴得很，看来要下雨了。"
+       ],
+       [
+        "Anh ấy mãi không nghe máy, xem ra đang họp.",
+        "他一直不接电话，看来在开会。"
+       ],
+       [
+        "Tôi đã làm xong bài tập rồi.",
+        "我已经把作业做完了。"
+       ],
+       [
+        "Em trai làm hỏng điện thoại của tôi rồi.",
+        "弟弟把我的手机用坏了。"
+       ],
+       [
+        "Trước khi tan làm, tôi phải gửi xong email này.",
+        "下班以前，我得把这封邮件发完。"
+       ],
+       [
+        "Với tôi, sống ở thành phố nhỏ thoải mái hơn.",
+        "对我来说，在小城市生活更舒服。"
+       ],
+       [
+        "Ngày mai tôi phải xin nghỉ, vì nhà có việc.",
+        "明天我得请假，因为家里有事。"
+       ],
+       [
+        "Nếu có cơ hội, tôi muốn đi Thượng Hải làm việc.",
+        "如果有机会，我想去上海工作。"
+       ],
+       [
+        "Bố mẹ đã vì tôi mà làm rất nhiều việc.",
+        "爸爸妈妈为我做了很多事。"
+       ]
+      ]
+     }
+    ]
+   }
+  ]
  }
 };
