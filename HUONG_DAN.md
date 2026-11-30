@@ -147,3 +147,8 @@ Bảng giáo viên > Bài tập > mở một bài đã giao (bài tập soạn s
 ## Luyện dịch đoạn văn (HSK3 Bài 2-Luyện dịch)
 
 Phiếu bài tập soạn sẵn kiểu dịch Việt → Trung (trong `tests3.js`, mục có `"trans": true`). Học sinh chỉ thấy khi giáo viên giao. Nộp bài xong sẽ hiện đáp án; bài làm được tô xanh ở chữ khớp với đáp án, đỏ ở chữ khác đáp án. Điểm là % khớp (không tính dấu câu, 他/她 như nhau, 儿 sau 面条/有点/一点/玩 có hay không đều được).
+
+## Từ vựng: Ôn tổng hợp chọn bài, game Check từ vựng
+
+- **Ôn tổng hợp:** đầu trang có các nút "Bài 1, Bài 2…" để người học bật / tắt bài muốn trộn (lưu riêng cho từng học sinh, từng cấp độ). "Chọn tất cả" để trộn lại toàn bộ. Bài tập giáo viên giao cho "Tổng hợp" vẫn dùng tất cả các bài.
+- **Check từ vựng** (thay cho "Nghe → chọn pinyin"): hiện nghĩa tiếng Việt, học sinh gõ chữ Hán. Sai hoặc bấm "Không nhớ" thì từ đó gặp lại ở cuối, chơi đến khi thuộc hết. Điểm = số từ đúng ngay lần đầu. Có nút "Gợi ý pinyin". Các từ cùng nghĩa tiếng Việt (vd 星期天 / 星期日) gõ từ nào cũng tính đúng.

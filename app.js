@@ -154,7 +154,7 @@
   var GAMES = [
     { id: "flash", name: "Thẻ ghi nhớ", desc: "Lật thẻ, tự chấm đã nhớ hay chưa.", icon: "cards", kind: "flash", type: "Ôn nhanh" },
     { id: "listen-hanzi", name: "Nghe → chọn chữ Hán", desc: "Nghe âm thanh, chọn đúng mặt chữ.", icon: "speaker", kind: "quiz", prompt: "audio", answer: "hanzi", type: "Nghe" },
-    { id: "listen-pinyin", name: "Nghe → chọn pinyin", desc: "Nghe và phân biệt thanh điệu.", icon: "list", kind: "quiz", prompt: "audio", answer: "pinyin", type: "Nghe" },
+    { id: "check", name: "Check từ vựng", desc: "Xem nghĩa tiếng Việt, gõ chữ Hán. Từ nào sai sẽ gặp lại ở cuối.", icon: "keys", kind: "check", type: "Gõ chữ" },
     { id: "hanzi-pinyin", name: "Chữ Hán → pinyin", desc: "Nhìn chữ, chọn phiên âm đúng.", icon: "chars", kind: "quiz", prompt: "hanzi", answer: "pinyin", type: "Mặt chữ" },
     { id: "pinyin-hanzi", name: "Pinyin → chữ Hán", desc: "Đọc pinyin, nhận ra mặt chữ.", icon: "abc", kind: "quiz", prompt: "pinyin", answer: "hanzi", type: "Pinyin" },
     { id: "match", name: "Ghép cặp", desc: "Nối chữ Hán với nghĩa tiếng Việt tương ứng.", icon: "match", kind: "match", type: "Mặt chữ" },
@@ -174,6 +174,20 @@
     if (id === "all") return { id: "all", title: "Tổng hợp", topic: "Trộn từ tất cả bài " + LEVEL_NAMES[VLV], words: levelWords(VLV) };
     var l = LESSONS.filter(function (x) { return String(x.id) === String(id); })[0];
     return l ? { id: l.id, level: l.level, title: lname(l.id), topic: l.topic, words: l.words } : null;
+  }
+  /* Ôn tổng hợp: người học tự chọn các bài muốn trộn (lưu theo từng cấp độ) */
+  function mixKey() { return "hd-mix:" + (SESSION ? SESSION.code : "") + ":" + VLV; }
+  function mixOpen() { return levelLessons(VLV).filter(function (l) { return l.words.length; }); }
+  function mixSel() {
+    var ids = mixOpen().map(function (l) { return String(l.id); }), sel = null;
+    try { sel = JSON.parse(localStorage.getItem(mixKey()) || "null"); } catch (e) { sel = null; }
+    sel = Array.isArray(sel) ? sel.filter(function (x) { return ids.indexOf(String(x)) >= 0; }) : null;
+    return sel && sel.length ? sel : ids;
+  }
+  function setMixSel(a) { try { localStorage.setItem(mixKey(), JSON.stringify(a)); } catch (e) { /* bỏ qua */ } }
+  function mixLesson() {
+    var sel = mixSel(), LL = mixOpen().filter(function (l) { return sel.indexOf(String(l.id)) >= 0; });
+    return { id: "all", title: "Tổng hợp", topic: "Trộn từ " + LL.length + " bài", words: [].concat.apply([], LL.map(function (l) { return l.words; })), mix: true };
   }
   function setRight(html) { $("#hdr-right").innerHTML = html || ""; paintNav(); }
 
@@ -199,7 +213,7 @@
     var m = /^bai-([\d-]+)$/.exec(h);
     if (m && !curAssign && !lvOK(lessonLv(m[1]))) { toast("Bài này thuộc trình độ cao hơn lớp của bạn."); return nav("#tu-vung"); }
     if (m && lessonById(m[1]) && lessonById(m[1]).words.length) return renderLesson(lessonById(m[1]));
-    if (h === "tong-hop" && levelWords(VLV).length) return renderLesson(lessonById("all"));
+    if (h === "tong-hop" && levelWords(VLV).length) return renderLesson(curAssign ? lessonById("all") : mixLesson());
     renderHome();
   }
   window.addEventListener("hashchange", route);
@@ -232,7 +246,7 @@
     if (!LL.length) { app.innerHTML = html + '<section class="card lvsoon"><h2 class="h1" style="font-size:20px">' + LEVEL_NAMES[VLV] + ' sắp có</h2><p class="sub">Từ vựng ' + LEVEL_NAMES[VLV] + " đang được chuẩn bị, bạn quay lại sau nhé.</p></section>"; return; }
     html += '<div class="lesson-grid">';
     if (open.length > 1) {
-      html += '<button class="lcard all" data-go="tong-hop"><span class="ico">' + ICONS.shuffle + '</span><span><span class="name">Ôn tổng hợp</span><br><span class="meta">Trộn ' + levelWords(VLV).length + " từ của " + open.length + ' bài đã học</span></span><span class="go pill" style="background:var(--panel-2);color:var(--panel-ink)">Chơi ngay</span></button>';
+      html += '<button class="lcard all" data-go="tong-hop"><span class="ico">' + ICONS.shuffle + '</span><span><span class="name">Ôn tổng hợp</span><br><span class="meta">Tự chọn các bài muốn trộn · đang chọn ' + mixLesson().words.length + " từ của " + mixSel().length + "/" + open.length + ' bài</span></span><span class="go pill" style="background:var(--panel-2);color:var(--panel-ink)">Chơi ngay</span></button>';
     }
     LL.forEach(function (l) {
       if (l.words.length) {
@@ -355,7 +369,7 @@
   }
   function startWeak() {
     var ws = weakWords(); if (ws.length < 2) { toast("Chưa có đủ từ cần ôn."); return; }
-    var pick = ["listen-hanzi", "hanzi-pinyin", "listen-pinyin", "pinyin-hanzi"][Math.floor(Math.random() * 4)];
+    var pick = ["listen-hanzi", "hanzi-pinyin", "check", "pinyin-hanzi"][Math.floor(Math.random() * 4)];
     S = { view: "home", lesson: lessonById("all") }; curAssign = null; startGame(pick, ws);
   }
   function dayNum() { var d = new Date(); return Math.floor(new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime() / 86400000); }
@@ -445,14 +459,24 @@
     }).join("");
     app.innerHTML = '<button class="back" data-go="tu-vung">' + ICONS.back + 'Từ vựng</button>' +
       '<div class="lesson-title"><h1 class="h1">' + (L.id === "all" ? "Ôn tổng hợp" : lname(L.id).replace(/^HSK 1 · /, "") + (L.topic ? " · " + esc(L.topic) : "")) + '</h1><p class="sub">Bắt đầu với Thẻ ghi nhớ để xem từ nào đã nhớ, từ nào chưa, rồi chơi các game khác.</p></div>' +
+      (L.mix ? mixPicker() : "") +
       '<div class="lesson-wrap"><section class="card"><div class="eyebrow">Từ vựng · nhấn loa để nghe</div><div class="wlist">' + rows + '</div></section>' +
       '<section><div class="eyebrow section-label">Trò chơi</div><div class="games">' + cards + "</div></section></div>";
+  }
+
+  function mixPicker() {
+    var sel = mixSel(), LL = mixOpen();
+    return '<section class="card mixpick"><div class="eyebrow">Chọn các bài muốn trộn</div><div class="mix-chips">' + LL.map(function (l) {
+      var on = sel.indexOf(String(l.id)) >= 0;
+      return '<button class="mchip' + (on ? " on" : "") + '" data-mix="' + l.id + '" aria-pressed="' + on + '">Bài ' + l.num + "<small>" + l.words.length + " từ</small></button>";
+    }).join("") + '</div><div class="mix-acts"><button class="btn ghost small" data-mixall="1">Chọn tất cả</button>' +
+      '<span class="sub" style="margin-left:auto">Đang trộn <b>' + mixLesson().words.length + "</b> từ của <b>" + sel.length + "</b> bài</span></div></section>";
   }
 
   /* ---------- bắt đầu game ---------- */
   function startGame(gid, words) {
     var g = gameById(gid), L = S.lesson, pool = L.words;
-    var n = words ? words.length : (g.kind === "match" ? Math.min(CFG.matchPairs, pool.length) : g.kind === "flash" ? pool.length : Math.min(CFG.questionsPerRound, pool.length));
+    var n = words ? words.length : (g.kind === "match" ? Math.min(CFG.matchPairs, pool.length) : g.kind === "flash" || g.kind === "check" ? pool.length : Math.min(CFG.questionsPerRound, pool.length));
     var round = words ? shuffle(words) : shuffle(pool).slice(0, n);
     S = { view: "game", lesson: L, game: g, round: round, i: 0, score: 0, answered: false, mistakes: [], t0: Date.now(), pool: pool, streak: 0, hints: 3 };
     stopTimer();
@@ -467,6 +491,7 @@
     if (g.kind === "match") return renderMatch();
     if (g.kind === "flash") { S.flipped = false; return renderFlash(); }
     if (g.kind === "type") return renderType();
+    if (g.kind === "check") { S.uniq = round.slice(); S.missed = {}; S.cleared = 0; return renderCheck(); }
     S.qs = round.map(function (w) { return buildQuestion(g, w, pool); });
     renderQuiz();
   }
@@ -540,6 +565,10 @@
   }
   function useHint() {
     if (S.answered) return;
+    if (S.game.kind === "check") {
+      var wc = S.round[S.i], tc = $("#hinttxt"); if (tc) tc.textContent = "Gợi ý: " + wc.pinyin;
+      var hbc = $("#hint"); if (hbc) hbc.disabled = true; var ic = $("#ans"); if (ic) ic.focus(); return;
+    }
     if (S.game.kind === "type") {
       var w = S.round[S.i], t = $("#hinttxt"); if (t) t.textContent = "Gợi ý: " + w.hanzi.length + " chữ, bắt đầu bằng “" + w.hanzi.charAt(0) + "”, nghĩa là: " + w.vi + ".";
       var hb = $("#hint"); if (hb) hb.disabled = true; var inp = $("#ans"); if (inp) inp.focus(); return;
@@ -555,7 +584,7 @@
   function next() {
     S.i++;
     if (S.i >= S.round.length) return finish();
-    if (S.game.kind === "quiz") renderQuiz(); else if (S.game.kind === "type") renderType(); else if (S.game.kind === "flash") { S.flipped = false; renderFlash(); }
+    if (S.game.kind === "quiz") renderQuiz(); else if (S.game.kind === "type") renderType(); else if (S.game.kind === "check") renderCheck(); else if (S.game.kind === "flash") { S.flipped = false; renderFlash(); }
   }
   function replay() { var w = S.game.kind === "quiz" ? S.qs[S.i].w : S.round[S.i]; if (w) speak(w); }
 
@@ -581,6 +610,38 @@
     var hb = $("#hint"); if (hb) hb.remove();
     var b = $("#check"); b.textContent = S.i + 1 === S.round.length ? "Xem kết quả" : "Câu tiếp"; b.id = "next"; b.innerHTML += " " + ICONS.next; b.focus();
     var sk = $("#skip"); if (sk) sk.remove();
+  }
+
+  /* ---------- game Check từ vựng: xem nghĩa tiếng Việt, gõ chữ Hán; sai thì gặp lại ở cuối ---------- */
+  function renderCheck() {
+    var w = S.round[S.i], N = S.uniq.length, again = !!S.missed[w.hanzi];
+    app.innerHTML = topBar('<span class="eyebrow" style="margin-left:8px">' + S.game.name + "</span>") +
+      '<section class="card play-card" style="margin-top:10px"><div class="play-meta"><span class="qchip">' + (again ? "Gặp lại" : "Từ " + (S.cleared + 1) + "/" + N) + '</span><span class="tip">Bật bàn phím tiếng Trung để gõ. Nhấn <kbd>Enter</kbd> để kiểm tra.</span><span class="done-count">Đã thuộc: ' + S.cleared + "/" + N + '</span></div><div class="progress"><i style="width:' + (S.cleared / N * 100) + '%"></i></div>' +
+      '<div class="play"><div class="panel"><span class="pchip">NGHĨA TIẾNG VIỆT</span><div class="ck-vi">' + esc(w.vi) + "</div>" + (w.pos ? '<div class="psub">' + esc(w.pos) + "</div>" : "") + '<div class="feedback" id="fb"></div></div>' +
+      '<div class="answers"><div class="alabel">Gõ chữ Hán của từ này:</div><div class="typebox"><input class="inp hz" id="ans" type="text" lang="zh-CN" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Gõ chữ Hán ở đây"><div class="hint" id="hinttxt">' + (again ? "Bạn đã sai từ này, thử lại nhé." : "Từ này có " + cleanHan(ckBase(w.hanzi)).length + " chữ Hán.") + '</div></div><div class="afoot"><button class="btn ghost" id="hint">Gợi ý pinyin</button><button class="btn ghost" id="skip" style="margin-right:auto">Không nhớ</button><button class="btn" id="check">Kiểm tra</button></div></div></div></section>';
+    S.answered = false;
+    setTimeout(function () { var i = $("#ans"); if (i) i.focus(); }, 100);
+  }
+  function ckBase(h) { return String(h).replace(/[（(][^）)]*[）)]/g, ""); }
+  function ckOK(v, h) {
+    var a = cleanHan(v), full = cleanHan(String(h).replace(/[（）()]/g, "")), base = cleanHan(ckBase(h));
+    var noEr = function (x) { return x.length > 1 ? x.replace(/儿$/, "") : x; };
+    return !!a && [full, base].some(function (t) { return a === t || noEr(a) === noEr(t); }) || String(h).split(/[／\/、]/).some(function (p) { return cleanHan(p) && cleanHan(p) === a; });
+  }
+  function checkCheck(skip) {
+    if (S.answered) return;
+    var w = S.round[S.i], inp = $("#ans");
+    if (!skip && !inp.value.trim()) return;
+    /* từ cùng nghĩa tiếng Việt (vd 星期天 / 星期日): gõ từ nào cũng tính đúng */
+    var ok = !skip && (ckOK(inp.value, w.hanzi) || (S.pool || []).some(function (x) { return x.vi === w.vi && ckOK(inp.value, x.hanzi); }));
+    S.answered = true; inp.disabled = true; inp.classList.add(ok ? "correct" : "wrong");
+    if (ok) { S.cleared++; S.streak++; if (!S.missed[w.hanzi]) S.score++; }
+    else { if (!S.missed[w.hanzi]) S.mistakes.push(w); S.missed[w.hanzi] = w; S.round.push(w); S.streak = 0; }
+    sfx(ok ? (S.streak >= 3 ? "combo" : "ok") : "no");
+    $("#fb").innerHTML = '<div class="' + (ok ? "ok" : "no") + '">' + (ok ? "Chính xác!" : skip ? "Từ này là:" : "Chưa đúng, đáp án là:") + '</div><div class="ans"><span class="hz">' + esc(w.hanzi) + '</span> · <span class="py">' + esc(w.pinyin) + "</span></div>" + (ok ? "" : '<div class="psub">Từ này sẽ gặp lại ở cuối.</div>');
+    speak(w);
+    ["#hint", "#skip"].forEach(function (id) { var b = $(id); if (b) b.remove(); });
+    var b = $("#check"); b.textContent = S.i + 1 === S.round.length ? "Xem kết quả" : "Từ tiếp"; b.id = "next"; b.innerHTML += " " + ICONS.next; b.focus();
   }
 
   /* ---------- game ghép cặp ---------- */
@@ -641,8 +702,9 @@
     stopTimer();
     var g = S.game, N = S.round.length, secs = Math.floor((Date.now() - S.t0) / 1000), score = S.score, mist = S.mistakes;
     if (g.kind === "match") { mist = Object.keys(S.missed).map(function (k) { return S.missed[k]; }); score = N - mist.length; }
+    var rw = g.kind === "check" ? S.uniq : S.round; if (g.kind === "check") N = rw.length;
     var pct = Math.round(score / N * 100);
-    var sync = record({ lesson: S.lesson.id, game: g.id, gameName: g.name, score: score, total: N, pct: pct, secs: secs, words: S.round.map(function (w) { return w.hanzi; }), wrong: mist.map(function (w) { return w.hanzi; }) });
+    var sync = record({ lesson: S.lesson.id, game: g.id, gameName: g.name, score: score, total: N, pct: pct, secs: secs, words: rw.map(function (w) { return w.hanzi; }), wrong: mist.map(function (w) { return w.hanzi; }) });
     var b = bestOf(S.lesson.id, g.id) || { best: pct };
     sfx(pct >= 70 ? "win" : "meh");
     var msg = pct === 100 ? "Tuyệt vời, không sai câu nào!" : pct >= 80 ? "Rất tốt, sắp đạt tuyệt đối rồi." : pct >= 50 ? "Khá ổn, ôn lại các từ sai bên dưới nhé." : "Cần luyện thêm, thử chơi lại nhé.";
@@ -667,6 +729,13 @@
     if (t.dataset.mqspeak && MQ.q) return speak(MQ.q.w);
     if (t.dataset.mqNew) { newMini(); $("#mini").innerHTML = miniHtml(); return; }
     if (t.dataset.mq !== undefined && MQ.q && !MQ.answered) { var o = MQ.q.opts[+t.dataset.mq]; o.picked = true; MQ.answered = true; sfx(o.ok ? "ok" : "no"); $("#mini").innerHTML = miniHtml(); return; }
+    if (t.dataset.mix) {
+      var cur = mixSel(), id = String(t.dataset.mix), k = cur.indexOf(id);
+      if (k >= 0) { if (cur.length === 1) { toast("Cần chọn ít nhất 1 bài."); return; } cur.splice(k, 1); } else cur.push(id);
+      var order = mixOpen().map(function (l) { return String(l.id); });
+      setMixSel(cur.sort(function (a, b) { return order.indexOf(a) - order.indexOf(b); })); return renderLesson(mixLesson());
+    }
+    if (t.dataset.mixall) { setMixSel(mixOpen().map(function (l) { return String(l.id); })); return renderLesson(mixLesson()); }
     if (t.dataset.game) return startGame(t.dataset.game);
     if (t.dataset.say !== undefined) return speak(S.lesson.words[+t.dataset.say]);
     if (t.dataset.write !== undefined) return startGame("write", [S.lesson.words[+t.dataset.write]]);
@@ -680,8 +749,8 @@
     if (t.id === "hint") return useHint();
     if (t.id === "mute") return;
     if (t.id === "next") return next();
-    if (t.id === "check") return checkType(false);
-    if (t.id === "skip") return checkType(true);
+    if (t.id === "check") return S.game && S.game.kind === "check" ? checkCheck(false) : checkType(false);
+    if (t.id === "skip") return S.game && S.game.kind === "check" ? checkCheck(true) : checkType(true);
     if (t.dataset.again) return startGame(S.game.id);
     if (t.dataset.retry) return startGame(S.game.id, S.finalMist);
   });
@@ -696,6 +765,8 @@
       else if (/^r$/i.test(k)) replay();
     } else if (kind === "type") {
       if (k === "Enter") { e.preventDefault(); S.answered ? next() : checkType(false); }
+    } else if (kind === "check") {
+      if (k === "Enter") { e.preventDefault(); S.answered ? next() : checkCheck(false); }
     } else if (kind === "flash") {
       if (k === " ") { e.preventDefault(); flip(); }
       else if (k === "ArrowLeft") know(0);
