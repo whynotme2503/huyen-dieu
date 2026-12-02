@@ -152,3 +152,9 @@ Phiếu bài tập soạn sẵn kiểu dịch Việt → Trung (trong `tests3.js
 
 - **Ôn tổng hợp:** đầu trang có các nút "Bài 1, Bài 2…" để người học bật / tắt bài muốn trộn (lưu riêng cho từng học sinh, từng cấp độ). "Chọn tất cả" để trộn lại toàn bộ. Bài tập giáo viên giao cho "Tổng hợp" vẫn dùng tất cả các bài.
 - **Check từ vựng** (thay cho "Nghe → chọn pinyin"): hiện nghĩa tiếng Việt, học sinh gõ chữ Hán. Sai hoặc bấm "Không nhớ" thì từ đó gặp lại ở cuối, chơi đến khi thuộc hết. Điểm = số từ đúng ngay lần đầu. Có nút "Gợi ý pinyin". Các từ cùng nghĩa tiếng Việt (vd 星期天 / 星期日) gõ từ nào cũng tính đúng.
+
+## HSK 2
+
+- Từ vựng HSK2: 15 bài (`window.HD_LESSONS2` trong data.js, id "2-1" … "2-15"), lấy theo Bảng từ vựng cuối giáo trình New HSK 2 (chữ, pinyin, số bài); nghĩa tiếng Việt và từ loại soạn theo ngữ cảnh bài.
+- Bài khóa HSK2 Bài 1 (`HD_TB["2-1"]`): bài khóa, từ mới có chiết tự, ngữ pháp 吧 (2), 是……的, 请 / 让 / 叫; bài tập thêm lấy từ cuối slide.
+- Phiếu "Bài tập dịch câu (Bài 1 - HSK2 3.0)" (`sheet-h2-1-1`): dịch câu (nhận nhiều cách dịch), đọc hiểu, nối câu, sắp xếp, điền từ.

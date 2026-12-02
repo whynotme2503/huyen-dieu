@@ -18480,5 +18480,1517 @@ window.HD_TB = {
     ]
    }
   ]
+ },
+ "2-1": {
+  "zh": "她请我们吃了北京烤鸭",
+  "py": "Tā qǐng wǒmen chīle Běijīng Kǎoyā",
+  "vi": "Chị ấy đã mời chúng em ăn vịt quay Bắc Kinh",
+  "texts": [
+   {
+    "title": "课文一",
+    "scene": {
+     "zh": "在机场",
+     "py": "Zài jīchǎng",
+     "vi": "Ở sân bay · được chị gái cô giáo ra đón"
+    },
+    "img": "img/tb/2-1-1.jpg",
+    "audio": "audio/tb/2-1-1.mp3",
+    "words": [
+     0,
+     4
+    ],
+    "lines": [
+     {
+      "who": "白家月",
+      "zh": "请问，您是王一飞老师的姐姐吗？",
+      "py": "Qǐngwèn, nín shì Wáng Yīfēi lǎoshī de jiějie ma?",
+      "vi": "Xin hỏi, chị là chị gái của cô giáo Vương Nhất Phi phải không ạ?"
+     },
+     {
+      "who": "王一雪",
+      "zh": "是的，你们就是她的学生吧？",
+      "py": "Shì de, nǐmen jiù shì tā de xuésheng ba?",
+      "vi": "Đúng rồi, các em chính là học sinh của cô ấy phải không?"
+     },
+     {
+      "who": "白家月",
+      "zh": "对。我是白家月，她是安妮。",
+      "py": "Duì. Wǒ shì Bái Jiāyuè, tā shì Ānnī.",
+      "vi": "Vâng. Em là Bạch Gia Nguyệt, bạn ấy là Annie."
+     },
+     {
+      "who": "王一雪",
+      "zh": "你们好，我叫王一雪。一飞给我打电话了，让我来接你们。",
+      "py": "Nǐmen hǎo, wǒ jiào Wáng Yīxuě. Yīfēi gěi wǒ dǎ diànhuà le, ràng wǒ lái jiē nǐmen.",
+      "vi": "Chào các em, chị tên là Vương Nhất Tuyết. Nhất Phi đã gọi điện cho chị, bảo chị đến đón các em."
+     },
+     {
+      "who": "白家月、安妮",
+      "zh": "谢谢您。",
+      "py": "Xièxie nín.",
+      "vi": "Cảm ơn chị ạ."
+     },
+     {
+      "who": "王一雪",
+      "zh": "不客气。",
+      "py": "Bú kèqi.",
+      "vi": "Không có gì."
+     }
+    ],
+    "qs": [
+     [
+      "王一雪是谁？",
+      "她是王一飞老师的姐姐。",
+      "Cô ấy là chị gái của cô giáo Vương Nhất Phi."
+     ],
+     [
+      "谁给王一雪打电话了？",
+      "王一飞给她打电话了。",
+      "Vương Nhất Phi đã gọi điện cho cô ấy."
+     ],
+     [
+      "王一飞让王一雪做什么？",
+      "让她来接白家月和安妮。",
+      "Bảo cô ấy đến đón Bạch Gia Nguyệt và Annie."
+     ]
+    ]
+   },
+   {
+    "title": "课文二",
+    "scene": {
+     "zh": "在车上",
+     "py": "Zài chē shang",
+     "vi": "Trên xe của chị Vương Nhất Tuyết"
+    },
+    "img": "img/tb/2-1-2.jpg",
+    "audio": "audio/tb/2-1-2.mp3",
+    "words": [
+     4,
+     6
+    ],
+    "lines": [
+     {
+      "who": "王一雪",
+      "zh": "你们是第一次来北京吗？",
+      "py": "Nǐmen shì dì-yī cì lái Běijīng ma?",
+      "vi": "Các em là lần đầu tiên đến Bắc Kinh à?"
+     },
+     {
+      "who": "白家月",
+      "zh": "是的，我们都是第一次来。",
+      "py": "Shì de, wǒmen dōu shì dì-yī cì lái.",
+      "vi": "Vâng, chúng em đều là lần đầu đến."
+     },
+     {
+      "who": "王一雪",
+      "zh": "你们是来学中文的吗？",
+      "py": "Nǐmen shì lái xué Zhōngwén de ma?",
+      "vi": "Các em đến để học tiếng Trung à?"
+     },
+     {
+      "who": "安妮",
+      "zh": "不是，我们是来旅游的。",
+      "py": "Bú shì, wǒmen shì lái lǚyóu de.",
+      "vi": "Không ạ, chúng em đến để du lịch."
+     },
+     {
+      "who": "王一雪",
+      "zh": "我这几天都不忙，你们有事就找我。",
+      "py": "Wǒ zhè jǐ tiān dōu bù máng, nǐmen yǒu shì jiù zhǎo wǒ.",
+      "vi": "Mấy hôm nay chị đều không bận, các em có việc gì thì cứ tìm chị."
+     },
+     {
+      "who": "白家月",
+      "zh": "好的，谢谢您。",
+      "py": "Hǎo de, xièxie nín.",
+      "vi": "Vâng, cảm ơn chị ạ."
+     }
+    ],
+    "qs": [
+     [
+      "白家月和安妮是第一次来北京吗？",
+      "是的，她们都是第一次来。",
+      "Đúng vậy, họ đều là lần đầu đến."
+     ],
+     [
+      "她们是来做什么的？",
+      "她们是来旅游的。",
+      "Họ đến để du lịch."
+     ],
+     [
+      "王一雪这几天忙吗？",
+      "不忙，她说有事就找她。",
+      "Không bận, cô ấy nói có việc gì thì cứ tìm cô ấy."
+     ]
+    ]
+   },
+   {
+    "title": "课文三",
+    "scene": {
+     "zh": "打电话",
+     "py": "Dǎ diànhuà",
+     "vi": "Trần Thiên Trung gọi điện nhờ giúp"
+    },
+    "img": "img/tb/2-1-3.jpg",
+    "audio": "audio/tb/2-1-3.mp3",
+    "words": [
+     6,
+     10
+    ],
+    "lines": [
+     {
+      "who": "陈天中",
+      "zh": "喂，家月，你明天有时间吗？我想请你帮个忙。",
+      "py": "Wèi, Jiāyuè, nǐ míngtiān yǒu shíjiān ma? Wǒ xiǎng qǐng nǐ bāng ge máng.",
+      "vi": "A lô, Gia Nguyệt, mai cậu có thời gian không? Mình muốn nhờ cậu giúp một việc."
+     },
+     {
+      "who": "白家月",
+      "zh": "不好意思，天中，我已经到北京了。",
+      "py": "Bù hǎoyìsi, Tiānzhōng, wǒ yǐjīng dào Běijīng le.",
+      "vi": "Xin lỗi nhé Thiên Trung, mình đã đến Bắc Kinh rồi."
+     },
+     {
+      "who": "陈天中",
+      "zh": "你是什么时候到的？",
+      "py": "Nǐ shì shénme shíhou dào de?",
+      "vi": "Cậu đến lúc nào vậy?"
+     },
+     {
+      "who": "白家月",
+      "zh": "我是今天早上到的。你有事可以叫李文帮忙，他还在学校呢。",
+      "py": "Wǒ shì jīntiān zǎoshang dào de. Nǐ yǒu shì kěyǐ jiào Lǐ Wén bāngmáng, tā hái zài xuéxiào ne.",
+      "vi": "Mình đến sáng nay. Cậu có việc thì có thể nhờ Lý Văn giúp, cậu ấy vẫn còn ở trường đấy."
+     },
+     {
+      "who": "陈天中",
+      "zh": "好的，那我给他打个电话。",
+      "py": "Hǎo de, nà wǒ gěi tā dǎ ge diànhuà.",
+      "vi": "Được, vậy mình gọi điện cho cậu ấy."
+     },
+     {
+      "who": "白家月",
+      "zh": "好，再见！",
+      "py": "Hǎo, zàijiàn!",
+      "vi": "Ừ, tạm biệt!"
+     }
+    ],
+    "qs": [
+     [
+      "陈天中想请白家月做什么？",
+      "想请她帮个忙。",
+      "Muốn nhờ cô ấy giúp một việc."
+     ],
+     [
+      "白家月是什么时候到北京的？",
+      "她是今天早上到的。",
+      "Cô ấy đến sáng nay."
+     ],
+     [
+      "白家月让陈天中找谁帮忙？",
+      "找李文帮忙。",
+      "Tìm Lý Văn giúp."
+     ]
+    ]
+   },
+   {
+    "title": "课文四",
+    "scene": {
+     "zh": "发消息",
+     "py": "Fā xiāoxi",
+     "vi": "Bạch Gia Nguyệt nhắn tin cho cô Vương từ khách sạn"
+    },
+    "img": "img/tb/2-1-4.jpg",
+    "audio": "audio/tb/2-1-4.mp3",
+    "words": [
+     10,
+     15
+    ],
+    "prose": true,
+    "lines": [
+     {
+      "who": "",
+      "zh": "王老师，我们已经到北京了，是您姐姐来接的我们。",
+      "py": "Wáng lǎoshī, wǒmen yǐjīng dào Běijīng le, shì nín jiějie lái jiē de wǒmen.",
+      "vi": "Cô Vương ơi, chúng em đã đến Bắc Kinh rồi, là chị gái cô đến đón chúng em."
+     },
+     {
+      "who": "",
+      "zh": "她请我们吃了北京烤鸭，还给我们介绍了很多东西。",
+      "py": "Tā qǐng wǒmen chīle Běijīng Kǎoyā, hái gěi wǒmen jièshàole hěn duō dōngxi.",
+      "vi": "Chị ấy mời chúng em ăn vịt quay Bắc Kinh, còn giới thiệu cho chúng em rất nhiều thứ."
+     },
+     {
+      "who": "",
+      "zh": "我们的中文不太好，有时不太懂她的意思。",
+      "py": "Wǒmen de Zhōngwén bú tài hǎo, yǒushí bú tài dǒng tā de yìsi.",
+      "vi": "Tiếng Trung của chúng em chưa tốt lắm, có lúc không hiểu lắm ý chị ấy."
+     }
+    ],
+    "qs": [
+     [
+      "白家月她们到北京了吗？",
+      "已经到了。",
+      "Đã đến rồi."
+     ],
+     [
+      "谁请她们吃了北京烤鸭？",
+      "王老师的姐姐王一雪。",
+      "Chị gái cô Vương, Vương Nhất Tuyết."
+     ],
+     [
+      "她们都懂王一雪的意思吗？",
+      "不都懂，她们有时不太懂她的意思。",
+      "Không phải lúc nào cũng hiểu, có lúc họ không hiểu lắm ý cô ấy."
+     ]
+    ]
+   }
+  ],
+  "words": [
+   {
+    "w": "就",
+    "py": "jiù",
+    "mean": "chính là; là đã; thì, liền (phó từ)",
+    "lines": [
+     "Chiết tự: 就 = 京 (kinh đô) + 尤 (nổi bật). Tới được kinh đô, nơi nổi bật nhất → đã tới đích: “chính là đây”, “thế là xong”.",
+     "就是 jiù shì - chính là｜有事就…… yǒu shì jiù… - có việc thì…｜马上就来 mǎshàng jiù lái - tới ngay",
+     "你们就是她的学生吧？",
+     "你们有事就找我。",
+     "Chú ý: 就 luôn đứng trước động từ (hoặc trước 是), không đứng đầu câu."
+    ]
+   },
+   {
+    "w": "给",
+    "py": "gěi",
+    "mean": "cho (giới từ)",
+    "lines": [
+     "Chiết tự: 给 = 纟 (sợi tơ) + 合 (hợp lại). Lấy sợi dây buộc gói quà lại rồi trao cho người khác → cho, đưa.",
+     "给……打电话 gěi… dǎ diànhuà - gọi điện cho…｜送给 sòng gěi - tặng cho｜给我 gěi wǒ - đưa cho tôi",
+     "一飞给我打电话了。",
+     "我给妈妈买了一个杯子。",
+     "Chú ý: Giới từ: 给 + người + động từ. Động từ (HSK 1): 请给我一杯茶。"
+    ]
+   },
+   {
+    "w": "让",
+    "py": "ràng",
+    "mean": "bảo, để, cho phép, nhờ (động từ)",
+    "lines": [
+     "Chiết tự: 让 = 讠 (lời nói) + 上 (bên trên). Lời nói của người bề trên → bảo ai đó làm gì, cho phép ai làm gì.",
+     "让我来 ràng wǒ lái - để tôi làm｜让我想想 ràng wǒ xiǎngxiang - để tôi nghĩ đã｜让他等 ràng tā děng - bảo anh ấy đợi",
+     "一飞让我来接你们。",
+     "妈妈让我去买水果。",
+     "Chú ý: Mẫu: A + 让 + B + làm gì → B là người làm việc đó."
+    ]
+   },
+   {
+    "w": "接",
+    "py": "jiē",
+    "mean": "đón (động từ)",
+    "lines": [
+     "Chiết tự: 接 = 扌 (tay) + 妾 (người). Đưa tay ra nắm lấy người vừa tới → đón, tiếp nhận.",
+     "接人 jiē rén - đón người｜接电话 jiē diànhuà - nghe máy｜去机场接 qù jīchǎng jiē - ra sân bay đón",
+     "你在哪儿？我去接你。",
+     "明天我去机场接朋友。",
+     "Chú ý: 接 đón ↔ 送 sòng tiễn."
+    ]
+   },
+   {
+    "w": "次",
+    "py": "cì",
+    "mean": "lần (lượng từ)",
+    "lines": [
+     "Chiết tự: 次 = 冫 (hai nét ~ 二) + 欠 (người há miệng). Người há miệng đếm “một, hai…” → thứ tự, lần thứ mấy.",
+     "第一次 dì-yī cì - lần đầu tiên｜上次 · 下次 shàng cì · xià cì - lần trước · lần sau｜这次 zhè cì - lần này",
+     "你们是第一次来北京吗？",
+     "我去了两次西安。",
+     "Chú ý: V + 次 + nơi chốn: 去了两次北京 · V + người + 次: 找了他两次."
+    ]
+   },
+   {
+    "w": "旅游",
+    "py": "lǚyóu",
+    "mean": "du lịch (động từ)",
+    "lines": [
+     "Chiết tự: 旅 = 方 (lá cờ) + 从 (đoàn người); 游 = 氵 (nước) + 斿 (cờ bay). Đoàn người đi theo lá cờ hướng dẫn viên, dạo chơi sông nước → đi du lịch.",
+     "去……旅游 qù … lǚyóu - đi … du lịch｜旅客 lǚkè - hành khách｜游泳 yóuyǒng - bơi",
+     "我们是来旅游的。",
+     "明年我想去中国旅游。",
+     "Chú ý: 去北京旅游 ✓ · 旅游北京 ✗ (旅游 không đi với tân ngữ chỉ nơi)."
+    ]
+   },
+   {
+    "w": "帮忙",
+    "py": "bāngmáng",
+    "mean": "giúp đỡ, giúp một tay (động từ)",
+    "lines": [
+     "Chiết tự: 帮 = 邦 (nước) + 巾 (khăn); 忙 = 忄 (tim) + 亡 (mất). Bận đến “mất cả tâm trí” → lúc đó cần người giúp một tay.",
+     "帮个忙 bāng ge máng - giúp một việc｜帮我 bāng wǒ - giúp tôi｜帮助 bāngzhù - giúp đỡ (+ người)",
+     "他很忙，我们去帮忙吧。",
+     "你有事可以叫李文帮忙。",
+     "Chú ý: 帮忙 là từ ly hợp: 帮个忙 · 帮我一个忙 · 帮忙我 ✗ → 帮我 / 帮助我."
+    ]
+   },
+   {
+    "w": "不好意思",
+    "py": "bù hǎoyìsi",
+    "mean": "xin lỗi, áy náy, ngại",
+    "lines": [
+     "Chiết tự: 意 = 音 (âm thanh) + 心 (tim). Tiếng nói trong lòng là “ý”; 不好意思 = trong lòng thấy “không ổn” → ngại, áy náy.",
+     "对不起 duìbuqǐ - xin lỗi (có lỗi thật)｜没关系 méi guānxi - không sao｜真不好意思 zhēn bù hǎoyìsi - thật ngại quá",
+     "不好意思，我已经到北京了。",
+     "不好意思，请问机场在哪儿？",
+     "Chú ý: 不好意思 nhẹ hơn 对不起: từ chối khéo, làm phiền, hơi ngại."
+    ]
+   },
+   {
+    "w": "已经",
+    "py": "yǐjīng",
+    "mean": "đã (phó từ)",
+    "lines": [
+     "Chiết tự: 已: hình con rắn cuộn - đã xong; 经 = 纟 (sợi tơ) + 又 (bàn tay) + 工 (khung cửi). Tay giăng tơ lên khung cửi xong xuôi → việc đã xong rồi.",
+     "已经……了 yǐjīng … le - đã … rồi｜已经到了 yǐjīng dào le - đã tới rồi｜经常 jīngcháng - thường xuyên",
+     "我已经吃饭了。",
+     "他已经回家了。",
+     "Chú ý: 已 yǐ (hở một nửa) · 己 jǐ (自己) · 巳 sì (kín) - dễ nhầm!"
+    ]
+   },
+   {
+    "w": "那",
+    "py": "nà",
+    "mean": "vậy thì, thế thì (liên từ)",
+    "lines": [
+     "Chiết tự: 那 = 冄 (âm đọc) + 阝 (vùng đất). Vùng đất ở tận đằng xa → “kia”; tiếp lời người khác → “vậy thì”.",
+     "那 nà - kia (HSK 1)｜那么 nàme - vậy thì｜那我们 nà wǒmen - thế thì chúng ta",
+     "好的，那我给他打个电话。",
+     "你不忙？那我们去吃饭吧！",
+     "Chú ý: 那 (liên từ) đứng đầu câu, nối theo ý người kia vừa nói."
+    ]
+   },
+   {
+    "w": "介绍",
+    "py": "jièshào",
+    "mean": "giới thiệu (động từ)",
+    "lines": [
+     "Chiết tự: 介 = 人 (người) + 八 (tách hai bên); 绍 = 纟 (sợi dây) + 召 (gọi lại). Người đứng giữa hai bên, nối dây, gọi hai người lại làm quen → giới thiệu.",
+     "介绍一下 jièshào yíxià - giới thiệu một chút｜自我介绍 zìwǒ jièshào - tự giới thiệu｜给……介绍 gěi … jièshào - giới thiệu cho…",
+     "她还给我们介绍了很多东西。",
+     "请你介绍一下你的家。",
+     "Chú ý: Mẫu hay dùng: 我给你们介绍一下……"
+    ]
+   },
+   {
+    "w": "有时",
+    "py": "yǒushí",
+    "mean": "có lúc, có khi (phó từ)",
+    "lines": [
+     "Chiết tự: 有 = 又 (bàn tay) + 月 (miếng thịt) → “có”; 时 = 日 (mặt trời) + 寸 (tấc) → “thời gian”. 有时 = có lúc.",
+     "有时候 yǒu shíhou - có lúc (khẩu ngữ)｜有的时候 yǒude shíhou - có những lúc｜时间 shíjiān - thời gian",
+     "我们有时不太懂她的意思。",
+     "我有时坐公交车，有时打车。",
+     "Chú ý: 有时 đứng trước động từ hoặc đầu câu."
+    ]
+   },
+   {
+    "w": "懂",
+    "py": "dǒng",
+    "mean": "hiểu (động từ)",
+    "lines": [
+     "Chiết tự: 懂 = 忄 (tim) + 董 (âm đọc). Điều gì vào tới tim rồi thì mới thật sự “hiểu”.",
+     "听懂 tīngdǒng - nghe hiểu｜看懂 kàndǒng - đọc / xem hiểu｜懂了吗？ dǒng le ma? - hiểu chưa?",
+     "你说的我都懂了。",
+     "老师说的话，你听懂了吗？",
+     "Chú ý: 知道 = biết (thông tin) · 懂 = hiểu (nghĩa, nội dung)."
+    ]
+   },
+   {
+    "w": "意思",
+    "py": "yìsi",
+    "mean": "ý, ý nghĩa (danh từ)",
+    "lines": [
+     "Chiết tự: 意 = 音 (âm thanh) + 心 (tim); 思 = 田 (cái đầu) + 心 (tim). Tiếng nói trong lòng là “ý”; đầu và tim cùng làm việc là “nghĩ”.",
+     "有意思 yǒu yìsi - thú vị, hay｜没意思 méi yìsi - chán, vô vị｜什么意思？ shénme yìsi? - nghĩa là gì?",
+     "这个汉字是什么意思？",
+     "他的意思是明天去。",
+     "Chú ý: Hai nghĩa: ý nghĩa của từ (这个字的意思) · ý của người nói (她的意思)."
+    ]
+   },
+   {
+    "w": "北京烤鸭",
+    "py": "Běijīng Kǎoyā",
+    "mean": "vịt quay Bắc Kinh (danh từ riêng)",
+    "lines": [
+     "Chiết tự: 烤 = 火 (lửa) + 考 (âm đọc); 鸭 = 甲 (âm đọc) + 鸟 (chim). Đặt lên lửa → nướng, quay; loài chim kêu “yā yā” → con vịt.",
+     "鸭子 yāzi - con vịt｜烤肉 kǎoròu - thịt nướng｜一只烤鸭 yì zhī kǎoyā - một con vịt quay",
+     "她请我们吃了北京烤鸭。",
+     "我们要一只烤鸭。",
+     "Chú ý: Món nổi tiếng nhất Bắc Kinh: đầu bếp lạng vịt thành lát mỏng, cuộn với bánh tráng, chấm tương ngọt, thêm hành và dưa chuột."
+    ]
+   }
+  ],
+  "grammar": [
+   {
+    "title": "语气助词 “吧”（2）",
+    "sub": "Đoán rồi hỏi lại: … phải không?",
+    "intro": "Câu trần thuật + 吧？: người nói đã đoán được khoảng 80%, hỏi lại cho chắc, nghĩa là “… phải không?”. Khác với 吗: dùng 吗 khi chưa biết, hỏi thật.",
+    "formula": [
+     "câu trần thuật",
+     "吧？"
+    ],
+    "keys": [
+     1
+    ],
+    "uses": [
+     [
+      "Đoán về người",
+      "",
+      "你是安妮吧？"
+     ],
+     [
+      "Đoán về sự việc",
+      "",
+      "她唱歌很好听吧？"
+     ]
+    ],
+    "compare": [
+     [
+      "吗",
+      "chưa biết, hỏi thật: 你是老师吗？"
+     ],
+     [
+      "吧 (2)",
+      "đã đoán, chờ xác nhận: 你是老师吧？"
+     ],
+     [
+      "吧 (1) · HSK 1",
+      "đề nghị: 我们走吧！"
+     ]
+    ],
+    "notes": [
+     [
+      "Câu hỏi với 吧 không dùng thêm từ để hỏi (谁、什么、哪儿…):",
+      "你是谁吧？",
+      "✗"
+     ]
+    ],
+    "ex": [
+     {
+      "zh": "你们就是她的学生吧？",
+      "py": "Nǐmen jiù shì tā de xuésheng ba?",
+      "vi": "Các em chính là học sinh của cô ấy phải không?"
+     },
+     {
+      "zh": "你是安妮吧？",
+      "py": "Nǐ shì Ānnī ba?",
+      "vi": "Bạn là Annie phải không?"
+     },
+     {
+      "zh": "她唱歌很好听吧？",
+      "py": "Tā chàng gē hěn hǎotīng ba?",
+      "vi": "Cô ấy hát hay lắm phải không?"
+     },
+     {
+      "zh": "这是北京烤鸭吧？",
+      "py": "Zhè shì Běijīng Kǎoyā ba?",
+      "vi": "Đây là vịt quay Bắc Kinh phải không?"
+     }
+    ],
+    "tasks": [
+     {
+      "t": "choice",
+      "q": "Bạn chưa biết gì, muốn hỏi thật: “Bạn là giáo viên à?”",
+      "opts": [
+       "你是老师吗？",
+       "你是老师吧？"
+      ],
+      "a": 0,
+      "exp": "Chưa biết, hỏi thật → 吗."
+     },
+     {
+      "t": "choice",
+      "q": "Bạn đoán khá chắc người kia là học sinh, hỏi lại cho chắc:",
+      "opts": [
+       "你是学生吗？",
+       "你是学生吧？"
+      ],
+      "a": 1,
+      "exp": "Đã đoán, chờ xác nhận → 吧."
+     },
+     {
+      "t": "choice",
+      "q": "Câu nào đúng?",
+      "opts": [
+       "你是谁吧？",
+       "你是王老师吧？"
+      ],
+      "a": 1,
+      "exp": "吧 không đi với từ để hỏi."
+     },
+     {
+      "t": "choice",
+      "q": "我们走 ____！（đề nghị）",
+      "opts": [
+       "吧",
+       "吗"
+      ],
+      "a": 0,
+      "exp": "吧 (1): đề nghị."
+     },
+     {
+      "t": "order",
+      "q": "Sắp xếp thành câu đúng:",
+      "tok": [
+       "你们",
+       "就是",
+       "她的学生",
+       "吧"
+      ],
+      "a": "你们就是她的学生吧"
+     },
+     {
+      "t": "open",
+      "q": "Dùng 吧 hỏi lại theo điều bạn đoán.",
+      "items": [
+       [
+        "Bạn đoán đây là sách của bạn mình.",
+        "这是你的书吧？"
+       ],
+       [
+        "Bạn đoán người kia đến để du lịch.",
+        "你是来旅游的吧？"
+       ],
+       [
+        "Bạn thấy bạn mình có vẻ rất bận.",
+        "你很忙吧？"
+       ]
+      ]
+     }
+    ],
+    "after": 0
+   },
+   {
+    "badge": "小语助力",
+    "title": "“就” · ba cách hiểu",
+    "sub": "chính là · là đã · thì, liền",
+    "intro": "就 là từ rất hay gặp, có ba cách hiểu chính. Nhìn vào phía sau 就 để đoán nghĩa.",
+    "uses": [
+     [
+      "① chính là · 就 + 是 (nhấn mạnh, khẳng định)",
+      "",
+      "他就是我的中文老师。"
+     ],
+     [
+      "② là đã (sớm, nhanh) · thời gian + 就 + V + 了",
+      "",
+      "我早上六点就起床了。"
+     ],
+     [
+      "③ thì, liền · điều kiện / việc trước，就 + kết quả",
+      "Hay gặp: 有事就……",
+      "下课了，我就回家。"
+     ]
+    ],
+    "notes": [
+     [
+      "Ý ② thường đi với 了:",
+      "他八点就到了。",
+      ""
+     ]
+    ],
+    "after": 0
+   },
+   {
+    "title": "“是……的” 句",
+    "sub": "Nhấn mạnh thời gian, nơi chốn, cách thức… của việc ĐÃ xảy ra",
+    "intro": "Khi việc đã xảy ra rồi, muốn nhấn mạnh một chi tiết (khi nào, ở đâu, bằng cách nào, với ai, để làm gì) thì dùng 是……的: đặt chi tiết đó giữa 是 và động từ, cuối câu thêm 的.",
+    "formula": [
+     "S",
+     "是",
+     "chi tiết",
+     "V",
+     "的"
+    ],
+    "keys": [
+     1,
+     4
+    ],
+    "uses": [
+     [
+      "Khi nào",
+      "",
+      "你是什么时候来的？"
+     ],
+     [
+      "Bằng cách nào",
+      "",
+      "他是坐飞机来的。"
+     ],
+     [
+      "Ở đâu",
+      "",
+      "苹果是在哪儿买的？"
+     ],
+     [
+      "Với ai / để làm gì",
+      "",
+      "我们是来旅游的。"
+     ]
+    ],
+    "compare": [
+     [
+      "我是昨天来的。",
+      "nhấn mạnh thời gian của việc đã xảy ra"
+     ],
+     [
+      "我昨天来了。",
+      "chỉ kể là việc đã xảy ra"
+     ]
+    ],
+    "notes": [
+     [
+      "Câu khẳng định và câu hỏi có thể bỏ 是:",
+      "苹果在哪儿买的？",
+      ""
+     ],
+     [
+      "Câu phủ định KHÔNG được bỏ 是:",
+      "我们不坐出租车去的",
+      "✗ → 我们不是坐出租车去的 ✓"
+     ],
+     [
+      "Đã dùng 是……的 thì không dùng 了:",
+      "我是昨天来了",
+      "✗ → 我是昨天来的 ✓"
+     ]
+    ],
+    "ex": [
+     {
+      "zh": "你是什么时候来的？",
+      "py": "Nǐ shì shénme shíhou lái de?",
+      "vi": "Bạn đến lúc nào?"
+     },
+     {
+      "zh": "我是昨天来的。",
+      "py": "Wǒ shì zuótiān lái de.",
+      "vi": "Tôi đến hôm qua."
+     },
+     {
+      "zh": "他是坐飞机来的。",
+      "py": "Tā shì zuò fēijī lái de.",
+      "vi": "Anh ấy đến bằng máy bay."
+     },
+     {
+      "zh": "我们不是坐出租车去的。",
+      "py": "Wǒmen bú shì zuò chūzūchē qù de.",
+      "vi": "Chúng tôi không đi bằng taxi."
+     },
+     {
+      "zh": "她不是一个人来的。",
+      "py": "Tā bú shì yí ge rén lái de.",
+      "vi": "Cô ấy không đến một mình."
+     }
+    ],
+    "tasks": [
+     {
+      "t": "choice",
+      "q": "Câu nào đúng?",
+      "opts": [
+       "我是昨天来了。",
+       "我是昨天来的。"
+      ],
+      "a": 1,
+      "exp": "Dùng 是……的 thì không dùng 了."
+     },
+     {
+      "t": "choice",
+      "q": "Câu nào đúng?",
+      "opts": [
+       "我们不坐出租车去的。",
+       "我们不是坐出租车去的。"
+      ],
+      "a": 1,
+      "exp": "Câu phủ định không được bỏ 是."
+     },
+     {
+      "t": "choice",
+      "q": "A：你是怎么来的？　B：我是 ____ 来的。",
+      "opts": [
+       "昨天",
+       "坐飞机",
+       "和安妮"
+      ],
+      "a": 1,
+      "exp": "Hỏi 怎么 → trả lời cách thức."
+     },
+     {
+      "t": "choice",
+      "q": "A：你是和谁来的？　B：____",
+      "opts": [
+       "我是坐飞机来的。",
+       "我是昨天来的。",
+       "我是和安妮来的。"
+      ],
+      "a": 2,
+      "exp": "Hỏi 和谁 → trả lời người đi cùng."
+     },
+     {
+      "t": "order",
+      "q": "Sắp xếp thành câu đúng:",
+      "tok": [
+       "你",
+       "是",
+       "什么时候",
+       "到",
+       "的"
+      ],
+      "a": "你是什么时候到的"
+     },
+     {
+      "t": "order",
+      "q": "Sắp xếp thành câu đúng:",
+      "tok": [
+       "我们",
+       "是",
+       "来",
+       "旅游",
+       "的"
+      ],
+      "a": "我们是来旅游的"
+     },
+     {
+      "t": "open",
+      "q": "Đặt câu hỏi với 是……的 cho phần trong ngoặc.",
+      "items": [
+       [
+        "他是坐火车来的。（hỏi cách thức）",
+        "他是怎么来的？"
+       ],
+       [
+        "她是在北京买的。（hỏi nơi chốn）",
+        "她是在哪儿买的？"
+       ],
+       [
+        "我是和朋友来的。（hỏi đi cùng ai）",
+        "你是和谁来的？"
+       ]
+      ]
+     }
+    ],
+    "after": 1
+   },
+   {
+    "title": "兼语句 “请 / 让 / 叫”",
+    "sub": "Câu kiêm ngữ: mời / bảo ai làm gì",
+    "intro": "Trong câu S + 请 / 让 / 叫 + người + V, “người” vừa là tân ngữ của 请 / 让 / 叫, vừa là người làm hành động phía sau. 请 = mời, nhờ (lịch sự); 让 = bảo, để; 叫 = bảo, gọi (khẩu ngữ).",
+    "formula": [
+     "S",
+     "请 / 让 / 叫",
+     "người",
+     "V"
+    ],
+    "keys": [
+     1,
+     2
+    ],
+    "uses": [
+     [
+      "请 · mời, nhờ (lịch sự)",
+      "",
+      "我想请你帮个忙。"
+     ],
+     [
+      "让 · bảo, để",
+      "",
+      "王老师让我们说中文。"
+     ],
+     [
+      "叫 · bảo, gọi (khẩu ngữ)",
+      "",
+      "妈妈叫孩子们回家。"
+     ]
+    ],
+    "compare": [
+     [
+      "我请你喝茶。",
+      "“你” vừa là người được mời, vừa là người uống trà"
+     ],
+     [
+      "一飞让我来接你们。",
+      "“我” là người được bảo, cũng là người đi đón"
+     ]
+    ],
+    "notes": [
+     [
+      "Phủ định: 不 / 没 đặt trước 请 / 让 / 叫:",
+      "妈妈不让我看电视。",
+      ""
+     ]
+    ],
+    "ex": [
+     {
+      "zh": "我想请你帮个忙。",
+      "py": "Wǒ xiǎng qǐng nǐ bāng ge máng.",
+      "vi": "Tôi muốn nhờ bạn giúp một việc."
+     },
+     {
+      "zh": "王老师让我们说中文。",
+      "py": "Wáng lǎoshī ràng wǒmen shuō Zhōngwén.",
+      "vi": "Cô Vương bảo chúng tôi nói tiếng Trung."
+     },
+     {
+      "zh": "妈妈叫孩子们回家。",
+      "py": "Māma jiào háizimen huí jiā.",
+      "vi": "Mẹ gọi các con về nhà."
+     },
+     {
+      "zh": "一飞让我来接你们。",
+      "py": "Yīfēi ràng wǒ lái jiē nǐmen.",
+      "vi": "Nhất Phi bảo chị đến đón các em."
+     }
+    ],
+    "tasks": [
+     {
+      "t": "choice",
+      "q": "明天我想 ____ 你吃饭。（mời, lịch sự）",
+      "opts": [
+       "请",
+       "叫"
+      ],
+      "a": 0,
+      "exp": "Mời lịch sự → 请."
+     },
+     {
+      "t": "choice",
+      "q": "Câu nào đúng?",
+      "opts": [
+       "王老师让我们说中文。",
+       "王老师让说中文我们。"
+      ],
+      "a": 0,
+      "exp": "S + 让 + người + V."
+     },
+     {
+      "t": "choice",
+      "q": "Trong câu “一飞让我来接你们”, ai là người đi đón?",
+      "opts": [
+       "一飞",
+       "我",
+       "你们"
+      ],
+      "a": 1,
+      "exp": "Người đứng sau 让 là người làm việc đó."
+     },
+     {
+      "t": "choice",
+      "q": "Câu nào đúng?",
+      "opts": [
+       "妈妈让我不去买茶。",
+       "妈妈不让我去买茶。"
+      ],
+      "a": 1,
+      "exp": "Phủ định đặt trước 让."
+     },
+     {
+      "t": "order",
+      "q": "Sắp xếp thành câu đúng:",
+      "tok": [
+       "妈妈",
+       "让",
+       "我",
+       "去",
+       "买水果"
+      ],
+      "a": "妈妈让我去买水果"
+     },
+     {
+      "t": "order",
+      "q": "Sắp xếp thành câu đúng:",
+      "tok": [
+       "我",
+       "想",
+       "请你",
+       "帮个忙"
+      ],
+      "a": "我想请你帮个忙"
+     },
+     {
+      "t": "open",
+      "q": "Dịch sang tiếng Trung (dùng 请 / 让 / 叫).",
+      "items": [
+       [
+        "Tôi muốn mời bạn uống trà.",
+        "我想请你喝茶。"
+       ],
+       [
+        "Thầy bảo chúng tôi đọc bài khóa.",
+        "老师让我们读课文。"
+       ],
+       [
+        "Mẹ gọi tôi về nhà ăn cơm.",
+        "妈妈叫我回家吃饭。"
+       ]
+      ]
+     }
+    ],
+    "after": 2
+   }
+  ],
+  "practice": [
+   {
+    "bank": [
+     "帮忙",
+     "已经",
+     "意思",
+     "介绍",
+     "有时"
+    ],
+    "items": [
+     [
+      "我 ___ 去电影院看个电影。",
+      "有时"
+     ],
+     [
+      "上课要多听、多说，你懂我的 ___ 吗？",
+      "意思"
+     ],
+     [
+      "这 ___ 是我第三次来北京了。",
+      "已经"
+     ],
+     [
+      "安妮，我给你 ___ 一下，这是李文。",
+      "介绍"
+     ],
+     [
+      "今天的工作太多了！那你找个人来 ___ 吧。",
+      "帮忙"
+     ]
+    ]
+   },
+   {
+    "title": "短文填空 · Điền từ vào đoạn văn",
+    "bank": [
+     "已经",
+     "接",
+     "请",
+     "介绍",
+     "次",
+     "有时",
+     "意思",
+     "就",
+     "让"
+    ],
+    "passage": "昨天我___到北京了。王老师的姐姐来机场___我。她___我吃了北京烤鸭，还给我___了很多东西。这是我第一___来北京，我的中文不太好，___不懂她的___。她说：“你有事___找我。”",
+    "items": [
+     [
+      null,
+      "已经"
+     ],
+     [
+      null,
+      "接"
+     ],
+     [
+      null,
+      "请"
+     ],
+     [
+      null,
+      "介绍"
+     ],
+     [
+      null,
+      "次"
+     ],
+     [
+      null,
+      "有时"
+     ],
+     [
+      null,
+      "意思"
+     ],
+     [
+      null,
+      "就"
+     ]
+    ]
+   }
+  ],
+  "extra": [
+   {
+    "title": "看图猜一猜 · Nhìn tranh, đoán bằng 吧？",
+    "sub": "Nhìn tranh, dùng 吧 hỏi lại điều bạn đoán.",
+    "tasks": [
+     {
+      "t": "open",
+      "q": "图一",
+      "items": [
+       [
+        "这是……？",
+        "这是北京烤鸭吧？"
+       ]
+      ],
+      "img": "img/tb/2-1-p1.jpg"
+     },
+     {
+      "t": "open",
+      "q": "图二",
+      "items": [
+       [
+        "你们是来……？",
+        "你们是来旅游的吧？"
+       ]
+      ],
+      "img": "img/tb/2-1-p2.jpg"
+     },
+     {
+      "t": "open",
+      "q": "图三",
+      "items": [
+       [
+        "您是……？",
+        "您是王老师的姐姐吧？"
+       ]
+      ],
+      "img": "img/tb/2-1-p3.jpg"
+     },
+     {
+      "t": "open",
+      "q": "图四",
+      "items": [
+       [
+        "你很忙……？",
+        "你很忙吧？我帮你吧！"
+       ]
+      ],
+      "img": "img/tb/2-1-p4.jpg"
+     }
+    ]
+   },
+   {
+    "title": "旅行卡 · Thẻ chuyến đi: hỏi đáp với 是……的",
+    "sub": "Thẻ chuyến đi của 白家月 (来北京): khi nào - 今天早上; bằng gì - 坐飞机; với ai - 和安妮; để làm gì - 旅游; ai đón - 王一雪. Hỏi rồi trả lời bằng 是……的.",
+    "tasks": [
+     {
+      "t": "open",
+      "q": "Hỏi và trả lời:",
+      "items": [
+       [
+        "khi nào đến Bắc Kinh?",
+        "她是什么时候到北京的？——她是今天早上到的。"
+       ],
+       [
+        "đến bằng gì?",
+        "她是怎么来的？——她是坐飞机来的。"
+       ],
+       [
+        "đi cùng ai?",
+        "她是和谁来的？——她是和安妮来的。"
+       ],
+       [
+        "đến để làm gì?",
+        "她是来做什么的？——她是来旅游的。"
+       ],
+       [
+        "ai đến đón?",
+        "是谁来接她的？——是王一雪来接她的。"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Chuyển sang câu phủ định (giữ 是!)",
+    "sub": "Viết câu phủ định của các câu sau.",
+    "tasks": [
+     {
+      "t": "open",
+      "q": "Câu phủ định:",
+      "items": [
+       [
+        "他是坐火车来的。",
+        "他不是坐火车来的。"
+       ],
+       [
+        "她是昨天到的。",
+        "她不是昨天到的。"
+       ],
+       [
+        "我是来学中文的。",
+        "我不是来学中文的。"
+       ],
+       [
+        "这是在北京买的。",
+        "这不是在北京买的。"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Chọn 请 / 让 / 叫",
+    "sub": "请 lịch sự (mời, nhờ) · 让 bảo / để · 叫 bảo, gọi (thân mật).",
+    "tasks": [
+     {
+      "t": "choice",
+      "q": "明天我想 ____ 你吃饭。",
+      "opts": [
+       "请",
+       "次",
+       "给"
+      ],
+      "a": 0,
+      "exp": "Mời ai ăn cơm, lịch sự → 请."
+     },
+     {
+      "t": "choice",
+      "q": "爸爸 ____ 我去买茶。",
+      "opts": [
+       "叫",
+       "次",
+       "给"
+      ],
+      "a": 0,
+      "exp": "Bảo ai làm gì → 叫 / 让 đều được."
+     },
+     {
+      "t": "choice",
+      "q": "老师 ____ 我们读课文。",
+      "opts": [
+       "给",
+       "让",
+       "次"
+      ],
+      "a": 1,
+      "exp": "Bảo ai làm gì → 让 / 叫 đều được."
+     },
+     {
+      "t": "choice",
+      "q": "一飞 ____ 姐姐来机场接我们。",
+      "opts": [
+       "次",
+       "给",
+       "让"
+      ],
+      "a": 2,
+      "exp": "Nhờ, bảo ai làm gì → 让."
+     }
+    ]
+   },
+   {
+    "title": "Điền 第一次 / 上次 / 下次 / 次",
+    "sub": "Chọn đáp án đúng.",
+    "tasks": [
+     {
+      "t": "choice",
+      "q": "我是 ____ 来北京，什么都想看。",
+      "opts": [
+       "第一次",
+       "上次",
+       "下次"
+      ],
+      "a": 0,
+      "exp": "Lần đầu tiên → 第一次."
+     },
+     {
+      "t": "choice",
+      "q": "____ 我们去了西安，这次去哪儿？",
+      "opts": [
+       "第一次",
+       "上次",
+       "下次"
+      ],
+      "a": 1,
+      "exp": "Lần trước → 上次."
+     },
+     {
+      "t": "choice",
+      "q": "今天我没时间，____ 再去吧。",
+      "opts": [
+       "第一次",
+       "上次",
+       "下次"
+      ],
+      "a": 2,
+      "exp": "Lần sau → 下次."
+     },
+     {
+      "t": "choice",
+      "q": "我去了三 ____ 北京。",
+      "opts": [
+       "次",
+       "个",
+       "年"
+      ],
+      "a": 0,
+      "exp": "Lượng từ chỉ số lần → 次."
+     }
+    ]
+   },
+   {
+    "title": "Ghép bộ thành chữ",
+    "sub": "Đó là chữ nào?",
+    "tasks": [
+     {
+      "t": "choice",
+      "q": "纟 + 合 = ?",
+      "opts": [
+       "绍",
+       "给",
+       "经"
+      ],
+      "a": 1,
+      "exp": "给 gěi · cho."
+     },
+     {
+      "t": "choice",
+      "q": "讠 + 上 = ?",
+      "opts": [
+       "让",
+       "说",
+       "认"
+      ],
+      "a": 0,
+      "exp": "让 ràng · bảo."
+     },
+     {
+      "t": "choice",
+      "q": "扌 + 妾 = ?",
+      "opts": [
+       "找",
+       "打",
+       "接"
+      ],
+      "a": 2,
+      "exp": "接 jiē · đón."
+     },
+     {
+      "t": "choice",
+      "q": "忄 + 亡 = ?",
+      "opts": [
+       "忙",
+       "懂",
+       "快"
+      ],
+      "a": 0,
+      "exp": "忙 máng · bận."
+     },
+     {
+      "t": "choice",
+      "q": "音 + 心 = ?",
+      "opts": [
+       "思",
+       "意",
+       "您"
+      ],
+      "a": 1,
+      "exp": "意 yì · ý."
+     },
+     {
+      "t": "choice",
+      "q": "火 + 考 = ?",
+      "opts": [
+       "烤",
+       "老",
+       "好"
+      ],
+      "a": 0,
+      "exp": "烤 kǎo · nướng."
+     }
+    ]
+   },
+   {
+    "title": "Nhìn tranh · hoàn thành câu",
+    "sub": "Dùng 是……的 hoặc 让 hoàn thành câu theo tranh.",
+    "tasks": [
+     {
+      "t": "open",
+      "q": "图一",
+      "items": [
+       [
+        "他们是开车 ____ 。",
+        "他们是开车去的。"
+       ]
+      ],
+      "img": "img/tb/2-1-q1.jpg"
+     },
+     {
+      "t": "open",
+      "q": "图二",
+      "items": [
+       [
+        "妈妈 ____ 孩子们 ____ 。",
+        "妈妈让孩子们回家。"
+       ]
+      ],
+      "img": "img/tb/2-1-q2.jpg"
+     },
+     {
+      "t": "open",
+      "q": "图三",
+      "items": [
+       [
+        "他们 ____ 去的。",
+        "他们是坐飞机去的。"
+       ]
+      ],
+      "img": "img/tb/2-1-q3.jpg"
+     },
+     {
+      "t": "open",
+      "q": "图四",
+      "items": [
+       [
+        "她 ____ 7点 ____ 。",
+        "她是7点起床的。"
+       ]
+      ],
+      "img": "img/tb/2-1-q4.jpg"
+     }
+    ]
+   },
+   {
+    "title": "语法专练 · Ôn ngữ pháp",
+    "sub": "Ôn kỹ 吧 (2), 是……的 và câu kiêm ngữ 请 / 让 / 叫.",
+    "tasks": [
+     {
+      "t": "choice",
+      "q": "你是王老师的姐姐 ____？（bạn đã đoán khá chắc）",
+      "opts": [
+       "吧",
+       "吗",
+       "呢"
+      ],
+      "a": 0,
+      "exp": "Đã đoán, chờ xác nhận → 吧."
+     },
+     {
+      "t": "choice",
+      "q": "你是什么时候来北京 ____？",
+      "opts": [
+       "了",
+       "的",
+       "吧"
+      ],
+      "a": 1,
+      "exp": "是……的 hỏi thời gian."
+     },
+     {
+      "t": "choice",
+      "q": "Câu nào đúng?",
+      "opts": [
+       "我是今天早上到了。",
+       "我是今天早上到的。"
+      ],
+      "a": 1,
+      "exp": "Không dùng 了 trong 是……的."
+     },
+     {
+      "t": "choice",
+      "q": "Câu nào đúng?",
+      "opts": [
+       "她不一个人来的。",
+       "她不是一个人来的。"
+      ],
+      "a": 1,
+      "exp": "Phủ định giữ 是."
+     },
+     {
+      "t": "choice",
+      "q": "妈妈 ____ 我去买水果。",
+      "opts": [
+       "让",
+       "给",
+       "次"
+      ],
+      "a": 0,
+      "exp": "Bảo ai làm gì → 让."
+     },
+     {
+      "t": "choice",
+      "q": "Câu nào đúng?",
+      "opts": [
+       "我想请帮忙你。",
+       "我想请你帮个忙。"
+      ],
+      "a": 1,
+      "exp": "请 + người + V."
+     },
+     {
+      "t": "choice",
+      "q": "我去了两 ____ 西安。",
+      "opts": [
+       "次",
+       "个",
+       "就"
+      ],
+      "a": 0,
+      "exp": "Lượng từ chỉ số lần."
+     },
+     {
+      "t": "choice",
+      "q": "你们有事 ____ 找我。",
+      "opts": [
+       "就",
+       "给",
+       "让"
+      ],
+      "a": 0,
+      "exp": "Có việc thì … → 就."
+     },
+     {
+      "t": "open",
+      "q": "改错。Tìm lỗi sai và sửa lại.",
+      "items": [
+       [
+        "我们不坐出租车去的。",
+        "我们不是坐出租车去的。"
+       ],
+       [
+        "我是昨天来了。",
+        "我是昨天来的。"
+       ],
+       [
+        "你是谁吧？",
+        "你是谁？／你是王老师吧？"
+       ],
+       [
+        "我想去旅游北京。",
+        "我想去北京旅游。"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Đóng vai · Ra ga đón bạn",
+    "sub": "Hai người một nhóm, dựa vào gợi ý để nói một đoạn hội thoại, rồi so với đoạn mẫu.",
+    "tasks": [
+     {
+      "t": "open",
+      "q": "Hội thoại mẫu:",
+      "items": [
+       [
+        "A: 你是……吧？\nB: 是的，你就是……吧？",
+        "A：你是安妮吧？\nB：是的，你就是李文吧？"
+       ],
+       [
+        "A: 你是什么时候 / 怎么来的？\nB: 我是……来的。",
+        "A：你是怎么来的？\nB：我是坐火车来的。"
+       ],
+       [
+        "A: 你是来……的？\nB: 我是来旅游 / 学中文的。",
+        "A：你是来学中文的吗？\nB：不是，我是来旅游的。"
+       ],
+       [
+        "A: 有事就找我！\nB: 谢谢你来接我！",
+        "A：有事就找我！\nB：谢谢你来接我！"
+       ]
+      ]
+     }
+    ]
+   }
+  ]
  }
 };
