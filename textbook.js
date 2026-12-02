@@ -18493,7 +18493,7 @@ window.HD_TB = {
      "py": "Zài jīchǎng",
      "vi": "Ở sân bay · được chị gái cô giáo ra đón"
     },
-    "img": "img/tb/2-1-1.jpg",
+    "img": "img/tb/2-1-1b.jpg",
     "audio": "audio/tb/2-1-1.mp3",
     "words": [
      0,
@@ -18562,7 +18562,7 @@ window.HD_TB = {
      "py": "Zài chē shang",
      "vi": "Trên xe của chị Vương Nhất Tuyết"
     },
-    "img": "img/tb/2-1-2.jpg",
+    "img": "img/tb/2-1-2b.jpg",
     "audio": "audio/tb/2-1-2.mp3",
     "words": [
      4,
@@ -18631,7 +18631,7 @@ window.HD_TB = {
      "py": "Dǎ diànhuà",
      "vi": "Trần Thiên Trung gọi điện nhờ giúp"
     },
-    "img": "img/tb/2-1-3.jpg",
+    "img": "img/tb/2-1-3b.jpg",
     "audio": "audio/tb/2-1-3.mp3",
     "words": [
      6,
@@ -18700,7 +18700,7 @@ window.HD_TB = {
      "py": "Fā xiāoxi",
      "vi": "Bạch Gia Nguyệt nhắn tin cho cô Vương từ khách sạn"
     },
-    "img": "img/tb/2-1-4.jpg",
+    "img": "img/tb/2-1-4b.jpg",
     "audio": "audio/tb/2-1-4.mp3",
     "words": [
      10,
