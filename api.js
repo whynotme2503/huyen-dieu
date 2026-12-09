@@ -53,7 +53,9 @@
   function persist() { try { localStorage.setItem(DBK, JSON.stringify(mem)); } catch (e) { /* bỏ qua */ } }
   function who(D, code) {
     code = norm(code);
-    if (code && code === norm(D.teacherCode)) return { role: "teacher", name: "Giáo viên", cls: "", code: code };
+    if (code && code === norm(D.teacherCode)) return { role: "teacher", name: "Giáo viên", cls: "", code: code, master: true, scope: null };
+    var tc = (D.teachers || []).filter(function (x) { return norm(x.code) === code && x.active !== false; })[0];   /* [VÁ GIÁO VIÊN THEO LỚP] */
+    if (tc) return { role: "teacher", name: tc.name, cls: "", code: tc.code, master: false, scope: tc.classes || [] };
     var s = D.students.filter(function (x) { return norm(x.code) === code && x.active !== false; })[0];
     return s ? { role: "student", name: s.name, cls: s.cls, code: s.code } : null;
   }
@@ -118,11 +120,14 @@
   function levelOf(D, u) { var c = (D.classes || []).filter(function (x) { return x.name === u.cls; })[0]; return c ? lvl_(c.level) : 1; }
   function local(action, req) {
     var D = db(), u = who(D, req.code);
-    if (action === "login") return u ? { ok: true, role: u.role, name: u.name, cls: u.cls, code: u.code, level: levelOf(D, u) } : { ok: false, error: "auth" };
+    if (action === "login") return u ? { ok: true, role: u.role, name: u.name, cls: u.cls, code: u.code, level: levelOf(D, u), master: !!u.master, scope: u.scope || null } : { ok: false, error: "auth" };
     if (!u) return { ok: false, error: "auth" };
     if (action === "submit") {
       if (u.role !== "student") return { ok: false, error: "role" };
-      var r = req.rec; D.results.push({ t: new Date().toISOString(), code: u.code, name: u.name, cls: u.cls, lesson: String(r.lesson), game: r.game, gameName: r.gameName, score: r.score, total: r.total, pct: r.pct, secs: r.secs, words: r.words || [], wrong: r.wrong || [], assignmentId: r.assignmentId || "" });
+      var r = req.rec; D.details = D.details || {};
+      if (r.rid && D.results.some(function (x) { return x.rid === r.rid; })) return { ok: true };   /* [VÁ CHI TIẾT] mô phỏng chống trùng theo mã lượt */
+      var hasDet = !!(r.rid && r.detail && Array.isArray(r.detail.items) && JSON.stringify(r.detail).length < 225000); if (hasDet) D.details[r.rid] = { rid: r.rid, code: u.code, aid: r.assignmentId || "", game: r.game, t: new Date().toISOString(), detail: r.detail };
+      D.results.push({ rid: r.rid || "", det: hasDet, t: new Date().toISOString(), code: u.code, name: u.name, cls: u.cls, lesson: String(r.lesson), game: r.game, gameName: r.gameName, score: r.score, total: r.total, pct: r.pct, secs: r.secs, words: r.words || [], wrong: r.wrong || [], assignmentId: r.assignmentId || "" });
       persist(); return { ok: true };
     }
     if (action === "board") { var lv = u.role === "student" ? levelOf(D, u) : lvl_(req.level); return { ok: true, level: lv, board: localBoard(D, u, lv) }; }
@@ -130,7 +135,32 @@
       return { ok: true, level: levelOf(D, u), results: D.results.filter(function (x) { return x.code === u.code; }), assignments: D.assignments.filter(function (a) { return !a.cls || a.cls === "all" || a.cls === u.cls; }) };
     }
     if (u.role !== "teacher") return { ok: false, error: "role" };
-    if (action === "admin") return { ok: true, students: D.students, results: D.results, assignments: D.assignments, classes: D.classes || [] };
+    var canC = function (c) { c = String(c == null ? "" : c); return !!u.master || (c !== "" && c !== "all" && (u.scope || []).indexOf(c) >= 0); };
+    var canS = function (code) { var s = D.students.filter(function (x) { return norm(x.code) === norm(code); })[0]; return !!s && canC(s.cls); };
+    if (action === "admin") {
+      var ad = { ok: true, students: D.students, results: D.results, assignments: D.assignments, classes: D.classes || [], master: !!u.master, scope: u.scope || null };
+      if (!u.master) { var cs = {}; ad.students = D.students.filter(function (s) { if (canC(s.cls)) { cs[s.code] = 1; return true; } return false; }); ad.results = D.results.filter(function (x) { return cs[x.code]; }); ad.assignments = D.assignments.filter(function (a) { return a.cls === "all" || canC(a.cls); }); ad.classes = (D.classes || []).filter(function (c) { return canC(c.name); }); }
+      return ad;
+    }
+    if (action === "teachers" || action === "addTeacher" || action === "setTeacher" || action === "deleteTeacher") {
+      if (!u.master) return { ok: false, error: "master" };
+      D.teachers = D.teachers || []; var allc = (D.classes || []).map(function (c) { return c.name; });
+      var pk = function (l) { var m = {}; return (Array.isArray(l) ? l : []).map(function (x) { return String(x).trim(); }).filter(function (x) { if (!x || m[x] || allc.indexOf(x) < 0 || x.indexOf(";") >= 0) return false; m[x] = 1; return true; }); };
+      if (action === "teachers") return { ok: true, teachers: D.teachers };
+      if (action === "addTeacher") { var tn = String(req.name || "").trim().slice(0, 60); if (!tn) return { ok: false, error: "name" }; var tcd; do { tcd = "GV-" + Math.random().toString(36).slice(2, 8).toUpperCase(); } while (who(D, tcd)); var nt = { code: tcd, name: tn, classes: pk(req.classes), active: true, created: new Date().toISOString() }; D.teachers.push(nt); persist(); return { ok: true, teacher: nt }; }
+      var th = D.teachers.filter(function (x) { return norm(x.code) === norm(req.teacherCode); })[0]; if (!th) return { ok: false, error: "notfound" };
+      if (action === "setTeacher") { if (req.classes !== undefined) th.classes = pk(req.classes); if (req.active !== undefined) th.active = !!req.active; if (req.name !== undefined && String(req.name).trim()) th.name = String(req.name).trim().slice(0, 60); persist(); return { ok: true }; }
+      D.teachers = D.teachers.filter(function (x) { return x !== th; }); persist(); return { ok: true };
+    }
+    if (["addClass", "deleteClass", "refreshAll"].indexOf(action) >= 0 && !u.master) return { ok: false, error: "scope" };
+    if (action === "setClassLevel" && !canC(req.name)) return { ok: false, error: "scope" };
+    if (action === "exportClass" && !canC(req.name)) return { ok: false, error: "scope" };
+    if (action === "moveStudent" && (!canS(req.studentCode) || !canC(String(req.cls || "")))) return { ok: false, error: "scope" };
+    if (action === "setActive" && !canS(req.studentCode)) return { ok: false, error: "scope" };
+    if (action === "addStudents" && !u.master && (req.list || []).some(function (x) { return !canC(String(x.cls || "")); })) return { ok: false, error: "scope" };
+    if (action === "saveAssignment" && !u.master && !canC(String((req.a || {}).cls || ""))) return { ok: false, error: "scope" };
+    if (action === "deleteAssignment" && !u.master) { var da = D.assignments.filter(function (x) { return x.id === String(req.id); })[0]; if (!da || !canC(da.cls)) return { ok: false, error: "scope" }; }
+    if (action === "detail") { var dd = (D.details || {})[String(req.rid || "")]; var ds = dd && D.students.filter(function (s) { return s.code === dd.code; })[0]; return ds && canC(ds.cls) ? { ok: true, found: true, rid: dd.rid, code: dd.code, aid: dd.aid, game: dd.game, t: dd.t, detail: dd.detail } : { ok: true, found: false }; }
     if (action === "addClass") {
       var nm = String(req.name || "").trim().slice(0, 40); if (!nm) return { ok: false, error: "name" };
       D.classes = D.classes || []; if (D.classes.some(function (c) { return c.name.toLowerCase() === nm.toLowerCase(); })) return { ok: false, error: "exists" };

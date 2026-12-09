@@ -174,7 +174,8 @@
   function xSubmit() {
     var els = xBoxes(), ans = els.map(function (el) { return el.value.trim(); }), filled = ans.filter(Boolean).length;
     if (!filled) { H.toast("Bạn chưa viết câu nào."); return; }
-    if (filled < ans.length && !window.confirm("Còn " + (ans.length - filled) + " câu chưa viết. Vẫn nộp bài?")) return;
+    if (filled < ans.length && !xSubmit.ok) { var left = ans.length - filled; if (H.ask) { H.ask("Còn " + left + " câu chưa viết. Vẫn nộp bài?", "Vẫn nộp", function () { xSubmit.ok = true; xSubmit(); }); return; } if (!window.confirm("Còn " + left + " câu chưa viết. Vẫn nộp bài?")) return; }
+    xSubmit.ok = false;
     var D = window.HD_TB[CUR], words = [];
     ans.forEach(function (a, i) { words.push((i + 1) + ". " + (a || "(bỏ trống)").replace(/\|/g, "/").replace(/\n/g, " ")); });
     var msg = H.record ? H.record({ lesson: CUR, game: "tb-extra", gameName: "Bài tập thêm · " + (H.lname ? H.lname(CUR) : CUR), score: filled, total: ans.length, pct: Math.round(filled * 100 / ans.length), secs: 0, words: words, wrong: [] }) : "";

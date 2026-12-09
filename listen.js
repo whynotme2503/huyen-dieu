@@ -122,7 +122,8 @@
   }
   function dcheck() {
     var q = ST.qs[ST.i], inp = document.getElementById("ln-in"); q.val = inp ? inp.value.trim() : "";
-    if (!q.val && !window.confirm("Bạn chưa gõ gì. Bỏ qua câu này?")) return;
+    if (!q.val && !dcheck.ok) { if (H.ask) { H.ask("Bạn chưa gõ gì. Bỏ qua câu này?", "Bỏ qua", function () { dcheck.ok = true; dcheck(); }); return; } if (!window.confirm("Bạn chưa gõ gì. Bỏ qua câu này?")) return; }
+    dcheck.ok = false;
     q.res = !!q.val && dkey(q.val) === dkey(q.zh); if (q.res) { ST.score++; H.sfx("ok"); } else H.sfx("no");
     dpaint(false);
   }

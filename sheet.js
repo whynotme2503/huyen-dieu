@@ -65,12 +65,14 @@
     });
     H.app.innerHTML = '<div style="display:flex;align-items:center;gap:6px"><button class="back" data-sh="exit">' + H.ICONS.back + "Bài tập</button></div>" +
       '<section class="card sh-card" style="margin-top:10px"><div class="eyebrow">' + esc(sh.title) + '</div><h1 class="h1" style="margin:4px 0 6px">' + (X.qs.every(function (q) { return q.type === "trans"; }) ? (sh.audio ? "Nghe – gõ lại đoạn văn" : "Luyện dịch đoạn văn") : X.qs.length + " câu") + '</h1><p class="sub" style="margin:0 0 14px">' + (sh.intro ? esc(sh.intro) : "Làm hết các phần rồi bấm “Nộp bài”. Phần gõ chữ Hán không cần chú ý dấu câu.") + '</p>' + (sh.audio ? '<div class="sh-audio" id="sh-audio"><b>Bản ghi âm phần Nghe</b><audio controls preload="none" src="' + esc(sh.audio) + '"></audio></div>' : "") + html +
-      '<div class="afoot"><span class="t-sub" id="sh-left">' + (left ? "Còn " + left + " câu chưa làm" : "Đã làm hết các câu") + '</span><button class="btn" data-sh="submit" style="margin-left:auto" id="sh-submit">Nộp bài</button></div></section>';
+      '<div class="afoot sh-foot"><div class="sh-prog"><div class="sh-pbar"><i id="sh-pfill" style="width:' + progPct() + '%"></i></div><span class="t-sub" id="sh-left">' + leftText(left) + '</span></div><button class="btn ghost small" data-sh="next" id="sh-next"' + (left ? "" : " hidden") + '>Câu trống ↓</button><button class="btn" data-sh="submit" style="margin-left:auto" id="sh-submit">Nộp bài</button></div></section>';
   }
 
+  function progPct() { var N = X.qs.length, d = X.qs.filter(function (q) { return isDone(q, X.ans[q.n]); }).length; return N ? Math.round(d * 100 / N) : 0; }
+  function leftText(left) { var N = X.qs.length; return left ? "Đã làm " + (N - left) + "/" + N + " · còn " + left + " câu" : "Đã làm hết " + N + " câu"; }
   function refreshLeft() {
     var left = X.qs.filter(function (q) { return !isDone(q, X.ans[q.n]); }).length, el = document.getElementById("sh-left");
-    if (el) el.textContent = left ? "Còn " + left + " câu chưa làm" : "Đã làm hết các câu";
+    if (el) el.textContent = leftText(left); var pf = document.getElementById("sh-pfill"); if (pf) pf.style.width = progPct() + "%"; var nb = document.getElementById("sh-next"); if (nb) nb.hidden = !left;
     X.warned = false; var b = document.getElementById("sh-submit"); if (b) b.textContent = "Nộp bài";
   }
   function rerender(n) { var q = X.qs[n - 1], el = document.getElementById("shq-" + n); if (el) el.outerHTML = qHTML(q); refreshLeft(); }
@@ -140,6 +142,23 @@
     var r = (Array.isArray(q.a) ? q.a : [q.a]).some(function (a) { return okAns(a, v, q.pre); }); PREQ = ""; return r;
   }
 
+  /* [VÁ CHI TIẾT] Ảnh chụp bài làm đúng như học sinh thấy khi nộp: câu hỏi theo thứ tự đề, lựa chọn, thứ tự từ đã xáo (câu sắp xếp),
+     câu trả lời thực tế, đáp án và trạng thái. Gửi kèm kết quả (rec.detail) và lưu theo mã lượt (rid) ở máy chủ. */
+  function buildDetail(sh, allT) {
+    var items = X.qs.map(function (q) {
+      var v = X.ans[q.n], blank = !isDone(q, v), it = { n: q.n, part: q.part, type: q.type, q: q.q || "", sub: q.sub || "", vi: q.vi || "", py: q.py || "", img: q.img || "", audio: q.audio || "", pass: q.pass || "", exp: q.exp || "" };
+      if (q.type === "sent") { it.word = q.word; it.status = blank ? "blank" : "free"; it.user = blank ? "" : String(v); it.correct = correctText(q); return it; }
+      it.status = blank ? "blank" : q.ok ? "ok" : "bad";
+      if (q.type === "trans") { it.user = String(v || ""); it.correct = String(q.a); if (!blank) it.pctm = Math.round(q.td.r * 100); return it; }
+      it.correct = correctText(q); it.user = blank ? "" : userText(q, v);
+      if (q.type === "choice") { it.lt = q.lettersOnly ? 1 : 0; it.no = q.opts.length; if (!q.lettersOnly) it.opts = q.opts; it.ui = typeof v === "number" ? v : -1; it.ci = q.a; }
+      else if (q.type === "order") { it.pool = q.pool.map(function (p) { return p.w; }); }
+      else if (q.fields) { it.fields = q.fields.map(function (f) { return f.label; }); it.uf = (v || []).map(function (x) { return String(x || ""); }); it.cf = q.fields.map(function (f) { return f.a[0]; }); }
+      else if (q.type === "multi") { it.min = q.min; it.valid = q.valid; }
+      return it;
+    });
+    return { v: 1, kind: "sheet", id: sh.id, title: sh.title, audio: sh.audio || "", allT: allT ? 1 : 0, parts: sh.parts.map(function (p) { return { t: p.title || "", note: p.note || "", passage: p.passage || "", ex: p.ex || "", imgs: p.imgs || null, box: p.box || null, bank: p.bank || null }; }), items: items };
+  }
   function rkey(sh) { return "hd-shrev:" + (H.session ? H.session.code : "") + ":" + sh.id; }
   function submit(rv) {
     var sh = X.sheet, secs = rv ? rv.secs : Math.floor((Date.now() - X.t0) / 1000), score = 0, per = sh.parts.map(function () { return { ok: 0, n: 0 }; });
@@ -151,7 +170,7 @@
     var N = X.qs.length, pct = Math.round(score / N * 100);
     if (allT) { pct = Math.round(tsum / N * 100); score = pct; N = 100; }
     if (!rv) { try { localStorage.setItem(rkey(sh), JSON.stringify({ ans: X.ans, secs: secs })); } catch (er) {} }
-    var sync = rv ? "Đây là bài làm gần nhất của bạn. Bấm Làm lại nếu muốn làm lượt mới." : X.onRecord({ lesson: sh.lesson, game: sh.id, gameName: sh.title, score: score, total: N, pct: pct, secs: secs, words: X.qs.filter(function (q) { return q.type === "sent" && X.ans[q.n]; }).map(function (q) { return "Câu " + q.n + ": " + String(X.ans[q.n]).replace(/\|/g, "/"); }), wrong: X.qs.filter(function (q) { return !q.ok || q.type === "trans"; }).map(function (q) { return "Câu " + q.n + ": " + userText(q, X.ans[q.n]).replace(/\|/g, "/").replace(/\n/g, " "); }) });
+    var sync = rv ? "Đây là bài làm gần nhất của bạn. Bấm Làm lại nếu muốn làm lượt mới." : X.onRecord({ detail: buildDetail(sh, allT), lesson: sh.lesson, game: sh.id, gameName: sh.title, score: score, total: N, pct: pct, secs: secs, words: X.qs.filter(function (q) { return q.type === "sent" && X.ans[q.n]; }).map(function (q) { return "Câu " + q.n + ": " + String(X.ans[q.n]).replace(/\|/g, "/"); }), wrong: X.qs.filter(function (q) { return !q.ok || q.type === "trans"; }).map(function (q) { return "Câu " + q.n + ": " + userText(q, X.ans[q.n]).replace(/\|/g, "/").replace(/\n/g, " "); }) });
     if (!rv) H.sfx(pct >= 70 ? "win" : "meh");
     var msg = pct === 100 ? "Tuyệt vời, đúng hết!" : pct >= 80 ? "Rất tốt!" : pct >= 50 ? "Khá ổn, xem lại các câu sai bên dưới nhé." : "Cần ôn thêm, xem đáp án bên dưới rồi làm lại nhé.";
     var review = "", cur = -1;
@@ -184,6 +203,7 @@
     if (a === "tok") { (X.ans[n] = X.ans[n] || []).push(+b.dataset.k); H.sfx("pair"); return rerender(n); }
     if (a === "untok") { X.ans[n].splice(+b.dataset.i, 1); return rerender(n); }
     if (a === "clear") { X.ans[n] = []; return rerender(n); }
+    if (a === "next") { var nq = X.qs.filter(function (q) { return !isDone(q, X.ans[q.n]); })[0], ne = nq && document.getElementById("shq-" + nq.n); if (ne) ne.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
     if (a === "submit") {
       var left = X.qs.filter(function (q) { return !isDone(q, X.ans[q.n]); }).length;
       if (left && !X.warned) { X.warned = true; b.textContent = "Còn " + left + " câu trống. Bấm lần nữa để vẫn nộp"; return; }

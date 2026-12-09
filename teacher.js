@@ -4,7 +4,10 @@
   var H, T = { tab: "overview", data: null, cls: "", range: 30, lesson: "", student: "", search: "", newCodes: null, err: "", busy: false, openAssign: {}, aCls: "", aStatus: "open", addCls: "", accCls: "", confirmCls: null, full: false };
   var SKILLS = { "listen-hanzi": "Nghe", "listen-pinyin": "Nghe", "dictation": "Nghe", "hanzi-pinyin": "Mặt chữ", "match": "Mặt chữ", "pinyin-hanzi": "Pinyin", "write": "Viết" };
   var SKILL_ORDER = ["Nghe", "Mặt chữ", "Pinyin", "Viết"];
-  var TABS = [["overview", "Tổng quan"], ["classes", "Lớp"], ["lessons", "Theo bài"], ["students", "Theo học sinh"], ["assign", "Bài tập"], ["accounts", "Tài khoản"], ["guide", "Hướng dẫn"]];
+  var TABS = [["overview", "Tổng quan"], ["classes", "Lớp"], ["lessons", "Theo bài"], ["students", "Theo học sinh"], ["assign", "Bài tập"], ["accounts", "Tài khoản"], ["teachers", "Giáo viên"], ["guide", "Hướng dẫn"]];
+  /* [VÁ GIÁO VIÊN THEO LỚP] chỉ quản trị viên (mã gốc) có tab Giáo viên và quyền toàn hệ thống; máy chủ vẫn tự kiểm lại mọi thao tác */
+  function master() { return !T.data || T.data.master !== false; }
+  function canMgmt() { return master(); }
   var DAY = 86400000;
 
   function esc(s) { return H.esc(s); }
@@ -24,7 +27,7 @@
     d.students = d.students || []; d.results = d.results || []; d.assignments = d.assignments || []; d.classes = d.classes || [];
     d.results.forEach(function (r) {
       r.ts = new Date(r.t).getTime(); r.pct = +r.pct || 0; r.lesson = String(r.lesson); r.secs = +r.secs || 0;
-      r.words = Array.isArray(r.words) ? r.words : []; r.wrong = Array.isArray(r.wrong) ? r.wrong : [];
+      r.rid = r.rid ? String(r.rid) : ""; r.det = !!r.det; r.words = Array.isArray(r.words) ? r.words : []; r.wrong = Array.isArray(r.wrong) ? r.wrong : [];
     });
     d.results.sort(function (a, b) { return a.ts - b.ts; });
     return d;
@@ -167,11 +170,11 @@
     var sk = skillAvg(mine).map(function (x) { return { label: x.name, v: x.avg, text: r0(x.avg) + "% · " + x.n + " lượt" }; });
     var ws = wordStats(mine).slice(0, 8);
     var wsHtml = ws.length ? table(["Từ", "Pinyin", "Nghĩa", "Sai"], ws.map(function (x) { var w = wordInfo(x.h); return '<tr><td class="hz">' + esc(x.h) + "</td><td>" + esc(w.pinyin) + "</td><td>" + esc(w.vi) + "</td><td>" + pill(x.wrong + "/" + x.seen, x.rate >= 50 ? "bad" : "warn") + "</td></tr>"; })) : '<p class="t-empty">Chưa có từ nào sai từ 3 lần trở lên.</p>';
-    var hist = mine.slice().reverse().slice(0, 40).map(function (r) { return "<tr><td>" + fmt(r.ts) + "</td><td>" + lname(r.lesson) + "</td><td>" + esc(r.gameName || r.game) + "</td><td>" + r.score + "/" + r.total + "</td><td>" + pill(r.pct + "%", cls4(r.pct)) + "</td><td>" + secs(r.secs) + "</td><td>" + (r.assignmentId ? pill("Bài tập", "") : "") + "</td></tr>"; });
+    var hist = mine.slice().reverse().slice(0, 40).map(function (r) { return "<tr><td>" + fmt(r.ts) + "</td><td>" + lname(r.lesson) + "</td><td>" + esc(r.gameName || r.game) + "</td><td>" + r.score + "/" + r.total + "</td><td>" + pill(r.pct + "%", cls4(r.pct)) + "</td><td>" + secs(r.secs) + "</td><td>" + (r.assignmentId ? pill("Bài tập", "") : "") + "</td><td>" + viewBtn(r) + "</td></tr>"; });
     return '<div class="t-detail"><section class="card t-card"><div class="t-sh"><div><h3 class="t-h" style="margin:0">' + esc(s.name) + "</h3><div class=\"t-sub\">" + esc(s.cls || "Chưa có lớp") + " · Mã " + esc(s.code) + " · Lần cuối: " + ago(lastOf(s.code)) + "</div></div></div>" + tiles + "</section>" +
       panel("Nhận xét tự động", "<ul class=\"ins\">" + insights(s, mine, all).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>") +
       '<div class="t-grid">' + panel("Xu hướng điểm (theo từng lượt)", spark(mine.map(function (r) { return r.pct; }))) + panel("Kỹ năng", hbars(sk)) + panel("Theo bài", hbars(lessons)) + panel("Từ hay sai", wsHtml) + "</div>" +
-      panel("Lịch sử làm bài (40 lượt gần nhất)", table(["Thời gian", "Bài", "Game", "Đúng", "Điểm", "Thời gian làm", ""], hist)) + "</div>";
+      panel("Lịch sử làm bài (40 lượt gần nhất)", table(["Thời gian", "Bài", "Game", "Đúng", "Điểm", "Thời gian làm", "", "Bài làm"], hist)) + "</div>";
   }
   function tabStudents() {
     return '<div class="t-split"><aside class="card t-card t-side"><input class="t-input" id="s-search" type="search" placeholder="Tìm tên hoặc mã…" value="' + esc(T.search) + '" autocomplete="off"><div class="slist" id="s-list">' + studentList() + '</div></aside><div id="s-detail">' + studentDetail() + "</div></div>";
@@ -190,17 +193,17 @@
   function tabClasses() {
     var cl = classes(), td = today(), week = Date.now() - 7 * DAY, cut30 = Date.now() - 30 * DAY;
     var noClass = T.data.students.filter(function (s) { return s.active !== false && !s.cls; });
-    var form = panel("Tạo lớp mới", '<div class="t-form"><label>Tên lớp<input class="t-input" id="c-name" maxlength="40" placeholder="Ví dụ: Lớp HSK1 tối 2-4-6"></label><label>Trình độ<select class="t-input" id="c-level">' + lvOptions(1) + '</select></label><label>Ghi chú (không bắt buộc)<input class="t-input" id="c-note" maxlength="80" placeholder="Ví dụ: học 19h30"></label><div class="full"><button class="btn" data-ta="addClass">Tạo lớp</button> <span class="t-sub" id="c-msg"></span></div></div>');
+    var form = !canMgmt() ? "" : panel("Tạo lớp mới", '<div class="t-form"><label>Tên lớp<input class="t-input" id="c-name" maxlength="40" placeholder="Ví dụ: Lớp HSK1 tối 2-4-6"></label><label>Trình độ<select class="t-input" id="c-level">' + lvOptions(1) + '</select></label><label>Ghi chú (không bắt buộc)<input class="t-input" id="c-note" maxlength="80" placeholder="Ví dụ: học 19h30"></label><div class="full"><button class="btn" data-ta="addClass">Tạo lớp</button> <span class="t-sub" id="c-msg"></span></div></div>');
     var cards = cl.length ? '<div class="cgrid">' + cl.map(function (c) {
       var st = T.data.students.filter(function (s) { return s.cls === c && s.active !== false; }), codes = {}; st.forEach(function (s) { codes[s.code] = 1; });
       var rs = T.data.results.filter(function (r) { return codes[r.code] && r.ts >= cut30; }), idle = st.filter(function (s) { return !(lastOf(s.code) >= week); }).length;
       var as = T.data.assignments.filter(function (a) { return a.cls === c && (!a.due || a.due >= td); }), info = classInfo(c);
       var link = info.url ? '<a class="btn ghost small" href="' + esc(info.url) + '" target="_blank" rel="noopener">Mở file lớp</a><button class="btn ghost small" data-ta="exportClass" data-v="' + esc(c) + '">Cập nhật file</button>' : '<button class="btn ghost small" data-ta="exportClass" data-v="' + esc(c) + '">Tạo file quản lý riêng</button>';
       return '<section class="card t-card cc"><div class="cc-h"><h3 class="t-h" style="margin:0">' + esc(c) + '</h3><select class="t-input t-lv" data-ta="classLevel" data-v="' + esc(c) + '" aria-label="Trình độ lớp">' + lvOptions(levelOf(c)) + "</select>" + (info.note ? '<span class="t-sub">' + esc(info.note) + "</span>" : "") + '</div><div class="cc-stats"><div><b>' + st.length + "</b><span>học sinh</span></div><div><b>" + (rs.length ? r0(avg(rs.map(function (r) { return r.pct; }))) + "%" : "–") + "</b><span>điểm TB 30 ngày</span></div><div><b>" + as.length + "</b><span>bài tập đang mở</span></div><div><b>" + idle + "</b><span>chưa luyện 7 ngày</span></div></div>" +
-        '<div class="cc-btns"><button class="btn small" data-ta="classView" data-v="' + esc(c) + '">Xem kết quả</button><button class="btn ghost small" data-ta="classAssign" data-v="' + esc(c) + '">Bài tập</button><button class="btn ghost small" data-ta="classAdd" data-v="' + esc(c) + '">Thêm học sinh</button>' + link + (st.length === 0 ? '<button class="btn ghost small" data-ta="delClass" data-v="' + esc(c) + '">' + (T.confirmCls === c ? "Bấm lần nữa để xóa" : "Xóa lớp") + "</button>" : "") + "</div></section>";
-    }).join("") + "</div>" : '<p class="t-empty">Chưa có lớp nào. Tạo lớp đầu tiên ở trên.</p>';
+        '<div class="cc-btns"><button class="btn small" data-ta="classView" data-v="' + esc(c) + '">Xem kết quả</button><button class="btn ghost small" data-ta="classAssign" data-v="' + esc(c) + '">Bài tập</button><button class="btn ghost small" data-ta="classAdd" data-v="' + esc(c) + '">Thêm học sinh</button>' + link + (st.length === 0 && canMgmt() ? '<button class="btn ghost small" data-ta="delClass" data-v="' + esc(c) + '">' + (T.confirmCls === c ? "Bấm lần nữa để xóa" : "Xóa lớp") + "</button>" : "") + "</div></section>";
+    }).join("") + "</div>" : '<p class="t-empty">' + (canMgmt() ? "Chưa có lớp nào. Tạo lớp đầu tiên ở trên." : "Bạn chưa được giao lớp nào.") + "</p>";
     var warn = noClass.length ? '<div class="demo-banner">Có <b>' + noClass.length + " học sinh chưa có lớp</b> (" + noClass.slice(0, 4).map(function (s) { return esc(s.name); }).join(", ") + (noClass.length > 4 ? "…" : "") + '). Gán lớp ở tab <b>Tài khoản</b>.</div>' : "";
-    return '<div class="t-grid one">' + warn + form + panel("Các lớp (" + cl.length + ")", '<p class="t-sub">Google Sheet gốc có tab <b>Các lớp</b> liệt kê mọi lớp; bấm vào link của lớp để mở file riêng (Tổng quan, từng bài, từng câu, từng bạn). File tự cập nhật mỗi ngày lúc 23 giờ.</p><div style="margin:8px 0 14px"><button class="btn small" data-ta="refreshAll">Cập nhật file của tất cả các lớp ngay</button></div>' + cards) + "</div>";
+    return '<div class="t-grid one">' + warn + form + panel("Các lớp (" + cl.length + ")", '<p class="t-sub">Google Sheet gốc có tab <b>Các lớp</b> liệt kê mọi lớp; bấm vào link của lớp để mở file riêng (Tổng quan, từng bài, từng câu, từng bạn). File tự cập nhật mỗi ngày lúc 23 giờ.</p>' + (canMgmt() ? '<div style="margin:8px 0 14px"><button class="btn small" data-ta="refreshAll">Cập nhật file của tất cả các lớp ngay</button></div>' : "") + cards) + "</div>";
   }
 
   /* chi tiết bài làm của học sinh cho bài tập soạn sẵn: câu nào sai, trả lời gì, đáp án đúng là gì */
@@ -217,7 +220,7 @@
       var m = /^Câu (\d+): ([\s\S]*)$/.exec(w), n = m ? +m[1] : 0, q = qinfo[n - 1];
       return '<div class="sh-tr"><b>Câu ' + n + "</b>" + (q ? ' <span class="hz">' + esc(q.q) + "</span>" : "") + '<div class="t-sub">Trả lời: <span class="bad-t">' + esc(m ? m[2] : w) + "</span>" + (q ? " · Đáp án: <b>" + esc(q.correct) + "</b>" : "") + "</div></div>";
     }).join("") + "</div>";
-    return '<details class="asg-s"><summary class="asg-r"><span>' + esc(d.s.name) + "</span>" + pill((r ? r.score + "/" + r.total : d.best + "%") + " · " + d.n + " lượt", cls4(r ? r.pct : d.best)) + "</summary>" + (r ? '<p class="t-sub" style="margin:4px 0 0">Lượt gần nhất · ' + fmt(r.ts) + "</p>" : "") + body + "</details>";
+    return '<details class="asg-s"' + (r && r.det ? " open" : "") + '><summary class="asg-r"><span>' + esc(d.s.name) + "</span>" + pill((r ? r.score + "/" + r.total : d.best + "%") + " · " + d.n + " lượt", cls4(r ? r.pct : d.best)) + "</summary>" + (r ? '<p class="t-sub" style="margin:4px 0 0">Lượt gần nhất · ' + fmt(r.ts) + "</p>" : "") + ctaHtml(r) + attemptsHtml(attemptsOf(a, d.s.code)) + (r && !r.det ? '<div class="dv-oldh">Danh sách câu sai / chưa trả lời (bản tóm tắt cũ)</div>' + body : "") + "</details>";
   }
   function sheetSummary(a, done, qinfo) {
     var cnt = {}, tot = 0;
@@ -232,9 +235,9 @@
     var shx = a.game ? (H.SHEETS || []).filter(function (x) { return x.id === a.game; })[0] : null, qinfo = shx && window.HD_SHEET ? window.HD_SHEET.info(shx) : null;
     var late = a.due && a.due < td, g = a.game ? H.GAMES.concat(H.SHEETS || []).filter(function (x) { return x.id === a.game; })[0] : null, pctDone = tg.length ? r0(done.length / tg.length * 100) : 0;
     return '<details class="asg"' + (T.openAssign[a.id] ? " open" : "") + ' data-aid="' + esc(a.id) + '"><summary><span class="asg-t"><b>' + esc(a.title) + "</b><span>" + lname(a.lesson) + " · " + (g ? esc(g.name) : "Tự chọn game") + " · Hạn " + esc((a.due || "–").split("-").reverse().join("/")) + (late ? " (đã hết hạn)" : "") + '</span></span><span class="asg-p">' + pill(done.length + "/" + tg.length + " đã nộp", pctDone >= 80 ? "good" : late && pctDone < 100 ? "bad" : "warn") + "</span></summary>" +
-      '<div class="asg-b"><div><div class="eyebrow">Đã làm (' + done.length + ")</div>" + (done.length ? done.map(function (d) { return qinfo ? sheetRow(a, d, qinfo) : '<div class="asg-r"><span>' + esc(d.s.name) + "</span>" + pill(d.best + "% · " + d.n + " lượt", cls4(d.best)) + "</div>"; }).join("") : '<p class="t-empty">Chưa có ai.</p>') + "</div>" +
+      '<div class="asg-b"><div><div class="eyebrow">Đã làm (' + done.length + ")</div>" + (done.length ? done.map(function (d) { return qinfo ? sheetRow(a, d, qinfo) : gameRow(a, d); }).join("") : '<p class="t-empty">Chưa có ai.</p>') + "</div>" +
       '<div><div class="eyebrow">Chưa làm (' + todo.length + ")</div>" + (todo.length ? todo.map(function (s) { return '<div class="asg-r"><span>' + esc(s.name) + '</span><span class="t-sub">' + esc(s.cls || "") + "</span></div>"; }).join("") : '<p class="t-empty">Cả lớp đã nộp.</p>') + "</div></div>" +
-      (qinfo ? sheetSummary(a, done, qinfo) : "") + (a.note ? '<p class="t-sub">Ghi chú: ' + esc(a.note) + "</p>" : "") + (todo.length ? '<button class="btn small" data-ta="remind" data-id="' + esc(a.id) + '">Sao chép lời nhắc (' + todo.length + ' em chưa nộp)</button> ' : "") + '<button class="btn ghost small" data-ta="delAssign" data-id="' + esc(a.id) + '">' + (T.confirmDel === a.id ? "Bấm lần nữa để xóa" : "Xóa bài tập") + "</button></details>";
+      (qinfo ? sheetSummary(a, done, qinfo) : "") + (a.note ? '<p class="t-sub">Ghi chú: ' + esc(a.note) + "</p>" : "") + (todo.length ? '<button class="btn small" data-ta="remind" data-id="' + esc(a.id) + '">Sao chép lời nhắc (' + todo.length + ' em chưa nộp)</button> ' : "") + (!canMgmt() && (!a.cls || a.cls === "all") ? '<p class="t-sub">Bài giao cho tất cả học sinh, chỉ quản trị viên xóa được.</p>' : '<button class="btn ghost small" data-ta="delAssign" data-id="' + esc(a.id) + '">' + (T.confirmDel === a.id ? "Bấm lần nữa để xóa" : "Xóa bài tập") + "</button>") + "</details>";
   }
   function firstSheetTitle(ls) { var f = ls[0] && (H.SHEETS || []).filter(function (s) { return String(s.lesson) === String(ls[0].id); })[0]; return f ? f.title : ""; }
   function sheetOpts(lesson) {
@@ -243,7 +246,7 @@
   }
   function tabAssign() {
     var ls = H.LESSONS.filter(function (l) { return l.words.length; }), cl = classes(), td = today();
-    var rowsCls = cl.length ? cl.map(function (c) { return '<label class="ac-row"><input type="checkbox" class="ac-chk" value="' + esc(c) + '"' + (T.aCls === c ? " checked" : "") + "><span>" + esc(c) + ' <small class="t-sub">HSK ' + levelOf(c) + '</small></span><input class="t-input ac-due" type="date" data-for="' + esc(c) + '" value="' + plusDays(3) + '"></label>'; }).join("") : '<label class="ac-row"><input type="checkbox" class="ac-chk" value="all" checked><span>Tất cả học sinh</span><input class="t-input ac-due" type="date" data-for="all" value="' + plusDays(3) + '"></label>';
+    var rowsCls = cl.length ? cl.map(function (c) { return '<label class="ac-row"><input type="checkbox" class="ac-chk" value="' + esc(c) + '"' + (T.aCls === c ? " checked" : "") + "><span>" + esc(c) + ' <small class="t-sub">HSK ' + levelOf(c) + '</small></span><input class="t-input ac-due" type="date" data-for="' + esc(c) + '" value="' + plusDays(3) + '"></label>'; }).join("") : !canMgmt() ? '<p class="t-empty">Bạn chưa được giao lớp nào nên chưa giao bài được.</p>' : '<label class="ac-row"><input type="checkbox" class="ac-chk" value="all" checked><span>Tất cả học sinh</span><input class="t-input ac-due" type="date" data-for="all" value="' + plusDays(3) + '"></label>';
     var form = '<div class="t-form"><label>Tiêu đề<input class="t-input" id="a-title" placeholder="Ví dụ: Ôn nghe Bài 1" maxlength="80" data-auto="1" value="' + esc(firstSheetTitle(ls)) + '"></label>' +
       '<label>Bài<select class="t-input" id="a-lesson">' + lessonOpts(ls) + (ls.length > 1 ? '<option value="all">Tổng hợp tất cả bài</option>' : "") + "</select></label>" +
       '<label>Bài tập soạn sẵn<select class="t-input" id="a-game">' + sheetOpts(ls[0] ? String(ls[0].id) : "") + "</select></label>" +
@@ -266,14 +269,28 @@
   function tabAccounts() {
     var cl = classes(), sel = T.addCls;
     var created = T.newCodes ? panel("Mã vừa tạo, hãy gửi cho học sinh", '<div class="t-sub">Mỗi học sinh chỉ dùng mã của mình.</div>' + table(["Họ tên", "Lớp", "Mã đăng nhập"], T.newCodes.map(function (c) { return "<tr><td>" + esc(c.name) + "</td><td>" + esc(c.cls || "") + '</td><td><b class="code">' + esc(c.code) + "</b></td></tr>"; })) + '<p><button class="btn ghost small" data-ta="copyNew">Sao chép danh sách</button></p>', "good-card") : "";
-    var form = panel("Thêm học sinh", '<div class="t-form"><label>Vào lớp<select class="t-input" id="n-cls"><option value="">(chưa gán lớp)</option>' + cl.map(function (c) { return '<option value="' + esc(c) + '"' + (c === sel ? " selected" : "") + ">" + esc(c) + "</option>"; }).join("") + '</select></label><div class="full"><p class="t-sub">Mỗi dòng một học sinh. Viết <b>Họ tên</b>, hoặc <b>Họ tên, Tên lớp</b> nếu muốn khác lớp đã chọn ở trên.</p><textarea class="t-input" id="n-list" rows="5" placeholder="Nguyễn Văn A&#10;Trần Thị B, Lớp khác"></textarea></div><div class="full"><button class="btn" data-ta="addStudents"' + (T.busy ? " disabled" : "") + '>Tạo mã đăng nhập</button> <span class="t-sub" id="n-msg"></span></div></div>');
+    var form = panel("Thêm học sinh", '<div class="t-form"><label>Vào lớp<select class="t-input" id="n-cls">' + (canMgmt() ? '<option value="">(chưa gán lớp)</option>' : "") + cl.map(function (c) { return '<option value="' + esc(c) + '"' + (c === sel ? " selected" : "") + ">" + esc(c) + "</option>"; }).join("") + '</select></label><div class="full"><p class="t-sub">Mỗi dòng một học sinh. Viết <b>Họ tên</b>, hoặc <b>Họ tên, Tên lớp</b> nếu muốn khác lớp đã chọn ở trên.</p><textarea class="t-input" id="n-list" rows="5" placeholder="Nguyễn Văn A&#10;Trần Thị B, Lớp khác"></textarea></div><div class="full"><button class="btn" data-ta="addStudents"' + (T.busy ? " disabled" : "") + '>Tạo mã đăng nhập</button> <span class="t-sub" id="n-msg"></span></div></div>');
     var rows = T.data.students.filter(function (s) { return !T.accCls || (T.accCls === "__none" ? !s.cls : s.cls === T.accCls); }).sort(function (a, b) { return (a.cls || "").localeCompare(b.cls || "", "vi") || a.name.localeCompare(b.name, "vi"); }).map(function (s) {
-      var off = s.active === false, opts = '<option value="">(chưa có lớp)</option>' + cl.map(function (c) { return '<option value="' + esc(c) + '"' + (c === s.cls ? " selected" : "") + ">" + esc(c) + "</option>"; }).join("");
+      var off = s.active === false, opts = (canMgmt() ? '<option value="">(chưa có lớp)</option>' : "") + cl.map(function (c) { return '<option value="' + esc(c) + '"' + (c === s.cls ? " selected" : "") + ">" + esc(c) + "</option>"; }).join("");
       return "<tr" + (off ? ' class="off"' : "") + "><td>" + esc(s.name) + '</td><td><select class="t-input sm" data-ta="move" data-code="' + esc(s.code) + '" aria-label="Lớp của ' + esc(s.name) + '">' + opts + '</select></td><td><button class="linkb code" data-ta="copy" data-v="' + esc(s.code) + '">' + esc(s.code) + "</button></td><td>" + ago(lastOf(s.code)) + '</td><td><button class="btn ghost small" data-ta="toggle" data-code="' + esc(s.code) + '">' + (off ? "Mở lại" : "Khóa") + "</button></td></tr>";
     });
     var chips = '<div class="t-chips"><button class="t-chip' + (!T.accCls ? " on" : "") + '" data-ta="accCls" data-v="">Tất cả</button>' + cl.map(function (c) { return '<button class="t-chip' + (T.accCls === c ? " on" : "") + '" data-ta="accCls" data-v="' + esc(c) + '">' + esc(c) + "</button>"; }).join("") + '<button class="t-chip' + (T.accCls === "__none" ? " on" : "") + '" data-ta="accCls" data-v="__none">Chưa có lớp</button></div>';
     return '<div class="t-grid one">' + created + form + panel("Danh sách tài khoản (" + rows.length + "/" + T.data.students.length + ")", '<p class="t-sub">Đổi lớp bằng ô chọn. Bấm vào mã để sao chép. Khóa tài khoản để học sinh không đăng nhập được nữa, dữ liệu cũ vẫn giữ.</p>' + chips + table(["Họ tên", "Lớp", "Mã", "Lần cuối", ""], rows)) + "</div>";
   }
+
+  /* [VÁ GIÁO VIÊN THEO LỚP] quản lý giáo viên (chỉ quản trị viên) */
+  function tabTeachers() {
+    var cl = classes(), L = T.teachers;
+    if (!L) { return '<div class="card t-card"><p class="t-empty">Đang tải danh sách giáo viên…</p></div>'; }
+    var created = T.newTeacher ? panel("Mã giáo viên vừa tạo, hãy gửi riêng cho thầy/cô", '<p><b>' + esc(T.newTeacher.name) + '</b>: <b class="code">' + esc(T.newTeacher.code) + '</b> <button class="btn ghost small" data-ta="copy" data-v="' + esc(T.newTeacher.code) + '">Sao chép</button></p><p class="t-sub">Mã này như mật khẩu. Giáo viên đăng nhập bằng mã ở màn hình đăng nhập như học sinh.</p>', "good-card") : "";
+    var form = panel("Thêm giáo viên", '<div class="t-form"><label>Họ tên<input class="t-input" id="g-name" maxlength="60" placeholder="Ví dụ: Cô Lan"></label><div class="full"><div class="t-sub" style="margin-bottom:6px">Lớp phụ trách</div>' + (cl.length ? cl.map(function (c) { return '<label class="ac-row" style="padding:4px 0"><input type="checkbox" class="g-chk" value="' + esc(c) + '"><span>' + esc(c) + "</span></label>"; }).join("") : '<span class="t-sub">Chưa có lớp nào.</span>') + '</div><div class="full"><button class="btn" data-ta="addTeacher"' + (T.busy ? " disabled" : "") + '>Tạo mã giáo viên</button> <span class="t-sub" id="g-msg"></span></div></div>');
+    var rows = L.map(function (g) {
+      var off = g.active === false;
+      return "<tr" + (off ? ' class="off"' : "") + "><td>" + esc(g.name) + '</td><td><button class="linkb code" data-ta="copy" data-v="' + esc(g.code) + '">' + esc(g.code) + '</button></td><td>' + (cl.length ? cl.map(function (c) { return '<label class="ac-row" style="padding:2px 0"><input type="checkbox" data-ta="gCls" data-code="' + esc(g.code) + '" value="' + esc(c) + '"' + ((g.classes || []).indexOf(c) >= 0 ? " checked" : "") + "><span>" + esc(c) + "</span></label>"; }).join("") : "") + '</td><td><button class="btn ghost small" data-ta="gToggle" data-code="' + esc(g.code) + '">' + (off ? "Mở lại" : "Khóa") + '</button> <button class="btn ghost small" data-ta="gDel" data-code="' + esc(g.code) + '">' + (T.confirmG === g.code ? "Bấm lần nữa để xóa" : "Xóa") + "</button></td></tr>";
+    });
+    return '<div class="t-grid one">' + created + form + panel("Giáo viên (" + L.length + ")", '<p class="t-sub">Giáo viên lớp chỉ thấy học sinh, kết quả và bài làm chi tiết của các lớp được tích chọn, và chỉ chỉnh sửa trong các lớp đó. Quản trị viên (mã gốc trong tab CaiDat) thấy tất cả. Tích hoặc bỏ tích để đổi lớp, có hiệu lực ngay.</p>' + (L.length ? table(["Họ tên", "Mã", "Lớp phụ trách", ""], rows) : '<p class="t-empty">Chưa có giáo viên lớp nào.</p>')) + "</div>";
+  }
+  function loadTeachers() { H.api.call("teachers", { code: H.session.code }).then(function (r) { T.teachers = r && r.ok ? r.teachers : []; if (T.tab === "teachers") paint(); }); }
 
   function tabGuide() {
     var demo = H.api.demo;
@@ -287,11 +304,11 @@
 
   /* ---------- khung chính ---------- */
   function shell() {
-    var cl = classes(), banner = H.api.demo ? '<div class="demo-banner"><b>Chế độ thử:</b> đây là dữ liệu mẫu trong trình duyệt, chưa kết nối Google Sheet. Xem tab Hướng dẫn để kết nối thật.</div>' : "";
+    var cl = classes(), scopeBn = master() ? "" : '<div class="demo-banner"><b>Giáo viên phụ trách:</b> ' + ((T.data.scope || []).length ? (T.data.scope || []).map(esc).join(", ") : "chưa được giao lớp nào, hãy nhờ quản trị viên") + ". Bạn chỉ thấy và chỉnh sửa các lớp này.</div>", banner = scopeBn + (H.api.demo ? '<div class="demo-banner"><b>Chế độ thử:</b> đây là dữ liệu mẫu trong trình duyệt, chưa kết nối Google Sheet. Xem tab Hướng dẫn để kết nối thật.</div>' : "");
     var filters = '<div class="t-filters"><label>Lớp<select class="t-input" id="f-cls"><option value="">Tất cả lớp</option>' + cl.map(function (c) { return '<option value="' + esc(c) + '"' + (c === T.cls ? " selected" : "") + ">" + esc(c) + "</option>"; }).join("") + '</select></label><label>Thời gian<select class="t-input" id="f-range">' + [[7, "7 ngày"], [30, "30 ngày"], [0, "Tất cả"]].map(function (o) { return '<option value="' + o[0] + '"' + (o[0] === T.range ? " selected" : "") + ">" + o[1] + "</option>"; }).join("") + '</select></label><button class="btn ghost small" data-ta="reload">Tải lại dữ liệu</button></div>';
-    var tabs = '<div class="t-tabs" role="tablist">' + TABS.map(function (t) { return '<button role="tab" class="t-tab' + (t[0] === T.tab ? " on" : "") + '" data-ta="tab" data-v="' + t[0] + '">' + t[1] + "</button>"; }).join("") + "</div>";
-    var body = ({ overview: tabOverview, classes: tabClasses, lessons: tabLessons, students: tabStudents, assign: tabAssign, accounts: tabAccounts, guide: tabGuide })[T.tab]();
-    return banner + '<div class="t-head"><h1 class="h1">Bảng giáo viên</h1><p class="sub">Kết quả học tập của lớp, được ghi tự động vào Google Sheet.</p></div>' + tabs + (T.tab === "guide" || T.tab === "accounts" || T.tab === "assign" || T.tab === "classes" ? "" : filters) + '<div class="t-body">' + body + "</div>";
+    var tabs = '<div class="t-tabs" role="tablist">' + TABS.filter(function (t) { return t[0] !== "teachers" || master(); }).map(function (t) { return '<button role="tab" class="t-tab' + (t[0] === T.tab ? " on" : "") + '" data-ta="tab" data-v="' + t[0] + '">' + t[1] + "</button>"; }).join("") + "</div>";
+    var body = ({ overview: tabOverview, classes: tabClasses, lessons: tabLessons, students: tabStudents, assign: tabAssign, accounts: tabAccounts, teachers: tabTeachers, guide: tabGuide })[T.tab || "overview"]();
+    return banner + '<div class="t-head"><h1 class="h1">Bảng giáo viên</h1><p class="sub">Kết quả học tập của lớp, được ghi tự động vào Google Sheet.</p></div>' + tabs + (T.tab === "guide" || T.tab === "teachers" || T.tab === "accounts" || T.tab === "assign" || T.tab === "classes" ? "" : filters) + '<div class="t-body">' + body + "</div>";
   }
   function paint() { H.app.innerHTML = shell(); }
   function load(force) {
@@ -307,11 +324,129 @@
     try { navigator.clipboard.writeText(t).then(function () { H.toast(msg || "Đã sao chép"); }, fb); } catch (e) { fb(); }
   }
 
+  /* ===== [VÁ CHI TIẾT] Xem toàn bộ đề và bài làm của một lượt nộp =====
+     Dữ liệu lấy theo mã lượt (rid) từ máy chủ (action "detail", chỉ tài khoản giáo viên). Lượt cũ không có chi tiết thì báo rõ,
+     KHÔNG dựng lại câu trả lời hay đáp án. Mọi chuỗi đều qua esc(); đường dẫn ảnh/âm thanh chỉ nhận đường dẫn tương đối an toàn. */
+  var DV = { el: null, prevFocus: null, rid: "", seq: 0 };
+  var DSTL = { ok: "Đúng", bad: "Sai", blank: "Chưa trả lời", free: "Viết tự do" }, DLET = "ABCDEFGH";
+  function safeSrc(s, re) { s = String(s || ""); return /^[A-Za-z0-9_\-.\/]+$/.test(s) && s.indexOf("..") < 0 && s.charAt(0) !== "/" && re.test(s) ? s : ""; }
+  function dvAudio(src) { var s = safeSrc(src, /\.(mp3|m4a|ogg|wav)$/i); return s ? '<audio class="dv-au" controls preload="none" src="' + esc(s) + '"></audio>' : ""; }
+  function dvImg(src) { var s = safeSrc(src, /\.(png|jpe?g|gif|webp|svg)$/i); return s ? '<img class="dv-img" src="' + esc(s) + '" alt="" loading="lazy">' : ""; }
+  function dvT(s) { s = String(s == null ? "" : s); return "<span>" + s.split(/([　-〿㐀-鿿＀-￯]+)/).map(function (x, i) { return i % 2 ? '<span class="hz">' + esc(x) + "</span>" : esc(x); }).join("") + "</span>"; }
+  function dvAns(label, html, cls) { return '<div class="sh-ans ' + (cls || "") + '"><span class="lb">' + label + "</span><span class=\"dv-v\">" + html + "</span></div>"; }
+  var DNONE = '<i class="t-sub">(chưa trả lời)</i>';
+  /* Mỗi câu hiển thị giống màn hình làm bài của học sinh (đoạn văn, ảnh, phiên âm, âm thanh, lựa chọn), kèm bài làm và đáp án bên dưới */
+  function dvItem(it) {
+    var st = DSTL[it.status] ? it.status : "blank", body = "", j, gap = !!(it.py && it.q && String(it.q).indexOf("（　　）") >= 0);
+    var qp = it.q ? (gap ? esc(it.q).replace("（　　）", '（<span class="sh-gap"><i>' + esc(it.py) + "</i></span>）") : dvT(it.q)) : it.say ? "🔊 " + dvT(it.say) : it.type === "order" ? "Sắp xếp thành câu đúng:" : it.type === "sent" && it.word ? dvT(it.word) : "";
+    var head = (it.pass ? '<div class="sh-pass">' + dvT(it.pass) + "</div>" : "") + dvImg(it.img) + (it.py && !gap ? '<div class="sh-py">' + esc(it.py) + "</div>" : "") +
+      '<div class="sh-qt"><span class="sh-n">' + esc(it.n) + '</span><span class="sh-qp">' + qp + '</span><span class="sh-mark dv-mk ' + st + '">' + DSTL[st] + "</span></div>" + dvAudio(it.audio) +
+      (it.vi ? '<div class="sh-vi">' + esc(it.vi) + "</div>" : "") + (it.sub ? '<div class="sh-sub' + (/[㐀-鿿]/.test(it.sub) ? " hzb" : "") + '">' + dvT(it.sub) + "</div>" : "");
+    function ltxt(k) { return k >= 0 && it.opts && it.opts[k] !== undefined && it.opts[k] !== "" ? DLET.charAt(k) + ". " + it.opts[k] : k >= 0 ? DLET.charAt(k) : ""; }
+    if (it.type === "choice" || it.type === "quiz") {
+      var no = it.no || (it.opts ? it.opts.length : 0);
+      body = '<div class="sh-opts' + (it.opts && it.opts.every(function (o, k) { return o === DLET.charAt(k); }) ? " sh-letters" : "") + '">';
+      for (j = 0; j < no; j++) {
+        var isU = j === it.ui, isC = j === it.ci;
+        body += '<div class="sh-opt dv-o' + (isC ? " c" : "") + (isU && !isC ? " w" : "") + (isU ? " u" : "") + '"><span class="key">' + DLET.charAt(j) + "</span>" + (it.opts && it.opts[j] ? dvT(it.opts[j]) : "") + (it.off && it.off[j] ? " <em>(đã loại 50:50)</em>" : "") + (isU ? '<b class="dv-tag u">Học sinh chọn</b>' : "") + (isC ? '<b class="dv-tag c">Đáp án đúng</b>' : "") + "</div>";
+      }
+      body += "</div>" + dvAns("Học sinh chọn", it.ui >= 0 ? dvT(ltxt(it.ui)) : DNONE, st === "bad" ? "bad" : st === "ok" ? "good" : "") + (st === "ok" ? "" : dvAns("Đáp án đúng", dvT(ltxt(it.ci)), "good"));
+    } else if (it.type === "order") {
+      body = '<div class="sh-pool">' + (it.pool || []).map(function (w) { return '<span class="sh-tok hz dv-tk">' + esc(w) + "</span>"; }).join("") + "</div>" + dvAns("Học sinh sắp xếp", it.user ? dvT(it.user) : DNONE, st === "bad" ? "bad" : "") + dvAns("Đáp án", dvT(it.correct), "good");
+    } else if (it.fields) {
+      body = '<div class="dv-fields">' + it.fields.map(function (f, k) { var u = it.uf && it.uf[k] || "", c = it.cf && it.cf[k] || ""; return '<div class="dv-fr"><span class="lb">' + dvT(f) + "</span><span>Học sinh: " + (u ? dvT(u) : "<i>(trống)</i>") + "</span><span>Đáp án: <b>" + dvT(c) + "</b></span></div>"; }).join("") + "</div>";
+    } else if (it.type === "trans") {
+      body = dvAns("Bài làm" + (it.pctm !== undefined ? " · khớp " + it.pctm + "%" : ""), it.user ? dvT(it.user) : DNONE, st === "bad" ? "bad" : "") + dvAns("Đáp án", dvT(it.correct), "good");
+    } else if (it.type === "sent") {
+      body = dvAns("Học sinh viết", it.user ? dvT(it.user) : DNONE) + '<p class="t-sub dv-none">Câu viết tự do: hệ thống luôn tính đúng khi có câu trả lời. Giáo viên tự đánh giá nội dung.</p>';
+    } else if (it.type === "multi") {
+      body = dvAns("Học sinh viết", it.user ? dvT(it.user) : DNONE, st === "bad" ? "bad" : "") + dvAns("Yêu cầu", "ít nhất " + esc(it.min) + " từ trong: " + (it.valid || []).map(function (w) { return '<span class="sh-tok hz dv-tk">' + esc(w) + "</span>"; }).join(""), "good");
+    } else {
+      body = dvAns("Học sinh viết", it.user ? dvT(it.user) : DNONE, st === "bad" ? "bad" : "") + dvAns("Đáp án", dvT(it.correct), "good");
+    }
+    return '<div class="sh-q dv-q ' + st + '" id="dvq-' + esc(it.n) + '">' + head + body + (it.exp ? '<div class="sh-ans"><span class="lb">Ghi chú</span><span class="sh-exp">' + esc(it.exp) + "</span></div>" : "") + "</div>";
+  }
+  function dvHtml(r, d) {
+    var s = T.data.students.filter(function (x) { return x.code === r.code; })[0] || { name: r.name || r.code, cls: r.cls || "" }, a = r.assignmentId ? T.data.assignments.filter(function (x) { return x.id === r.assignmentId; })[0] : null;
+    var items = d.items || [], cnt = { ok: 0, bad: 0, blank: 0, free: 0 };
+    items.forEach(function (it) { var k = cnt[it.status] !== undefined ? it.status : "blank"; cnt[k]++; });
+    var jump = items.map(function (it) { return '<button type="button" class="dv-j ' + (DSTL[it.status] ? it.status : "blank") + '" data-dv="jump" data-n="' + esc(it.n) + '" aria-label="Câu ' + esc(it.n) + ": " + (DSTL[it.status] || "") + '">' + esc(it.n) + "</button>"; }).join("");
+    var list = "", cur = -2;
+    items.forEach(function (it) {
+      if (d.kind === "sheet" && it.part !== cur && d.parts && d.parts[it.part]) {
+        cur = it.part; var p = d.parts[it.part];
+        list += '<div class="sh-part dv-part"><h3>' + esc(p.t) + "</h3>" + (p.note ? '<p class="t-sub">' + esc(p.note) + "</p>" : "") + (p.passage ? '<div class="sh-pass hz">' + esc(p.passage) + "</div>" : "") + (p.ex ? '<div class="sh-ex hz">' + esc(p.ex) + "</div>" : "") +
+          (p.imgs ? '<div class="sh-imgs">' + p.imgs.map(function (src, k) { return '<figure><span class="key">' + DLET.charAt(k) + "</span>" + dvImg(src) + "</figure>"; }).join("") + "</div>" : "") + (p.box ? '<div class="sh-box hz">' + p.box.map(function (b, k) { return '<div><span class="key">' + DLET.charAt(k) + "</span>" + esc(b) + "</div>"; }).join("") + "</div>" : "") + (p.bank ? '<div class="sh-bank">' + p.bank.map(function (b) { return '<span class="hz">' + esc(b) + "</span>"; }).join("") + "</div>" : "") + "</div>";
+      }
+      list += dvItem(it);
+    });
+    var au = d.audio ? safeSrc(d.audio, /\.(mp3|m4a|ogg|wav)$/i) : "";
+    return '<div class="dv-info"><div class="dv-who"><b>' + esc(s.name) + '</b><span class="t-sub"> · ' + esc(s.cls || "Chưa có lớp") + " · Mã " + esc(r.code) + '</span></div><div class="dv-what">' + esc(d.title || r.gameName || r.game) + (a ? ' <span class="t-sub">· Bài tập: ' + esc(a.title) + "</span>" : "") + '</div><div class="t-sub">Nộp lúc ' + esc(fmt(r.ts)) + " · " + esc(secs(r.secs)) + " làm bài · Kết quả đã ghi: <b>" + esc(r.score) + "/" + esc(r.total) + " (" + esc(r.pct) + '%)</b></div><div class="t-sub dv-rid">Mã lượt: ' + esc(r.rid) + "</div></div>" +
+      '<div class="dv-sum"><span class="dv-st ok">Đúng ' + cnt.ok + '</span><span class="dv-st bad">Sai ' + cnt.bad + '</span><span class="dv-st blank">Chưa trả lời ' + cnt.blank + "</span>" + (cnt.free ? '<span class="dv-st free">Viết tự do ' + cnt.free + "</span>" : "") + '<span class="dv-flt"><button type="button" class="tb-tg on" data-dv="flt" data-v="all">Tất cả</button><button type="button" class="tb-tg" data-dv="flt" data-v="bad">Chỉ câu sai</button><button type="button" class="tb-tg" data-dv="flt" data-v="blank">Chưa trả lời</button></span></div>' +
+      '<div class="dv-jump" role="navigation" aria-label="Chuyển nhanh tới câu">' + jump + '</div><section class="card sh-card dv-sheet">' + (au ? '<div class="dv-sheet-au"><b>Bản ghi âm phần Nghe</b><audio controls preload="none" src="' + esc(au) + '"></audio></div>' : "") + '<div class="dv-list">' + list + "</div></section>";
+  }
+  function closeDv() { if (!DV.el) return; document.removeEventListener("keydown", dvKey, true); DV.el.remove(); DV.el = null; DV.seq++; document.body.style.overflow = ""; if (DV.prevFocus && DV.prevFocus.focus) { try { DV.prevFocus.focus(); } catch (e) { /* bỏ qua */ } } }
+  function dvKey(e) { if (e.key === "Escape") { e.stopPropagation(); closeDv(); } }
+  function openDv(rid) {
+    var r = T.data.results.filter(function (x) { return x.rid === rid; })[0]; if (!r) return;
+    closeDv(); DV.prevFocus = document.activeElement; var seq = ++DV.seq;
+    var el = document.createElement("div"); el.className = "dv-ov"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", "Bài làm của học sinh");
+    el.innerHTML = '<div class="dv-box"><div class="dv-top"><b>Bài làm của học sinh</b><button type="button" class="btn ghost small" data-dv="close">Đóng</button></div><div class="dv-body" id="dv-body"><p class="t-empty">Đang tải bài làm…</p></div></div>';
+    el.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-dv]"), body = document.getElementById("dv-body");
+      if (e.target === el) return closeDv();
+      if (!b) return; var a = b.dataset.dv;
+      if (a === "close") return closeDv();
+      if (a === "retry") return openDv(rid);
+      if (a === "flt") { [].forEach.call(el.querySelectorAll('[data-dv="flt"]'), function (x) { x.classList.toggle("on", x === b); }); var lst = el.querySelector(".dv-list"); if (lst) lst.className = "dv-list f-" + b.dataset.v; return; }
+      if (a === "jump") { var q = document.getElementById("dvq-" + b.dataset.n); if (q) { q.scrollIntoView({ behavior: "smooth", block: "start" }); q.classList.add("hit"); setTimeout(function () { q.classList.remove("hit"); }, 1200); } }
+    });
+    document.body.appendChild(el); DV.el = el; document.body.style.overflow = "hidden"; document.addEventListener("keydown", dvKey, true);
+    el.querySelector('[data-dv="close"]').focus();
+    H.api.call("detail", { code: H.session.code, rid: rid }).then(function (res) {
+      if (seq !== DV.seq || !DV.el) return;
+      var body = document.getElementById("dv-body"); if (!body) return;
+      if (!res || !res.ok) { body.innerHTML = '<p class="t-empty">Không tải được bài làm (' + esc(res && res.error || "lỗi") + ').</p><button type="button" class="btn" data-dv="retry">Thử lại</button>'; return; }
+      if (!res.found || !res.detail || !Array.isArray(res.detail.items)) { body.innerHTML = '<p class="t-empty"><b>Chưa có dữ liệu lưu trữ chi tiết cho lượt nộp này.</b><br>' + (res.broken ? "Bản chi tiết bị lỗi." : "Có thể đây là bài nộp cũ (trước khi hệ thống lưu chi tiết) hoặc loại bài chưa hỗ trợ.") + " Hệ thống không dựng lại câu trả lời hay đáp án. Điểm đã ghi: " + esc(r.score) + "/" + esc(r.total) + ".</p>"; return; }
+      body.innerHTML = dvHtml(r, res.detail);
+    });
+  }
+  function ctaHtml(r) {
+    if (!r) return "";
+    if (r.rid && r.det) return '<div class="dv-cta"><button type="button" class="btn" data-ta="viewDet" data-rid="' + esc(r.rid) + '">Xem toàn bộ bài làm</button><span class="t-sub">Đủ cả đề từ câu đầu đến câu cuối, câu đúng/sai và đáp án học sinh đã chọn.</span></div>';
+    return '<div class="dv-old"><b>Lượt này không có dữ liệu từng câu.</b> Bài được nộp trước khi có tính năng xem toàn bộ bài (hoặc thiết bị học sinh đầy bộ nhớ lúc gửi), nên chỉ còn danh sách câu sai/chưa trả lời. Xem các lượt khác ở mục bên dưới nếu có nút “Xem bài làm”.</div>';
+  }
+  function viewBtn(r) { return r.rid && r.det ? '<button type="button" class="btn small" data-ta="viewDet" data-rid="' + esc(r.rid) + '">Xem bài làm</button>' : '<span class="t-sub">Bài nộp cũ, không có chi tiết</span>'; }
+  function attemptsOf(a, code) { return T.data.results.filter(function (r) { return r.code === code && r.assignmentId === a.id; }).sort(function (x, y) { return y.ts - x.ts; }); }
+  function attemptsHtml(list) {
+    if (!list.length) return "";
+    return '<div class="dv-att"><div class="eyebrow">Các lượt nộp (' + list.length + ')</div>' + list.map(function (r) { return '<div class="dv-ar"><span>' + esc(fmt(r.ts)) + " · " + esc(r.score) + "/" + esc(r.total) + " (" + esc(r.pct) + "%)</span>" + viewBtn(r) + "</div>"; }).join("") + "</div>";
+  }
+  function gameRow(a, d) {
+    var list = attemptsOf(a, d.s.code);
+    return '<details class="asg-s"><summary class="asg-r"><span>' + esc(d.s.name) + "</span>" + pill(d.best + "% · " + d.n + " lượt", cls4(d.best)) + "</summary>" + attemptsHtml(list) + "</details>";
+  }
   /* ---------- sự kiện ---------- */
   function onClick(e) {
     var b = e.target.closest("[data-ta]"); if (!b || H.view() !== "teacher") return;
     var a = b.dataset.ta;
-    if (a === "tab") { T.tab = b.dataset.v; T.confirmDel = null; return paint(); }
+    if (a === "tab") { T.tab = b.dataset.v; T.confirmDel = null; paint(); if (T.tab === "teachers") loadTeachers(); return; }
+    if (a === "addTeacher") {
+      var gn = document.getElementById("g-name").value.trim(), gm = document.getElementById("g-msg"), gc = [].slice.call(document.querySelectorAll(".g-chk")).filter(function (x) { return x.checked; }).map(function (x) { return x.value; });
+      if (!gn) { gm.textContent = "Hãy nhập họ tên."; return; }
+      T.busy = true; b.disabled = true;
+      H.api.call("addTeacher", { code: H.session.code, name: gn, classes: gc }).then(function (r) { T.busy = false; if (!r || !r.ok) { b.disabled = false; gm.textContent = "Chưa tạo được, thử lại nhé."; return; } T.newTeacher = r.teacher; T.teachers = (T.teachers || []).concat([r.teacher]); paint(); });
+      return;
+    }
+    if (a === "gToggle") {
+      var gt = (T.teachers || []).filter(function (g) { return g.code === b.dataset.code; })[0]; if (!gt) return;
+      H.api.call("setTeacher", { code: H.session.code, teacherCode: gt.code, active: gt.active === false }).then(function (r) { if (r && r.ok) { gt.active = gt.active === false; paint(); } else H.toast("Chưa cập nhật được, thử lại nhé."); }); return;
+    }
+    if (a === "gDel") {
+      if (T.confirmG !== b.dataset.code) { T.confirmG = b.dataset.code; return paint(); }
+      H.api.call("deleteTeacher", { code: H.session.code, teacherCode: b.dataset.code }).then(function (r) { T.confirmG = null; if (r && r.ok) { T.teachers = (T.teachers || []).filter(function (g) { return g.code !== b.dataset.code; }); paint(); } else H.toast("Chưa xóa được."); }); return;
+    }
+    if (a === "viewDet") return openDv(b.dataset.rid);
     if (a === "reload") { T.data = null; return load(true); }
     if (a === "lesson") { T.lesson = b.dataset.v; return paint(); }
     if (a === "openStudent") { T.student = b.dataset.code; T.tab = "students"; paint(); var d = document.getElementById("s-detail"); if (d && window.innerWidth < 900) d.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
@@ -410,6 +545,12 @@
       });
       return;
     }
+    if (e.target.dataset && e.target.dataset.ta === "gCls") {
+      var gx = e.target, gg = (T.teachers || []).filter(function (g) { return g.code === gx.dataset.code; })[0]; if (!gg) return;
+      var nc = (gg.classes || []).filter(function (c) { return c !== gx.value; }); if (gx.checked) nc.push(gx.value);
+      H.api.call("setTeacher", { code: H.session.code, teacherCode: gg.code, classes: nc }).then(function (r) { if (r && r.ok) { gg.classes = nc; H.toast("Đã cập nhật lớp của " + gg.name); } else { gx.checked = !gx.checked; H.toast("Chưa cập nhật được, thử lại nhé."); } });
+      return;
+    }
     if (e.target.dataset && e.target.dataset.ta === "move") {
       var sel = e.target, s = T.data.students.filter(function (x) { return x.code === sel.dataset.code; })[0]; if (!s) return;
       H.api.call("moveStudent", { code: H.session.code, studentCode: s.code, cls: sel.value }).then(function (r) { if (r && r.ok) { s.cls = sel.value; H.toast("Đã chuyển " + s.name + (sel.value ? " sang " + sel.value : " ra khỏi lớp")); paint(); } else { sel.value = s.cls || ""; H.toast("Chưa chuyển được, thử lại nhé."); } });
@@ -428,11 +569,12 @@
     init: function (host) {
       H = host;
       H.app.addEventListener("click", onClick);
+      window.addEventListener("hashchange", closeDv);
       H.app.addEventListener("change", onChange);
       H.app.addEventListener("input", onInput);
       H.app.addEventListener("toggle", onToggle, true);
     },
     render: function () { load(false); },
-    reset: function () { T.data = null; T.student = ""; T.newCodes = null; }
+    reset: function () { closeDv(); T.data = null; T.student = ""; T.newCodes = null; }
   };
 })();

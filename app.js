@@ -169,7 +169,7 @@
 
   /* ---------- trạng thái ---------- */
   var S = { view: "home", lesson: null, game: null }, timerId = null;
-  function stopTimer() { if (timerId) { clearInterval(timerId); timerId = null; } }
+  function stopTimer() { if (timerId) { clearInterval(timerId); timerId = null; } document.body.classList.remove("playing"); }
   function lessonById(id) {
     if (id === "all") return { id: "all", title: "Tổng hợp", topic: "Trộn từ tất cả bài " + LEVEL_NAMES[VLV], words: levelWords(VLV) };
     var l = LESSONS.filter(function (x) { return String(x.id) === String(id); })[0];
@@ -193,17 +193,30 @@
 
   /* ---------- điều hướng ---------- */
   function nav(h) { if (location.hash === h) route(); else location.hash = h; }
-  function route() {
+  /* [ĐỢT 3] Nạp script theo nhu cầu: textbook.js (bài khóa) và teacher.js (giáo viên) không còn nằm trong lần tải đầu. */
+  var LAZY = {};
+  function loadJs(src, cb) {
+    if (LAZY[src] === true) return cb();
+    if (LAZY[src]) { LAZY[src].push(cb); return; }
+    LAZY[src] = [cb];
+    app.innerHTML = '<p class="sub" role="status" style="padding:24px 4px">Đang tải…</p>';
+    var s = document.createElement("script"); s.src = src;
+    s.onload = function () { var l = LAZY[src]; LAZY[src] = true; l.forEach(function (f) { f(); }); };
+    s.onerror = function () { LAZY[src] = null; app.innerHTML = '<section class="card"><p class="sub">Không tải được nội dung. Kiểm tra mạng rồi thử lại.</p><button class="btn" id="lazyretry">Thử lại</button></section>'; var b = $("#lazyretry"); if (b) b.onclick = route; };
+    document.head.appendChild(s);
+  }  function route() {
     stopTimer(); if (window.HD_WRITE) window.HD_WRITE.stop();
     try { if (hasTTS) speechSynthesis.cancel(); } catch (e) { /* bỏ qua */ }
     var h = location.hash.replace("#", "");
     if (!SESSION) return renderLogin();
     if (!h && SESSION.role === "teacher") h = "giao-vien";
+    if (h === "giao-vien" && SESSION.role === "teacher" && !window.HD_TEACHER) return loadJs("teacher.js", function () { if (window.HD_TEACHER) window.HD_TEACHER.init(window.HD); route(); });   /* [ĐỢT 3] nạp lười */
     if (h === "giao-vien" && SESSION.role === "teacher") { S.view = "teacher"; setRight(""); return window.HD_TEACHER.render(); }
     if (h === "lich-su" && SESSION.role === "student") return renderHistory();
     if (h === "tra-tu" && window.HD_SEARCH) { S.view = "search"; curAssign = null; setRight(""); return window.HD_SEARCH.render(); }
     if (h === "luyen-nghe" && window.HD_LISTEN && SESSION.role) { S = { view: "listen", lesson: lessonById("all") }; curAssign = null; setRight(""); return window.HD_LISTEN.render(); }
     if (h === "tu-vung") return renderVocab();
+    if ((h === "bai-khoa" || /^hoc-[\d-]+$/.test(h)) && !window.HD_TB) return loadJs("textbook.js", route);   /* [ĐỢT 3] nạp lười (626 KB) */
     if (h === "bai-khoa") return renderTBList();
     var mh = /^hoc-([\d-]+)$/.exec(h);
     if (mh && !lvOK(lessonLv(mh[1]))) { toast("Bài này thuộc trình độ cao hơn lớp của bạn."); return nav("#bai-khoa"); }
@@ -214,9 +227,21 @@
     if (m && !curAssign && !lvOK(lessonLv(m[1]))) { toast("Bài này thuộc trình độ cao hơn lớp của bạn."); return nav("#tu-vung"); }
     if (m && lessonById(m[1]) && lessonById(m[1]).words.length) return renderLesson(lessonById(m[1]));
     if (h === "tong-hop" && levelWords(VLV).length) return renderLesson(curAssign ? lessonById("all") : mixLesson());
+    if (h && h !== "home") toast("Không tìm thấy trang này, đã về Trang chủ.");
     renderHome();
   }
   window.addEventListener("hashchange", route);
+  (function () {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "totop"; b.hidden = true; b.setAttribute("aria-label", "Lên đầu trang"); b.textContent = "↑";
+    b.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
+    document.body.appendChild(b);
+    var tk = false;
+    window.addEventListener("scroll", function () {
+      if (tk) return; tk = true;
+      requestAnimationFrame(function () { tk = false; b.hidden = window.scrollY < 900; });
+    }, { passive: true });
+  })();
 
   /* ---------- Bài khóa: danh sách theo cấp độ, từng bài ---------- */
   function renderTBList() {
@@ -279,6 +304,7 @@
       if (it.soon) return '<span class="nv soon" aria-disabled="true">' + it.label + "<small>Sắp có</small></span>";
       return '<a class="nv' + (it.id === act ? " on" : "") + '" href="' + it.href + '"' + (it.id === act ? ' aria-current="page"' : "") + ">" + it.label + (it.id === "bai-tap" && pend ? '<b class="dot">' + pend + "</b>" : "") + "</a>";
     }).join("");
+    var cur = n.querySelector(".on"); if (cur && n.scrollWidth > n.clientWidth) n.scrollLeft = Math.max(0, cur.offsetLeft - 24);
   }
   function localDay(d) { return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); }
   function streakInfo() {
@@ -442,6 +468,9 @@
     var weakCard = SESSION.role === "student" ? '<section class="card hub-card weakbox"><div class="eyebrow">Đến hạn ôn lại hôm nay</div>' + (weak.length >= 2 ? '<div class="weak-chips">' + weak.map(function (w) { return '<span class="wc"><span class="hz">' + esc(w.hanzi) + "</span>" + esc(w.pinyin) + "</span>"; }).join("") + '</div><button class="btn small" data-weak="1">Ôn ' + weak.length + " từ này</button>" : '<p class="sub" style="margin:6px 0 0">Hôm nay chưa có từ nào đến hạn ôn.' + (reviewLater() ? " Còn " + reviewLater() + " từ sẽ đến hạn trong vài ngày tới." : " Từ nào bạn làm sai, web sẽ nhắc lại sau 1, 3 và 7 ngày.") + "</p>") + "</section>" : "";
     app.innerHTML = previewBanner() + '<div class="home-head"><div class="hh-row"><h1 class="h1">' + greeting() + ", " + esc(first) + '!</h1>' + streak + '</div><p class="sub">' + (SESSION.role === "student" && pend ? "Bạn có " + pend + " bài tập chưa làm. " : "") + 'Hôm nay học một chút nhé.</p></div>' + hero + boardCard() + weakCard + (SESSION.role === "student" ? goalCard() : "") +
       '<div class="hub-grid"><section class="card hub-card"><div class="eyebrow">Bài tập nhỏ hôm nay' + (MQ.scope ? ' <span class="mq-scope">' + esc(MQ.scope) + "</span>" : "") + '</div><div id="mini">' + miniHtml() + '</div><button class="btn ghost small" data-mq-new="1" style="margin-top:12px">Câu khác</button></section><section class="card hub-card"><div class="eyebrow">Đi tới</div>' + tiles + "</section></div>";
+    /* [ĐỢT 2] Việc cần làm lên đầu: bài tập nhỏ + "Đi tới", rồi "Đến hạn ôn", rồi lời chúc, xếp hạng, mục tiêu. */
+    var hh = app.querySelector(".home-head"), hg = app.querySelector(".hub-grid"), wb = app.querySelector(".weakbox");
+    if (hh && hg) { hh.parentNode.insertBefore(hg, hh.nextSibling); if (wb) hg.parentNode.insertBefore(wb, hg.nextSibling); }
     loadBoard(); checkNewBadges(true);
   }
 
@@ -478,9 +507,10 @@
     var g = gameById(gid), L = S.lesson, pool = L.words;
     var n = words ? words.length : (g.kind === "match" ? Math.min(CFG.matchPairs, pool.length) : g.kind === "flash" || g.kind === "check" ? pool.length : Math.min(CFG.questionsPerRound, pool.length));
     var round = words ? shuffle(words) : shuffle(pool).slice(0, n);
-    S = { view: "game", lesson: L, game: g, round: round, i: 0, score: 0, answered: false, mistakes: [], t0: Date.now(), pool: pool, streak: 0, hints: 3 };
+    S = { view: "game", lesson: L, game: g, round: round, i: 0, score: 0, answered: false, mistakes: [], log: [], t0: Date.now(), pool: pool, streak: 0, hints: 3 };
     stopTimer();
     setRight('<span class="chip mono">' + ICONS.clock + '<span id="timer">00:00</span></span>');
+    document.body.classList.add("playing");
     timerId = setInterval(function () { var t = $("#timer"); if (t) t.textContent = fmtTime(Math.floor((Date.now() - S.t0) / 1000)); }, 1000);
     if (g.kind === "write") {
       S.view = "write";
@@ -528,7 +558,7 @@
     var g = S.game, q = S.qs[S.i], w = q.w, N = S.qs.length;
     var left;
     if (g.prompt === "audio") {
-      left = '<span class="pchip">PINYIN DRILL AUDIO</span><button class="bigspk" data-replay="1" aria-label="Phát âm thanh">' + ICONS.speaker + '</button><div><div class="ptitle">Nghe và chọn đáp án</div><div class="psub">Nhấn loa hoặc phím <kbd>R</kbd> để nghe lại</div></div>';
+      left = '<span class="pchip">NGHE CHỌN ĐÁP ÁN</span><button class="bigspk" data-replay="1" aria-label="Phát âm thanh">' + ICONS.speaker + '</button><div><div class="ptitle">Nghe và chọn đáp án</div><div class="psub">Nhấn loa hoặc phím <kbd>R</kbd> để nghe lại</div></div>';
     } else if (g.prompt === "hanzi") {
       left = '<span class="pchip">CHỮ HÁN</span><div class="pbig-hz">' + esc(w.hanzi) + '</div>';
     } else {
@@ -555,6 +585,8 @@
       if (q.opts[k].ok) b.classList.add("correct"); else if (k === i) b.classList.add("wrong"); else b.classList.add("dim");
     });
     if (ok) { S.score++; S.streak++; } else { S.mistakes.push(q.w); S.streak = 0; }
+    var ci = -1; q.opts.forEach(function (o, k) { if (o.ok) ci = k; });   /* [VÁ CHI TIẾT] ghi đúng thứ tự đáp án học sinh thấy */
+    (S.log || (S.log = [])).push({ n: S.log.length + 1, type: "quiz", qk: S.game.prompt, q: S.game.prompt === "audio" ? "" : S.game.prompt === "hanzi" ? q.w.hanzi : q.w.pinyin, say: S.game.prompt === "audio" ? q.w.hanzi : "", py: q.w.pinyin, vi: q.w.vi, opts: q.opts.map(function (o) { return o.text; }), off: q.opts.map(function (o) { return o.off ? 1 : 0; }), ui: i, ci: ci, user: q.opts[i].text, correct: ci >= 0 ? q.opts[ci].text : "", status: ok ? "ok" : "bad" });
     sfx(ok ? (S.streak >= 3 ? "combo" : "ok") : "no");
     showFeedback(q.w, ok);
     var hb = $("#hint"); if (hb) hb.disabled = true;
@@ -604,6 +636,7 @@
     var w = S.round[S.i], inp = $("#ans"), ok = !skip && cleanHan(inp.value) === cleanHan(w.hanzi);
     if (!skip && !inp.value.trim()) return;
     S.answered = true; inp.disabled = true; inp.classList.add(ok ? "correct" : "wrong");
+    (S.log || (S.log = [])).push({ n: S.log.length + 1, type: "type", q: "", say: w.hanzi, py: w.pinyin, vi: w.vi, user: skip ? "" : inp.value, correct: w.hanzi, status: skip ? "blank" : ok ? "ok" : "bad" });
     if (ok) { S.score++; S.streak++; } else { S.mistakes.push(w); S.streak = 0; }
     sfx(ok ? (S.streak >= 3 ? "combo" : "ok") : "no");
     showFeedback(w, ok);
@@ -635,6 +668,7 @@
     /* từ cùng nghĩa tiếng Việt (vd 星期天 / 星期日): gõ từ nào cũng tính đúng */
     var ok = !skip && (ckOK(inp.value, w.hanzi) || (S.pool || []).some(function (x) { return x.vi === w.vi && ckOK(inp.value, x.hanzi); }));
     S.answered = true; inp.disabled = true; inp.classList.add(ok ? "correct" : "wrong");
+    (S.log || (S.log = [])).push({ n: S.log.length + 1, type: "check", q: w.vi, py: w.pinyin, user: skip ? "" : inp.value, correct: w.hanzi, again: S.missed[w.hanzi] ? 1 : 0, status: skip ? "blank" : ok ? "ok" : "bad" });
     if (ok) { S.cleared++; S.streak++; if (!S.missed[w.hanzi]) S.score++; }
     else { if (!S.missed[w.hanzi]) S.mistakes.push(w); S.missed[w.hanzi] = w; S.round.push(w); S.streak = 0; }
     sfx(ok ? (S.streak >= 3 ? "combo" : "ok") : "no");
@@ -704,7 +738,7 @@
     if (g.kind === "match") { mist = Object.keys(S.missed).map(function (k) { return S.missed[k]; }); score = N - mist.length; }
     var rw = g.kind === "check" ? S.uniq : S.round; if (g.kind === "check") N = rw.length;
     var pct = Math.round(score / N * 100);
-    var sync = record({ lesson: S.lesson.id, game: g.id, gameName: g.name, score: score, total: N, pct: pct, secs: secs, words: rw.map(function (w) { return w.hanzi; }), wrong: mist.map(function (w) { return w.hanzi; }) });
+    var sync = record({ lesson: S.lesson.id, game: g.id, gameName: g.name, score: score, total: N, pct: pct, secs: secs, words: rw.map(function (w) { return w.hanzi; }), wrong: mist.map(function (w) { return w.hanzi; }), detail: S.log && S.log.length ? { v: 1, kind: "game", id: g.id, title: g.name, items: S.log } : undefined });
     var b = bestOf(S.lesson.id, g.id) || { best: pct };
     sfx(pct >= 70 ? "win" : "meh");
     var msg = pct === 100 ? "Tuyệt vời, không sai câu nào!" : pct >= 80 ? "Rất tốt, sắp đạt tuyệt đối rồi." : pct >= 50 ? "Khá ổn, ôn lại các từ sai bên dưới nhé." : "Cần luyện thêm, thử chơi lại nhé.";
@@ -784,24 +818,39 @@
   function norm(c) { return String(c || "").trim().toUpperCase(); }
   function qKey() { return "hd-queue:" + (SESSION ? SESSION.code : ""); }
   function qLoad() { try { queue = JSON.parse(localStorage.getItem(qKey()) || "[]") || []; } catch (e) { queue = []; } }
-  function qSave() { try { localStorage.setItem(qKey(), JSON.stringify(queue)); } catch (e) { /* bỏ qua */ } }
-  function flush() {
+  function qSave() { try { localStorage.setItem(qKey(), JSON.stringify(queue)); } catch (e) { /* [VÁ CHI TIẾT] đầy bộ nhớ: bỏ phần chi tiết của các bản ghi chờ, giữ kết quả (R7) */ try { queue.forEach(function (x) { delete x.detail; }); localStorage.setItem(qKey(), JSON.stringify(queue)); } catch (e2) { /* bỏ qua */ } } if (typeof paintNet === "function") paintNet(); }
+  /* [VÁ R7] Gửi lần lượt từng kết quả trong hàng đợi.
+     - Lỗi tạm thời (mất mạng, máy chủ bận/khóa, tài khoản bị khóa): dừng, giữ nguyên hàng đợi, thử lại sau.
+     - Lỗi khác (máy chủ từ chối): đếm số lần thất bại của riêng bản ghi đó (_f). Đủ QUEUE_FAIL_MAX lần thì
+       chuyển bản ghi xuống CUỐI hàng đợi để các kết quả phía sau vẫn được gửi. KHÔNG BAO GIỜ xóa bản ghi nào.
+     - Mỗi bản ghi có mã lượt (rid); máy chủ bỏ qua nếu đã có, nên gửi lại sau khi mất phản hồi không tạo dòng trùng. */
+  var QUEUE_FAIL_MAX = 3;
+  function flush(skip) {
     if (!SESSION || SESSION.role !== "student") return Promise.resolve(true);
     if (!queue.length) return Promise.resolve(true);
     if (flushing) return Promise.resolve(false);
+    skip = typeof skip === "number" ? skip : 0;          // số bản ghi lỗi đã chuyển xuống cuối trong lần gửi này
+    if (skip >= queue.length) return Promise.resolve(false);   // chỉ còn bản ghi đang bị từ chối: dừng, không lặp vô hạn
     flushing = true;
-    return api.call("submit", { code: SESSION.code, rec: queue[0] }).then(function (r) {
+    var item = queue[0], rec = {};
+    for (var k in item) if (k !== "_f") rec[k] = item[k];      // không gửi bộ đếm nội bộ lên máy chủ
+    return api.call("submit", { code: SESSION.code, rec: rec }).then(function (r) {
       flushing = false;
-      if (r && r.ok) { queue.shift(); qSave(); return flush(); }
-      return false;
+      if (r && r.ok) { queue.shift(); qSave(); return flush(skip); }
+      var e = r && r.error ? String(r.error) : "network";
+      if (e === "network" || e === "locked" || e === "auth" || /lock/i.test(e)) return false;
+      item._f = (item._f || 0) + 1;
+      if (item._f >= QUEUE_FAIL_MAX) { queue.push(queue.shift()); qSave(); return flush(skip + 1); }
+      qSave(); return false;
     });
   }
+  function newRid() { return "r" + Date.now().toString(36) + Math.random().toString(36).slice(2, 10); }
   function record(rec) {
     if (!SESSION) return "";
     if (SESSION.role === "teacher") return "Bạn đang xem thử với vai trò giáo viên, kết quả này không được lưu.";
     var asg = MY.assignments.filter(function (a) { return a.id === curAssign; })[0];
     rec.assignmentId = asg && String(asg.lesson) === String(rec.lesson) && (!asg.game || asg.game === rec.game) ? asg.id : "";
-    var item = JSON.parse(JSON.stringify(rec));
+    var item = JSON.parse(JSON.stringify(rec)); item.rid = newRid();   // [VÁ R7] mã lượt để máy chủ chống ghi trùng
     BOARD.t = 0;
     MY.results.push({ t: new Date().toISOString(), lesson: String(rec.lesson), game: rec.game, gameName: rec.gameName, score: rec.score, total: rec.total, pct: rec.pct, secs: rec.secs, words: rec.words, wrong: rec.wrong, assignmentId: rec.assignmentId });
     queue.push(item); qSave(); checkNewBadges(false);
@@ -914,7 +963,32 @@
   document.addEventListener("click", function (e) { if (!e.target.closest("#umenu") && !e.target.closest("#userbtn")) $("#umenu").hidden = true; });
   window.addEventListener("online", function () { flush(); });
 
-  window.HD = { app: app, esc: esc, toast: toast, topBar: topBar, speak: speak, record: record, sfx: sfx, ICONS: ICONS, GAMES: GAMES, SHEETS: SHEETS, writeWord: writeWord, LESSONS: LESSONS, ALL: ALL, api: api, level: function () { return VLV; }, maxLv: maxLv, lvOK: lvOK, setLevel: function (v) { if (lvOK(v)) VLV = v; }, lname: lname, lshort: lshort, get session() { return SESSION; }, view: function () { return S.view; } };
+  /* [ĐỢT 2] Thanh xác nhận thay window.confirm (không bị chặn, hợp giao diện, có Esc). */
+  function ask(msg, yes, cb) {
+    var old = document.getElementById("askbar"); if (old) old.remove();
+    var d = document.createElement("div"); d.id = "askbar"; d.className = "askbar"; d.setAttribute("role", "alertdialog"); d.setAttribute("aria-label", msg);
+    d.innerHTML = '<span class="ask-msg"></span><span class="ask-btns"><button type="button" class="btn ghost small" data-ask="no">Quay lại</button><button type="button" class="btn small" data-ask="yes"></button></span>';
+    d.querySelector(".ask-msg").textContent = msg; d.querySelector('[data-ask="yes"]').textContent = yes || "Đồng ý";
+    function close(ok) { document.removeEventListener("keydown", key, true); d.remove(); if (ok) cb(); }
+    function key(e) { if (e.key === "Escape") { e.stopPropagation(); close(false); } }
+    d.addEventListener("click", function (e) { var b = e.target.closest("[data-ask]"); if (b) close(b.dataset.ask === "yes"); });
+    document.addEventListener("keydown", key, true);
+    document.body.appendChild(d); d.querySelector('[data-ask="no"]').focus();
+  }
+
+  /* [ĐỢT 2] Dải trạng thái mạng: offline và số kết quả chờ gửi. */
+  function paintNet() {
+    var el = document.getElementById("netbar");
+    var n = SESSION && SESSION.role === "student" ? queue.length : 0, off = typeof navigator.onLine === "boolean" && !navigator.onLine;
+    if (!n && !off) { if (el) el.remove(); return; }
+    if (!el) { el = document.createElement("div"); el.id = "netbar"; el.className = "netbar"; el.setAttribute("role", "status"); app.parentNode.insertBefore(el, app); }
+    el.innerHTML = '<span>' + (off ? "Đang offline. " : "") + (n ? n + " kết quả chờ gửi cho giáo viên." : "Bài làm sẽ được lưu khi có mạng.") + "</span>" + (n && !off ? '<button type="button" class="btn ghost small" id="netretry">Gửi lại</button>' : "");
+    var rb = el.querySelector("#netretry"); if (rb) rb.onclick = function () { rb.disabled = true; flush().then(paintNet); };
+  }
+  window.addEventListener("online", function () { setTimeout(paintNet, 1500); });
+  window.addEventListener("offline", paintNet);
+
+  window.HD = { app: app, ask: ask, esc: esc, toast: toast, topBar: topBar, speak: speak, record: record, sfx: sfx, ICONS: ICONS, GAMES: GAMES, SHEETS: SHEETS, writeWord: writeWord, LESSONS: LESSONS, ALL: ALL, api: api, level: function () { return VLV; }, maxLv: maxLv, lvOK: lvOK, setLevel: function (v) { if (lvOK(v)) VLV = v; }, lname: lname, lshort: lshort, get session() { return SESSION; }, view: function () { return S.view; } };
   if (window.HD_TEACHER) window.HD_TEACHER.init(window.HD);
   if (window.HD_WRITE) window.HD_WRITE.init(window.HD);
   if (window.HD_SHEET) window.HD_SHEET.init(window.HD);
