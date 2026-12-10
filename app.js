@@ -200,11 +200,16 @@
     if (LAZY[src]) { LAZY[src].push(cb); return; }
     LAZY[src] = [cb];
     app.innerHTML = '<p class="sub" role="status" style="padding:24px 4px">Đang tải…</p>';
-    var s = document.createElement("script"); s.src = src;
-    s.onload = function () { var l = LAZY[src]; LAZY[src] = true; l.forEach(function (f) { f(); }); };
-    s.onerror = function () { LAZY[src] = null; app.innerHTML = '<section class="card"><p class="sub">Không tải được nội dung. Kiểm tra mạng rồi thử lại.</p><button class="btn" id="lazyretry">Thử lại</button></section>'; var b = $("#lazyretry"); if (b) b.onclick = route; };
-    document.head.appendChild(s);
-  }  function route() {
+    var add = function () {
+      var s = document.createElement("script"); s.src = src;
+      s.onload = function () { var l = LAZY[src]; LAZY[src] = true; l.forEach(function (f) { f(); }); };
+      s.onerror = function () { LAZY[src] = null; app.innerHTML = '<section class="card"><p class="sub">Không tải được nội dung. Kiểm tra mạng rồi thử lại.</p><button class="btn" id="lazyretry">Thử lại</button></section>'; var b = $("#lazyretry"); if (b) b.onclick = route; };
+      document.head.appendChild(s);
+    };
+    /* hỏi lại máy chủ trước khi nạp, để không dùng bản cũ còn trong bộ nhớ đệm trình duyệt; mất mạng thì vẫn nạp như thường */
+    try { fetch(src, { cache: "no-cache" }).then(function (r) { return r.text(); }).then(add, add); } catch (e) { add(); }
+  }
+  function route() {
     stopTimer(); if (window.HD_WRITE) window.HD_WRITE.stop();
     try { if (hasTTS) speechSynthesis.cancel(); } catch (e) { /* bỏ qua */ }
     var h = location.hash.replace("#", "");
