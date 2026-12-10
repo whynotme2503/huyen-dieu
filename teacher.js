@@ -237,7 +237,7 @@
     return '<details class="asg"' + (T.openAssign[a.id] ? " open" : "") + ' data-aid="' + esc(a.id) + '"><summary><span class="asg-t"><b>' + esc(a.title) + "</b><span>" + lname(a.lesson) + " · " + (g ? esc(g.name) : "Tự chọn game") + " · Hạn " + esc((a.due || "–").split("-").reverse().join("/")) + (late ? " (đã hết hạn)" : "") + '</span></span><span class="asg-p">' + pill(done.length + "/" + tg.length + " đã nộp", pctDone >= 80 ? "good" : late && pctDone < 100 ? "bad" : "warn") + "</span></summary>" +
       '<div class="asg-b"><div><div class="eyebrow">Đã làm (' + done.length + ")</div>" + (done.length ? done.map(function (d) { return qinfo ? sheetRow(a, d, qinfo) : gameRow(a, d); }).join("") : '<p class="t-empty">Chưa có ai.</p>') + "</div>" +
       '<div><div class="eyebrow">Chưa làm (' + todo.length + ")</div>" + (todo.length ? todo.map(function (s) { return '<div class="asg-r"><span>' + esc(s.name) + '</span><span class="t-sub">' + esc(s.cls || "") + "</span></div>"; }).join("") : '<p class="t-empty">Cả lớp đã nộp.</p>') + "</div></div>" +
-      (qinfo ? sheetSummary(a, done, qinfo) : "") + (a.note ? '<p class="t-sub">Ghi chú: ' + esc(a.note) + "</p>" : "") + (todo.length ? '<button class="btn small" data-ta="remind" data-id="' + esc(a.id) + '">Sao chép lời nhắc (' + todo.length + ' em chưa nộp)</button> ' : "") + (!canMgmt() && (!a.cls || a.cls === "all") ? '<p class="t-sub">Bài giao cho tất cả học sinh, chỉ quản trị viên xóa được.</p>' : '<button class="btn ghost small" data-ta="delAssign" data-id="' + esc(a.id) + '">' + (T.confirmDel === a.id ? "Bấm lần nữa để xóa" : "Xóa bài tập") + "</button>") + "</details>";
+      (shx ? '<p><button type="button" class="btn ghost small" data-ta="previewSheet" data-id="' + esc(shx.id) + '">Xem nội dung bài tập</button></p>' : "") + (qinfo ? sheetSummary(a, done, qinfo) : "") + (a.note ? '<p class="t-sub">Ghi chú: ' + esc(a.note) + "</p>" : "") + (todo.length ? '<button class="btn small" data-ta="remind" data-id="' + esc(a.id) + '">Sao chép lời nhắc (' + todo.length + ' em chưa nộp)</button> ' : "") + (!canMgmt() && (!a.cls || a.cls === "all") ? '<p class="t-sub">Bài giao cho tất cả học sinh, chỉ quản trị viên xóa được.</p>' : '<button class="btn ghost small" data-ta="delAssign" data-id="' + esc(a.id) + '">' + (T.confirmDel === a.id ? "Bấm lần nữa để xóa" : "Xóa bài tập") + "</button>") + "</details>";
   }
   function firstSheetTitle(ls) { var f = ls[0] && (H.SHEETS || []).filter(function (s) { return String(s.lesson) === String(ls[0].id); })[0]; return f ? f.title : ""; }
   function sheetOpts(lesson) {
@@ -250,6 +250,7 @@
     var form = '<div class="t-form"><label>Tiêu đề<input class="t-input" id="a-title" placeholder="Ví dụ: Ôn nghe Bài 1" maxlength="80" data-auto="1" value="' + esc(firstSheetTitle(ls)) + '"></label>' +
       '<label>Bài<select class="t-input" id="a-lesson">' + lessonOpts(ls) + (ls.length > 1 ? '<option value="all">Tổng hợp tất cả bài</option>' : "") + "</select></label>" +
       '<label>Bài tập soạn sẵn<select class="t-input" id="a-game">' + sheetOpts(ls[0] ? String(ls[0].id) : "") + "</select></label>" +
+      '<div class="full"><button type="button" class="btn ghost small" data-ta="previewSel">Xem nội dung bài đang chọn</button></div>' +
       '<label class="full">Ghi chú cho học sinh (không bắt buộc)<input class="t-input" id="a-note" maxlength="140" placeholder="Ví dụ: làm ít nhất 2 lượt, đạt trên 80%"></label>' +
       '<div class="full"><div class="eyebrow" style="margin-bottom:6px">Giao cho lớp nào, hạn nộp ngày nào' + (cl.length > 1 ? ' <button class="linkb" data-ta="aAll" style="margin-left:8px">Chọn tất cả lớp</button>' : "") + '</div><div class="ac-list">' + rowsCls + '</div><p class="t-sub">Tick nhiều lớp để giao cùng lúc. Mỗi lớp có thể có hạn nộp riêng.</p></div>' +
       '<div class="full"><button class="btn" data-ta="saveAssign"' + (T.busy ? " disabled" : "") + '>Giao bài tập</button> <span class="t-sub" id="a-msg"></span></div></div>';
@@ -337,6 +338,7 @@
   var DNONE = '<i class="t-sub">(chưa trả lời)</i>';
   /* Mỗi câu hiển thị giống màn hình làm bài của học sinh (đoạn văn, ảnh, phiên âm, âm thanh, lựa chọn), kèm bài làm và đáp án bên dưới */
   function dvItem(it) {
+    if (it.preview) return pvItem(it);
     var st = DSTL[it.status] ? it.status : "blank", body = "", j, gap = !!(it.py && it.q && String(it.q).indexOf("（　　）") >= 0);
     var qp = it.q ? (gap ? esc(it.q).replace("（　　）", '（<span class="sh-gap"><i>' + esc(it.py) + "</i></span>）") : dvT(it.q)) : it.say ? "🔊 " + dvT(it.say) : it.type === "order" ? "Sắp xếp thành câu đúng:" : it.type === "sent" && it.word ? dvT(it.word) : "";
     var head = (it.pass ? '<div class="sh-pass">' + dvT(it.pass) + "</div>" : "") + dvImg(it.img) + (it.py && !gap ? '<div class="sh-py">' + esc(it.py) + "</div>" : "") +
@@ -366,6 +368,50 @@
     }
     return '<div class="sh-q dv-q ' + st + '" id="dvq-' + esc(it.n) + '">' + head + body + (it.exp ? '<div class="sh-ans"><span class="lb">Ghi chú</span><span class="sh-exp">' + esc(it.exp) + "</span></div>" : "") + "</div>";
   }
+  /* [XEM ĐỀ] Giáo viên xem nội dung phiếu trước/sau khi giao: giống màn hình làm bài, kèm đáp án (mọi đáp án được chấp nhận). */
+  function dvPartHtml(p) {
+    return '<div class="sh-part dv-part"><h3>' + esc(p.t) + "</h3>" + (p.note ? '<p class="t-sub">' + esc(p.note) + "</p>" : "") + (p.passage ? '<div class="sh-pass hz">' + esc(p.passage) + "</div>" : "") + (p.ex ? '<div class="sh-ex hz">' + esc(p.ex) + "</div>" : "") +
+          (p.imgs ? '<div class="sh-imgs">' + p.imgs.map(function (src, k) { return '<figure><span class="key">' + DLET.charAt(k) + "</span>" + dvImg(src) + "</figure>"; }).join("") + "</div>" : "") + (p.box ? '<div class="sh-box hz">' + p.box.map(function (b, k) { return '<div><span class="key">' + DLET.charAt(k) + "</span>" + esc(b) + "</div>"; }).join("") + "</div>" : "") + (p.bank ? '<div class="sh-bank">' + p.bank.map(function (b) { return '<span class="hz">' + esc(b) + "</span>"; }).join("") + "</div>" : "") + "</div>";
+  }
+  function pvList(a) { return (Array.isArray(a) ? a : [a]).filter(function (x) { return x !== undefined && x !== null && String(x).indexOf("re:") !== 0; }); }
+  function pvAnswers(label, list) { return list.length ? dvAns(label, list.map(function (x) { return "<div>" + dvT(x) + "</div>"; }).join(""), "good") : ""; }
+  function pvItem(it) {
+    var s = it.src, gap = !!(s.py && s.q && String(s.q).indexOf("（　　）") >= 0), type = it.type, body = "";
+    var q = s.q || (s.sent ? s.word : "");
+    var qp = q ? (gap ? esc(q).replace("（　　）", '（<span class="sh-gap"><i>' + esc(s.py) + "</i></span>）") : dvT(q)) : type === "order" ? "Sắp xếp thành câu đúng:" : "";
+    var head = (s.pass ? '<div class="sh-pass">' + dvT(s.pass) + "</div>" : "") + dvImg(s.img) + (s.py && !gap ? '<div class="sh-py">' + esc(s.py) + "</div>" : "") +
+      '<div class="sh-qt"><span class="sh-n">' + it.n + '</span><span class="sh-qp">' + qp + "</span></div>" + dvAudio(s.audio) +
+      (s.vi ? '<div class="sh-vi">' + esc(s.vi) + "</div>" : "") + (s.sub ? '<div class="sh-sub' + (/[\u3400-\u9fff]/.test(s.sub) ? " hzb" : "") + '">' + dvT(s.sub) + "</div>" : "");
+    if (type === "choice") {
+      var letters = s.opts.every(function (o, k) { return o === DLET.charAt(k); });
+      body = '<div class="sh-opts' + (letters ? " sh-letters" : "") + '">' + s.opts.map(function (o, j) { return '<div class="sh-opt dv-o' + (j === s.a ? " c" : "") + '"><span class="key">' + DLET.charAt(j) + "</span>" + (letters ? "" : dvT(o)) + (j === s.a ? '<b class="dv-tag c">Đáp án đúng</b>' : "") + "</div>"; }).join("") + "</div>";
+    } else if (type === "order") {
+      body = '<div class="sh-pool">' + s.w.map(function (w) { return '<span class="sh-tok hz dv-tk">' + esc(w) + "</span>"; }).join("") + "</div>" + pvAnswers("Đáp án", pvList(s.a));
+    } else if (s.fields) {
+      body = '<div class="dv-fields">' + s.fields.map(function (f) { return '<div class="dv-fr"><span class="lb">' + dvT(f.label) + "</span><span>Đáp án: <b>" + dvT(pvList(f.a).join(" / ")) + "</b></span></div>"; }).join("") + "</div>";
+    } else if (type === "sent") {
+      body = dvAns("Yêu cầu", "Học sinh viết câu tự do có dùng từ " + dvT(pvList(s.a)[0] || s.word || ""), "good");
+    } else if (type === "multi") {
+      body = dvAns("Yêu cầu", "ít nhất " + esc(s.min) + " từ trong: " + (s.valid || []).map(function (w) { return '<span class="sh-tok hz dv-tk">' + esc(w) + "</span>"; }).join(""), "good");
+    } else {
+      var all = pvList(s.a); if (!all.length && s.show) all = [s.show];
+      body = pvAnswers(all.length > 1 ? "Đáp án chấp nhận" : "Đáp án", all);
+    }
+    return '<div class="sh-q dv-q" id="dvq-' + it.n + '">' + head + body + (s.exp ? '<div class="sh-ans"><span class="lb">Ghi chú</span><span class="sh-exp">' + esc(s.exp) + "</span></div>" : "") + "</div>";
+  }
+  function pvHtml(sh) {
+    var items = [], n = 0;
+    sh.parts.forEach(function (p, pi) { p.items.forEach(function (s) { n++; items.push({ preview: true, n: n, part: pi, src: s, type: s.trans ? "trans" : s.sent ? "sent" : s.opts ? "choice" : s.w ? "order" : s.valid ? "multi" : "type" }); }); });
+    var parts = sh.parts.map(function (p) { return { t: p.title || "", note: p.note || "", passage: p.passage || "", ex: p.ex || "", imgs: p.imgs || null, box: p.box || null, bank: p.bank || null }; });
+    var list = "", cur = -1;
+    items.forEach(function (it) { if (it.part !== cur) { cur = it.part; list += dvPartHtml(parts[cur]); } list += dvItem(it); });
+    var au = sh.audio ? safeSrc(sh.audio, /\.(mp3|m4a|ogg|wav)$/i) : "";
+    return '<div class="dv-info"><div class="dv-who"><b>' + esc(sh.title) + '</b></div><div class="t-sub">' + esc(lname(sh.lesson)) + " · " + n + " câu</div>" + (sh.intro ? '<div class="t-sub">Lời dặn trên phiếu: ' + esc(sh.intro) + "</div>" : "") + '</div><section class="card sh-card dv-sheet">' + (au ? '<div class="dv-sheet-au"><b>Bản ghi âm phần Nghe</b><audio controls preload="none" src="' + esc(au) + '"></audio></div>' : "") + '<div class="dv-list">' + list + "</div></section>";
+  }
+  function openPreview(id) {
+    var sh = (H.SHEETS || []).filter(function (s) { return s.id === id; })[0]; if (!sh) return;
+    var el = dvShell("Nội dung bài tập"); el.querySelector("#dv-body").innerHTML = pvHtml(sh);
+  }
   function dvHtml(r, d) {
     var s = T.data.students.filter(function (x) { return x.code === r.code; })[0] || { name: r.name || r.code, cls: r.cls || "" }, a = r.assignmentId ? T.data.assignments.filter(function (x) { return x.id === r.assignmentId; })[0] : null;
     var items = d.items || [], cnt = { ok: 0, bad: 0, blank: 0, free: 0 };
@@ -374,9 +420,7 @@
     var list = "", cur = -2;
     items.forEach(function (it) {
       if (d.kind === "sheet" && it.part !== cur && d.parts && d.parts[it.part]) {
-        cur = it.part; var p = d.parts[it.part];
-        list += '<div class="sh-part dv-part"><h3>' + esc(p.t) + "</h3>" + (p.note ? '<p class="t-sub">' + esc(p.note) + "</p>" : "") + (p.passage ? '<div class="sh-pass hz">' + esc(p.passage) + "</div>" : "") + (p.ex ? '<div class="sh-ex hz">' + esc(p.ex) + "</div>" : "") +
-          (p.imgs ? '<div class="sh-imgs">' + p.imgs.map(function (src, k) { return '<figure><span class="key">' + DLET.charAt(k) + "</span>" + dvImg(src) + "</figure>"; }).join("") + "</div>" : "") + (p.box ? '<div class="sh-box hz">' + p.box.map(function (b, k) { return '<div><span class="key">' + DLET.charAt(k) + "</span>" + esc(b) + "</div>"; }).join("") + "</div>" : "") + (p.bank ? '<div class="sh-bank">' + p.bank.map(function (b) { return '<span class="hz">' + esc(b) + "</span>"; }).join("") + "</div>" : "") + "</div>";
+        cur = it.part; list += dvPartHtml(d.parts[it.part]);
       }
       list += dvItem(it);
     });
@@ -387,22 +431,26 @@
   }
   function closeDv() { if (!DV.el) return; document.removeEventListener("keydown", dvKey, true); DV.el.remove(); DV.el = null; DV.seq++; document.body.style.overflow = ""; if (DV.prevFocus && DV.prevFocus.focus) { try { DV.prevFocus.focus(); } catch (e) { /* bỏ qua */ } } }
   function dvKey(e) { if (e.key === "Escape") { e.stopPropagation(); closeDv(); } }
-  function openDv(rid) {
-    var r = T.data.results.filter(function (x) { return x.rid === rid; })[0]; if (!r) return;
-    closeDv(); DV.prevFocus = document.activeElement; var seq = ++DV.seq;
-    var el = document.createElement("div"); el.className = "dv-ov"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", "Bài làm của học sinh");
-    el.innerHTML = '<div class="dv-box"><div class="dv-top"><b>Bài làm của học sinh</b><button type="button" class="btn ghost small" data-dv="close">Đóng</button></div><div class="dv-body" id="dv-body"><p class="t-empty">Đang tải bài làm…</p></div></div>';
+  function dvShell(title) {
+    closeDv(); DV.prevFocus = document.activeElement; DV.seq++; DV.rid = "";
+    var el = document.createElement("div"); el.className = "dv-ov"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", title);
+    el.innerHTML = '<div class="dv-box"><div class="dv-top"><b>' + esc(title) + '</b><button type="button" class="btn ghost small" data-dv="close">Đóng</button></div><div class="dv-body" id="dv-body"><p class="t-empty">Đang tải…</p></div></div>';
     el.addEventListener("click", function (e) {
-      var b = e.target.closest("[data-dv]"), body = document.getElementById("dv-body");
+      var b = e.target.closest("[data-dv]");
       if (e.target === el) return closeDv();
       if (!b) return; var a = b.dataset.dv;
       if (a === "close") return closeDv();
-      if (a === "retry") return openDv(rid);
+      if (a === "retry") return openDv(DV.rid);
       if (a === "flt") { [].forEach.call(el.querySelectorAll('[data-dv="flt"]'), function (x) { x.classList.toggle("on", x === b); }); var lst = el.querySelector(".dv-list"); if (lst) lst.className = "dv-list f-" + b.dataset.v; return; }
       if (a === "jump") { var q = document.getElementById("dvq-" + b.dataset.n); if (q) { q.scrollIntoView({ behavior: "smooth", block: "start" }); q.classList.add("hit"); setTimeout(function () { q.classList.remove("hit"); }, 1200); } }
     });
     document.body.appendChild(el); DV.el = el; document.body.style.overflow = "hidden"; document.addEventListener("keydown", dvKey, true);
     el.querySelector('[data-dv="close"]').focus();
+    return el;
+  }
+  function openDv(rid) {
+    var r = T.data.results.filter(function (x) { return x.rid === rid; })[0]; if (!r) return;
+    var el = dvShell("Bài làm của học sinh"), seq = DV.seq; DV.rid = rid;
     H.api.call("detail", { code: H.session.code, rid: rid }).then(function (res) {
       if (seq !== DV.seq || !DV.el) return;
       var body = document.getElementById("dv-body"); if (!body) return;
@@ -511,6 +559,8 @@
       });
       return;
     }
+    if (a === "previewSel") { var pid = document.getElementById("a-game").value; if (!pid) { H.toast("Chưa chọn phiếu soạn sẵn nên chưa có nội dung để xem."); return; } return openPreview(pid); }
+    if (a === "previewSheet") return openPreview(b.dataset.id);
     if (a === "saveAssign") {
       var title = document.getElementById("a-title").value.trim(), m = document.getElementById("a-msg");
       if (!title) { m.textContent = "Hãy nhập tiêu đề."; return; }
