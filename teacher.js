@@ -87,7 +87,9 @@
   }
   function panel(title, body, extra) { return '<section class="card t-card' + (extra ? " " + extra : "") + '"><h3 class="t-h">' + title + "</h3>" + body + "</section>"; }
   function table(head, rows, cls) {
-    return '<div class="t-scroll"><table class="t-table ' + (cls || "") + '"><thead><tr>' + head.map(function (h) { return "<th>" + h + "</th>"; }).join("") + "</tr></thead><tbody>" + (rows.length ? rows.join("") : '<tr><td colspan="' + head.length + '" class="t-empty">Chưa có dữ liệu.</td></tr>') + "</tbody></table></div>";
+    var stack = !/matrix/.test(cls || "");   // trên điện thoại mỗi dòng xếp thành một thẻ (data-th là tên cột); bảng ma trận giữ dạng cuộn ngang
+    if (stack) rows = rows.map(function (r) { var i = 0; return r.replace(/<td\b/g, function () { var h = String(head[i++] || "").replace(/<[^>]*>/g, "").replace(/"/g, "&quot;"); return '<td data-th="' + h + '"'; }); });
+    return '<div class="t-scroll"><table class="t-table ' + (stack ? "stack " : "") + (cls || "") + '"><thead><tr>' + head.map(function (h) { return "<th>" + h + "</th>"; }).join("") + "</tr></thead><tbody>" + (rows.length ? rows.join("") : '<tr><td colspan="' + head.length + '" class="t-empty">Chưa có dữ liệu.</td></tr>') + "</tbody></table></div>";
   }
   function pill(t, k) { return '<span class="tp ' + (k || "") + '">' + esc(t) + "</span>"; }
 
@@ -229,6 +231,22 @@
     if (!top.length) return "";
     return '<div class="sh-sum"><div class="eyebrow">Câu nhiều bạn sai nhất (theo lượt làm gần nhất)</div>' + top.map(function (n) { var q = qinfo[n - 1]; return '<div class="asg-r"><span><b>Câu ' + n + "</b> " + (q ? '<span class="hz">' + esc(q.q) + "</span>" : "") + '</span>' + pill(cnt[n] + "/" + done.length + " bạn sai", cnt[n] / done.length >= 0.5 ? "bad" : "warn") + "</div>"; }).join("") + "</div>";
   }
+  /* Bảng điểm một bài tập, mở được bằng Excel. Không xuất mã đăng nhập (mã dùng như mật khẩu).
+     Ô bắt đầu bằng = + - @ được thêm dấu ' để Excel không hiểu là công thức. */
+  function scoreCsv(a) {
+    var cell = function (v) { v = String(v === undefined || v === null ? "" : v); if (/^[=+\-@\t\r]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; };
+    var rows = [["Họ tên", "Lớp", "Trạng thái", "Số lượt", "Điểm lượt gần nhất", "Phần trăm gần nhất", "Phần trăm cao nhất", "Nộp lần cuối"]];
+    targetsOf(a).slice().sort(function (x, y) { return (x.cls || "").localeCompare(y.cls || "", "vi") || x.name.localeCompare(y.name, "vi"); }).forEach(function (s) {
+      var m = T.data.results.filter(function (r) { return r.code === s.code && r.assignmentId === a.id; }).sort(function (x, y) { return y.ts - x.ts; }), r = m[0];
+      rows.push([s.name, s.cls || "", r ? "Đã nộp" : "Chưa nộp", m.length, r ? r.score + "/" + r.total : "", r ? r.pct + "%" : "", r ? Math.max.apply(null, m.map(function (x) { return x.pct; })) + "%" : "", r ? new Date(r.ts).toLocaleString("vi-VN") : ""]);
+    });
+    return rows.map(function (r) { return r.map(cell).join(","); }).join("\r\n");
+  }
+  function downloadScores(a) {
+    var url = URL.createObjectURL(new Blob(["﻿" + scoreCsv(a)], { type: "text/csv;charset=utf-8" })), l = document.createElement("a");
+    l.href = url; l.download = "bang-diem-" + String(a.title || a.id).replace(/[\\\/:*?"<>|]+/g, "-").slice(0, 60) + ".csv";
+    document.body.appendChild(l); l.click(); l.remove(); setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+  }
   function asgDetails(a) {
     var tg = targetsOf(a), done = [], todo = [], td = today();
     tg.forEach(function (s) { var m = T.data.results.filter(function (r) { return r.code === s.code && r.assignmentId === a.id; }); if (m.length) done.push({ s: s, best: Math.max.apply(null, m.map(function (r) { return r.pct; })), n: m.length }); else todo.push(s); });
@@ -237,7 +255,7 @@
     return '<details class="asg"' + (T.openAssign[a.id] ? " open" : "") + ' data-aid="' + esc(a.id) + '"><summary><span class="asg-t"><b>' + esc(a.title) + "</b><span>" + lname(a.lesson) + " · " + (g ? esc(g.name) : "Tự chọn game") + " · Hạn " + esc((a.due || "–").split("-").reverse().join("/")) + (late ? " (đã hết hạn)" : "") + '</span></span><span class="asg-p">' + pill(done.length + "/" + tg.length + " đã nộp", pctDone >= 80 ? "good" : late && pctDone < 100 ? "bad" : "warn") + "</span></summary>" +
       '<div class="asg-b"><div><div class="eyebrow">Đã làm (' + done.length + ")</div>" + (done.length ? done.map(function (d) { return qinfo ? sheetRow(a, d, qinfo) : gameRow(a, d); }).join("") : '<p class="t-empty">Chưa có ai.</p>') + "</div>" +
       '<div><div class="eyebrow">Chưa làm (' + todo.length + ")</div>" + (todo.length ? todo.map(function (s) { return '<div class="asg-r"><span>' + esc(s.name) + '</span><span class="t-sub">' + esc(s.cls || "") + "</span></div>"; }).join("") : '<p class="t-empty">Cả lớp đã nộp.</p>') + "</div></div>" +
-      (shx ? '<p><button type="button" class="btn ghost small" data-ta="previewSheet" data-id="' + esc(shx.id) + '">Xem nội dung bài tập</button></p>' : "") + (qinfo ? sheetSummary(a, done, qinfo) : "") + (a.note ? '<p class="t-sub">Ghi chú: ' + esc(a.note) + "</p>" : "") + (todo.length ? '<button class="btn small" data-ta="remind" data-id="' + esc(a.id) + '">Sao chép lời nhắc (' + todo.length + ' em chưa nộp)</button> ' : "") + (!canMgmt() && (!a.cls || a.cls === "all") ? '<p class="t-sub">Bài giao cho tất cả học sinh, chỉ quản trị viên xóa được.</p>' : '<button class="btn ghost small" data-ta="delAssign" data-id="' + esc(a.id) + '">' + (T.confirmDel === a.id ? "Bấm lần nữa để xóa" : "Xóa bài tập") + "</button>") + "</details>";
+      (shx ? '<p><button type="button" class="btn ghost small" data-ta="previewSheet" data-id="' + esc(shx.id) + '">Xem nội dung bài tập</button></p>' : "") + (qinfo ? sheetSummary(a, done, qinfo) : "") + (a.note ? '<p class="t-sub">Ghi chú: ' + esc(a.note) + "</p>" : "") + (todo.length ? '<button class="btn small" data-ta="remind" data-id="' + esc(a.id) + '">Sao chép lời nhắc (' + todo.length + ' em chưa nộp)</button> ' : "") + (tg.length ? '<button class="btn ghost small" data-ta="csv" data-id="' + esc(a.id) + '">Tải bảng điểm (Excel)</button> ' : "") + (!canMgmt() && (!a.cls || a.cls === "all") ? '<p class="t-sub">Bài giao cho tất cả học sinh, chỉ quản trị viên xóa được.</p>' : '<button class="btn ghost small" data-ta="delAssign" data-id="' + esc(a.id) + '">' + (T.confirmDel === a.id ? "Bấm lần nữa để xóa" : "Xóa bài tập") + "</button>") + "</details>";
   }
   function firstSheetTitle(ls) { var f = ls[0] && (H.SHEETS || []).filter(function (s) { return String(s.lesson) === String(ls[0].id); })[0]; return f ? f.title : ""; }
   function sheetOpts(lesson) {
@@ -527,6 +545,7 @@
       H.api.call("deleteClass", { code: H.session.code, name: b.dataset.v }).then(function (r) { T.confirmCls = null; if (r && r.ok) { T.data.classes = T.data.classes.filter(function (c) { return c.name !== b.dataset.v; }); paint(); } else H.toast("Chỉ xóa được lớp không còn học sinh."); });
       return;
     }
+    if (a === "csv") { var ac = T.data.assignments.filter(function (x) { return x.id === b.dataset.id; })[0]; if (ac) downloadScores(ac); return; }
     if (a === "remind") {
       var as = T.data.assignments.filter(function (x) { return x.id === b.dataset.id; })[0]; if (!as) return;
       var late = targetsOf(as).filter(function (s) { return !T.data.results.some(function (r) { return r.code === s.code && r.assignmentId === as.id; }); });

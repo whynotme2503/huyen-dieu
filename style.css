@@ -1106,3 +1106,27 @@ textarea.sh-input { resize: vertical; }
 }
 
 .dv-sheet .sh-imgs .dv-img { max-height: 130px; width: 100%; object-fit: contain; margin: 0; }
+
+/* ===== Đợt cải tiến: giáo viên trên điện thoại, bản nháp bài làm, nút bài tập ===== */
+.sh-draft { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin: 0 0 14px; padding: 10px 14px; border-radius: 14px; background: var(--accent-soft); border: 1px solid var(--line); font-size: 14px; font-weight: 600; color: var(--ink); }
+@media (max-width: 640px) {
+  /* mọi mục giáo viên đều nhìn thấy, không phải vuốt ngang để tìm */
+  .t-tabs { display: grid; grid-template-columns: repeat(4, 1fr); overflow: visible; gap: 4px; }
+  .t-tab { padding: 9px 4px; font-size: 13px; white-space: normal; line-height: 1.25; min-height: 42px; }
+  .t-head .sub { display: none; }
+  .t-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .t-tiles .t-tile { min-width: 0; }
+  .t-table.stack, .t-table.stack tbody, .t-table.stack tr { display: block; width: 100%; }
+  .t-table.stack thead { display: none; }
+  .t-table.stack tr { border: 1px solid var(--line); border-radius: 14px; padding: 6px 12px; margin: 0 0 10px; background: var(--surface); }
+  .t-table.stack td { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 0; border: 0; text-align: right; }
+  .t-table.stack td[data-th]:not([data-th=""])::before { content: attr(data-th); flex: none; text-align: left; font-size: 11.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-2); }
+  .t-table.stack td[data-th=""] { justify-content: flex-end; }
+  .t-table.stack td:first-child { font-weight: 700; border-bottom: 1px dashed var(--line); }
+  .t-table.stack td select { max-width: 62%; }
+  .t-table.stack td.t-empty { justify-content: center; text-align: center; border-bottom: 0; }
+}
+/* giãn dòng rộng chỉ cần cho câu có phiên âm trên chỗ trống; câu thường giãn vừa để đỡ phải cuộn */
+.sh-qt .sh-qp:not(:has(.sh-gap)) { line-height: 1.65; }
+/* máy tính bảng và máy tính hẹp: thanh mục giáo viên xuống dòng thay vì cuộn ngang */
+@media (min-width: 641px) { .t-tabs { flex-wrap: wrap; overflow: visible; } }

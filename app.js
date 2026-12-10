@@ -68,7 +68,7 @@
   };
 
   /* ---------- tiến độ (lưu trong trình duyệt) ---------- */
-  var api = window.HD_API_CLIENT, SESSION = null, MY = { results: [], assignments: [] }, curAssign = null, queue = [], flushing = false;
+  var api = window.HD_API_CLIENT, SESSION = null, MY = { results: [], assignments: [] }, curAssign = null, queue = [], flushing = null;
   try { SESSION = JSON.parse(localStorage.getItem("hd-session") || "null"); } catch (e) { SESSION = null; }
   if (SESSION && SESSION.level) VLV = SESSION.level;
   function bestOf(lid, gid) {
@@ -822,30 +822,50 @@
   /* ---------- đăng nhập, gửi kết quả, bài tập ---------- */
   function norm(c) { return String(c || "").trim().toUpperCase(); }
   function qKey() { return "hd-queue:" + (SESSION ? SESSION.code : ""); }
-  function qLoad() { try { queue = JSON.parse(localStorage.getItem(qKey()) || "[]") || []; } catch (e) { queue = []; } }
-  function qSave() { try { localStorage.setItem(qKey(), JSON.stringify(queue)); } catch (e) { /* [VÁ CHI TIẾT] đầy bộ nhớ: bỏ phần chi tiết của các bản ghi chờ, giữ kết quả (R7) */ try { queue.forEach(function (x) { delete x.detail; }); localStorage.setItem(qKey(), JSON.stringify(queue)); } catch (e2) { /* bỏ qua */ } } if (typeof paintNet === "function") paintNet(); }
+  /* Hàng đợi dùng chung cho mọi tab/cửa sổ của cùng một học sinh. Bản trong localStorage là bản đúng: luôn đọc lại trước khi sửa,
+     để tab này không ghi đè mất kết quả tab kia vừa thêm. Chỉ khi không ghi được xuống máy (qDirty) mới tin bản trong bộ nhớ. */
+  var qDirty = false;
+  function qLoad() {
+    qDirty = false;
+    try { queue = JSON.parse(localStorage.getItem(qKey()) || "[]") || []; } catch (e) { queue = []; }
+    if (!Array.isArray(queue)) queue = [];
+    if (queue.some(function (x) { return !x.rid; })) { queue.forEach(function (x) { if (!x.rid) x.rid = newRid(); }); qSave(); }
+  }
+  function qSync() { if (!qDirty) qLoad(); }
+  function qSave() {
+    try { localStorage.setItem(qKey(), JSON.stringify(queue)); qDirty = false; }
+    catch (e) { /* [VÁ CHI TIẾT] đầy bộ nhớ: bỏ phần chi tiết của các bản ghi chờ, giữ kết quả (R7) */ try { queue.forEach(function (x) { delete x.detail; }); localStorage.setItem(qKey(), JSON.stringify(queue)); qDirty = false; } catch (e2) { qDirty = true; } }
+    if (typeof paintNet === "function") paintNet();
+  }
+  function qIndex(rid) { for (var i = 0; i < queue.length; i++) if (queue[i].rid === rid) return i; return -1; }
   /* [VÁ R7] Gửi lần lượt từng kết quả trong hàng đợi.
      - Lỗi tạm thời (mất mạng, máy chủ bận/khóa, tài khoản bị khóa): dừng, giữ nguyên hàng đợi, thử lại sau.
      - Lỗi khác (máy chủ từ chối): đếm số lần thất bại của riêng bản ghi đó (_f). Đủ QUEUE_FAIL_MAX lần thì
        chuyển bản ghi xuống CUỐI hàng đợi để các kết quả phía sau vẫn được gửi. KHÔNG BAO GIỜ xóa bản ghi nào.
      - Mỗi bản ghi có mã lượt (rid); máy chủ bỏ qua nếu đã có, nên gửi lại sau khi mất phản hồi không tạo dòng trùng. */
   var QUEUE_FAIL_MAX = 3;
-  function flush(skip) {
+  function flush() {
+    if (flushing) return flushing.then(function () { return flush(); });   // đang gửi: đợi xong rồi gửi tiếp phần còn lại
+    var p = flushing = sendQueue(0).then(function (ok) { flushing = null; return ok; }, function () { flushing = null; return false; });
+    return p;
+  }
+  function sendQueue(skip) {   // skip: số bản ghi lỗi đã chuyển xuống cuối trong lần gửi này
     if (!SESSION || SESSION.role !== "student") return Promise.resolve(true);
+    qSync();
     if (!queue.length) return Promise.resolve(true);
-    if (flushing) return Promise.resolve(false);
-    skip = typeof skip === "number" ? skip : 0;          // số bản ghi lỗi đã chuyển xuống cuối trong lần gửi này
     if (skip >= queue.length) return Promise.resolve(false);   // chỉ còn bản ghi đang bị từ chối: dừng, không lặp vô hạn
-    flushing = true;
-    var item = queue[0], rec = {};
+    var item = queue[0], rec = {}, code = SESSION.code;
     for (var k in item) if (k !== "_f") rec[k] = item[k];      // không gửi bộ đếm nội bộ lên máy chủ
-    return api.call("submit", { code: SESSION.code, rec: rec }).then(function (r) {
-      flushing = false;
-      if (r && r.ok) { queue.shift(); qSave(); return flush(skip); }
+    return api.call("submit", { code: code, rec: rec }).then(function (r) {
+      if (!SESSION || SESSION.code !== code) return false;     // đã đăng xuất/đổi tài khoản trong lúc gửi: giữ nguyên, lần sau gửi lại (máy chủ chống trùng)
+      qSync();
+      var i = qIndex(item.rid);
+      if (r && r.ok) { if (i >= 0) { queue.splice(i, 1); qSave(); } return sendQueue(skip); }
       var e = r && r.error ? String(r.error) : "network";
       if (e === "network" || e === "locked" || e === "auth" || /lock/i.test(e)) return false;
-      item._f = (item._f || 0) + 1;
-      if (item._f >= QUEUE_FAIL_MAX) { queue.push(queue.shift()); qSave(); return flush(skip + 1); }
+      if (i < 0) return sendQueue(skip);
+      queue[i]._f = (queue[i]._f || 0) + 1;
+      if (queue[i]._f >= QUEUE_FAIL_MAX) { queue.push(queue.splice(i, 1)[0]); qSave(); return sendQueue(skip + 1); }
       qSave(); return false;
     });
   }
@@ -858,7 +878,7 @@
     var item = JSON.parse(JSON.stringify(rec)); item.rid = newRid();   // [VÁ R7] mã lượt để máy chủ chống ghi trùng
     BOARD.t = 0;
     MY.results.push({ t: new Date().toISOString(), lesson: String(rec.lesson), game: rec.game, gameName: rec.gameName, score: rec.score, total: rec.total, pct: rec.pct, secs: rec.secs, words: rec.words, wrong: rec.wrong, assignmentId: rec.assignmentId });
-    queue.push(item); qSave(); checkNewBadges(false);
+    qSync(); queue.push(item); qSave(); checkNewBadges(false);
     flush().then(function (ok) {
       var el = $("#sync"); if (el) el.textContent = ok ? "Đã gửi kết quả cho giáo viên." : "Chưa gửi được. Kết quả được giữ trên máy này và sẽ tự gửi lại khi có mạng.";
     });
@@ -992,6 +1012,11 @@
   }
   window.addEventListener("online", function () { setTimeout(paintNet, 1500); });
   window.addEventListener("offline", paintNet);
+  window.addEventListener("storage", function (e) { if (SESSION && e.key === qKey()) { qSync(); paintNet(); } });
+  /* Còn kết quả chờ gửi thì tự thử lại: mỗi phút, và khi học sinh mở lại màn hình (không chỉ khi có sự kiện "online"). */
+  function retrySend() { if (SESSION && SESSION.role === "student" && queue.length && navigator.onLine !== false && !document.hidden) flush().then(paintNet); }
+  setInterval(retrySend, 60000);
+  document.addEventListener("visibilitychange", retrySend);
 
   window.HD = { app: app, ask: ask, esc: esc, toast: toast, topBar: topBar, speak: speak, record: record, sfx: sfx, ICONS: ICONS, GAMES: GAMES, SHEETS: SHEETS, writeWord: writeWord, LESSONS: LESSONS, ALL: ALL, api: api, level: function () { return VLV; }, maxLv: maxLv, lvOK: lvOK, setLevel: function (v) { if (lvOK(v)) VLV = v; }, lname: lname, lshort: lshort, get session() { return SESSION; }, view: function () { return S.view; } };
   if (window.HD_TEACHER) window.HD_TEACHER.init(window.HD);

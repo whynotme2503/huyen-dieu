@@ -64,7 +64,7 @@
       html += qHTML(q);
     });
     H.app.innerHTML = '<div style="display:flex;align-items:center;gap:6px"><button class="back" data-sh="exit">' + H.ICONS.back + "Bài tập</button></div>" +
-      '<section class="card sh-card" style="margin-top:10px"><div class="eyebrow">' + esc(sh.title) + '</div><h1 class="h1" style="margin:4px 0 6px">' + (X.qs.every(function (q) { return q.type === "trans"; }) ? (sh.audio ? "Nghe – gõ lại đoạn văn" : "Luyện dịch đoạn văn") : X.qs.length + " câu") + '</h1><p class="sub" style="margin:0 0 14px">' + (sh.intro ? esc(sh.intro) : "Làm hết các phần rồi bấm “Nộp bài”. Phần gõ chữ Hán không cần chú ý dấu câu.") + '</p>' + (sh.audio ? '<div class="sh-audio" id="sh-audio"><b>Bản ghi âm phần Nghe</b><audio controls preload="none" src="' + esc(sh.audio) + '"></audio></div>' : "") + html +
+      '<section class="card sh-card" style="margin-top:10px"><div class="eyebrow">' + esc(sh.title) + '</div><h1 class="h1" style="margin:4px 0 6px">' + (X.qs.every(function (q) { return q.type === "trans"; }) ? (sh.audio ? "Nghe – gõ lại đoạn văn" : "Luyện dịch đoạn văn") : X.qs.length + " câu") + '</h1><p class="sub" style="margin:0 0 14px">' + (sh.intro ? esc(sh.intro) : "Làm hết các phần rồi bấm “Nộp bài”. Phần gõ chữ Hán không cần chú ý dấu câu.") + '</p>' + (X.restored ? '<div class="sh-draft" role="status"><span>Đã khôi phục bài bạn đang làm dở.</span><button type="button" class="btn ghost small" data-sh="fresh">Làm lại từ đầu</button></div>' : "") + (sh.audio ? '<div class="sh-audio" id="sh-audio"><b>Bản ghi âm phần Nghe</b><audio controls preload="none" src="' + esc(sh.audio) + '"></audio></div>' : "") + html +
       '<div class="afoot sh-foot"><div class="sh-prog"><div class="sh-pbar"><i id="sh-pfill" style="width:' + progPct() + '%"></i></div><span class="t-sub" id="sh-left">' + leftText(left) + '</span></div><button class="btn ghost small" data-sh="next" id="sh-next"' + (left ? "" : " hidden") + '>Câu trống ↓</button><button class="btn" data-sh="submit" style="margin-left:auto" id="sh-submit">Nộp bài</button></div></section>';
   }
 
@@ -74,6 +74,19 @@
     var left = X.qs.filter(function (q) { return !isDone(q, X.ans[q.n]); }).length, el = document.getElementById("sh-left");
     if (el) el.textContent = leftText(left); var pf = document.getElementById("sh-pfill"); if (pf) pf.style.width = progPct() + "%"; var nb = document.getElementById("sh-next"); if (nb) nb.hidden = !left;
     X.warned = false; var b = document.getElementById("sh-submit"); if (b) b.textContent = "Nộp bài";
+    saveDraft();
+  }
+  /* Bản nháp: lỡ tải lại trang, tắt máy hay bấm quay lại thì bài đang làm vẫn còn (giữ 7 ngày, xóa khi nộp). */
+  function dkey(sh) { return "hd-shdraft:" + (H.session ? H.session.code : "") + ":" + sh.id; }
+  function dropDraft(sh) { try { localStorage.removeItem(dkey(sh)); } catch (e) { /* bỏ qua */ } }
+  function saveDraft() {
+    if (!X || X.done) return;
+    var any = X.qs.some(function (q) { var v = X.ans[q.n]; return Array.isArray(v) ? v.some(function (x) { return x !== undefined && x !== null && x !== ""; }) : v !== undefined && v !== null && v !== ""; });
+    if (!any) return dropDraft(X.sheet);
+    try { localStorage.setItem(dkey(X.sheet), JSON.stringify({ ans: X.ans, secs: Math.floor((Date.now() - X.t0) / 1000), n: X.qs.length, at: Date.now() })); } catch (e) { /* đầy bộ nhớ: bỏ qua nháp */ }
+  }
+  function loadDraft(sh, count) {
+    try { var d = JSON.parse(localStorage.getItem(dkey(sh)) || "null"); return d && d.ans && d.n === count && Date.now() - d.at < 7 * 864e5 ? d : null; } catch (e) { return null; }
   }
   function rerender(n) { var q = X.qs[n - 1], el = document.getElementById("shq-" + n); if (el) el.outerHTML = qHTML(q); refreshLeft(); }
 
@@ -169,7 +182,7 @@
       var ok = q.type === "trans" ? q.td.r >= 0.9 : FX ? !(q.n in FX) : grade(q, X.ans[q.n]); q.ok = ok; per[q.part].n++; if (ok) { per[q.part].ok++; score++; } });
     var N = X.qs.length, pct = Math.round(score / N * 100);
     if (allT) { pct = Math.round(tsum / N * 100); score = pct; N = 100; }
-    if (!rv) { try { localStorage.setItem(rkey(sh), JSON.stringify({ ans: X.ans, secs: secs })); } catch (er) {} }
+    if (!rv) { X.done = true; dropDraft(sh); try { localStorage.setItem(rkey(sh), JSON.stringify({ ans: X.ans, secs: secs })); } catch (er) {} }
     var sync = rv ? "Đây là bài làm gần nhất của bạn. Bấm Làm lại nếu muốn làm lượt mới." : X.onRecord({ detail: buildDetail(sh, allT), lesson: sh.lesson, game: sh.id, gameName: sh.title, score: score, total: N, pct: pct, secs: secs, words: X.qs.filter(function (q) { return q.type === "sent" && X.ans[q.n]; }).map(function (q) { return "Câu " + q.n + ": " + String(X.ans[q.n]).replace(/\|/g, "/"); }), wrong: X.qs.filter(function (q) { return !q.ok || q.type === "trans"; }).map(function (q) { return "Câu " + q.n + ": " + userText(q, X.ans[q.n]).replace(/\|/g, "/").replace(/\n/g, " "); }) });
     if (!rv) H.sfx(pct >= 70 ? "win" : "meh");
     var msg = pct === 100 ? "Tuyệt vời, đúng hết!" : pct >= 80 ? "Rất tốt!" : pct >= 50 ? "Khá ổn, xem lại các câu sai bên dưới nhé." : "Cần ôn thêm, xem đáp án bên dưới rồi làm lại nhé.";
@@ -210,6 +223,7 @@
       return submit();
     }
     if (a === "again") return window.HD_SHEET.start(X.sheet, { onRecord: X.onRecord, onExit: X.onExit });
+    if (a === "fresh") { var cur = X; return H.ask("Xóa phần đã làm và bắt đầu lại từ đầu?", "Làm lại", function () { dropDraft(cur.sheet); window.HD_SHEET.start(cur.sheet, { onRecord: cur.onRecord, onExit: cur.onExit }); }); }
     if (a === "exit") { var cb = X.onExit; X = null; return cb && cb(); }
   }
   function onInput(e) {
@@ -237,6 +251,8 @@
     init: function (host) { H = host; H.app.addEventListener("click", onClick); H.app.addEventListener("input", onInput); },
     start: function (sheet, opt) {
       X = { sheet: sheet, qs: flatten(sheet), ans: {}, t0: Date.now(), warned: false, onRecord: opt.onRecord, onExit: opt.onExit, done: false };
+      var d = loadDraft(sheet, X.qs.length);
+      if (d) { X.ans = d.ans; X.t0 = Date.now() - (d.secs || 0) * 1000; X.restored = true; }
       render(); window.scrollTo(0, 0);
     },
     review: function (sheet, opt) {
