@@ -220,6 +220,13 @@
     if (h === "lich-su" && SESSION.role === "student") return renderHistory();
     if (h === "tra-tu" && window.HD_SEARCH) { S.view = "search"; curAssign = null; setRight(""); return window.HD_SEARCH.render(); }
     if (h === "luyen-nghe" && window.HD_LISTEN && SESSION.role) { S = { view: "listen", lesson: lessonById("all") }; curAssign = null; setRight(""); return window.HD_LISTEN.render(); }
+    var mn = /^nghe-tu-luyen(?:-(\w+))?$/.exec(h);   /* Nghe tự luyện (HSK3), xem nghe-page.js */
+    if (mn && window.HD_NGHEV) {
+      if (!lvOK(3)) { toast("Mục này dành cho lớp HSK 3."); return nav("#home"); }
+      S = { view: "nghe", lesson: null, game: null }; curAssign = null; setRight("");
+      if (window.HD_NGHEV.render(mn[1])) return;
+      return nav("#nghe-tu-luyen");
+    }
     if (h === "tu-vung") return renderVocab();
     if ((h === "bai-khoa" || /^hoc-[\d-]+$/.test(h)) && !window.HD_TB) return loadJs("textbook.js", route);   /* [ĐỢT 3] nạp lười (626 KB) */
     if (h === "bai-khoa") return renderTBList();
@@ -297,15 +304,16 @@
     { id: "tu-vung", label: "Từ vựng", href: "#tu-vung" },
     { id: "bai-tap", label: "Bài tập", href: "#bai-tap" },
     { id: "bai-khoa", label: "Bài khóa", href: "#bai-khoa" },
-    { id: "luyen-nghe", label: "Luyện nghe", href: "#luyen-nghe" }
+    { id: "luyen-nghe", label: "Luyện nghe", href: "#luyen-nghe" },
+    { id: "nghe-tu-luyen", label: "Nghe tự luyện", href: "#nghe-tu-luyen", lv: 3 }
   ];
   function paintNav() {
     var n = $("#mainnav"); if (!n) return;
     if (!SESSION || S.view === "login" || S.view === "teacher") { n.hidden = true; return; }
     n.hidden = false;
     var sb = $("#srchbtn"); if (sb) sb.classList.toggle("on", S.view === "search");
-    var act = S.view === "home" ? "home" : S.view === "assign" ? "bai-tap" : S.view === "history" ? "" : S.view === "listen" ? "luyen-nghe" : (S.view === "tb" || S.view === "tblist") ? "bai-khoa" : (curAssign ? "bai-tap" : "tu-vung"), pend = pendingCount();
-    n.innerHTML = NAV.map(function (it) {
+    var act = S.view === "home" ? "home" : S.view === "assign" ? "bai-tap" : S.view === "history" ? "" : S.view === "listen" ? "luyen-nghe" : S.view === "nghe" ? "nghe-tu-luyen" : (S.view === "tb" || S.view === "tblist") ? "bai-khoa" : (curAssign ? "bai-tap" : "tu-vung"), pend = pendingCount();
+    n.innerHTML = NAV.filter(function (it) { return !it.lv || (window.HD_NGHEV && lvOK(it.lv)); }).map(function (it) {
       if (it.soon) return '<span class="nv soon" aria-disabled="true">' + it.label + "<small>Sắp có</small></span>";
       return '<a class="nv' + (it.id === act ? " on" : "") + '" href="' + it.href + '"' + (it.id === act ? ' aria-current="page"' : "") + ">" + it.label + (it.id === "bai-tap" && pend ? '<b class="dot">' + pend + "</b>" : "") + "</a>";
     }).join("");
@@ -1025,6 +1033,7 @@
   if (window.HD_SEARCH) window.HD_SEARCH.init(window.HD);
   if (window.HD_TBV) window.HD_TBV.init(window.HD);
   if (window.HD_LISTEN) window.HD_LISTEN.init(window.HD);
+  if (window.HD_NGHEV) window.HD_NGHEV.init(window.HD);
 
   /* ---------- khởi động ---------- */
   paintMute();
