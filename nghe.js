@@ -1,5 +1,5 @@
 /* HUYEN DIEU · dữ liệu mục "Nghe tự luyện". FILE TỰ SINH bằng tools/build_nghe.py, đừng sửa tay.
-   words: [chữ, pinyin, nghĩa tiếng Việt] của từng từ trong câu (dùng cho tooltip). */
+   p: số thứ tự đoạn. words: [chữ, pinyin, nghĩa tiếng Việt] của từng từ (tooltip, pinyin trên chữ). */
 window.HD_NGHE = [
  {
   "id": "n1",
@@ -9,6 +9,7 @@ window.HD_NGHE = [
   "img": "img/nghe/1.jpg",
   "lines": [
    {
+    "p": 0,
     "zh": "今年二月，我和家人们一起过年，非常快乐。",
     "py": "Jīnnián èr yuè, wǒ hé jiārénmen yìqǐ guònián, fēicháng kuàilè.",
     "t": [
@@ -64,6 +65,7 @@ window.HD_NGHE = [
     ]
    },
    {
+    "p": 1,
     "zh": "过年前，家里的每个人都很忙。",
     "py": "Guònián qián, jiā li de měi ge rén dōu hěn máng.",
     "t": [
@@ -114,6 +116,7 @@ window.HD_NGHE = [
     ]
    },
    {
+    "p": 1,
     "zh": "我和妈妈坐地铁去商场买东西。",
     "py": "Wǒ hé māma zuò dìtiě qù shāngchǎng mǎi dōngxi.",
     "t": [
@@ -169,6 +172,7 @@ window.HD_NGHE = [
     ]
    },
    {
+    "p": 1,
     "zh": "商场里买东西的人比上个月多得多。",
     "py": "Shāngchǎng li mǎi dōngxi de rén bǐ shàng ge yuè duō de duō.",
     "t": [
@@ -234,6 +238,7 @@ window.HD_NGHE = [
     ]
    },
    {
+    "p": 1,
     "zh": "我们买了很多漂亮的新衣服，也买了一些鱼、肉、水果和好吃的东西。",
     "py": "Wǒmen mǎile hěn duō piàoliang de xīn yīfu, yě mǎile yìxiē yú, ròu, shuǐguǒ hé hǎochī de dōngxi.",
     "t": [
@@ -339,6 +344,7 @@ window.HD_NGHE = [
     ]
    },
    {
+    "p": 1,
     "zh": "爸爸在家里洗衣服，把房间打扫得干干净净。",
     "py": "Bàba zài jiā li xǐ yīfu, bǎ fángjiān dǎsǎo de gāngānjìngjìng.",
     "t": [
@@ -399,6 +405,7 @@ window.HD_NGHE = [
     ]
    },
    {
+    "p": 2,
     "zh": "除夕那天是晴天。",
     "py": "Chúxī nà tiān shì qíngtiān.",
     "t": [
@@ -429,6 +436,7 @@ window.HD_NGHE = [
     ]
    },
    {
+    "p": 2,
     "zh": "虽然外面有点儿冷，但是我们都觉得很舒服、很高兴。",
     "py": "Suīrán wàimiàn yǒudiǎnr lěng, dànshì wǒmen dōu juéde hěn shūfu, hěn gāoxìng.",
     "t": [
@@ -499,6 +507,7 @@ window.HD_NGHE = [
     ]
    },
    {
+    "p": 2,
     "zh": "上午十点，我和爸爸开车去车站等爷爷和奶奶。",
     "py": "Shàngwǔ shí diǎn, wǒ hé bàba kāichē qù chēzhàn děng yéye hé nǎinai.",
     "t": [
@@ -569,6 +578,7 @@ window.HD_NGHE = [
     ]
    },
    {
+    "p": 2,
     "zh": "爷爷奶奶是从别的城市坐火车过来的。",
     "py": "Yéye nǎinai shì cóng bié de chéngshì zuò huǒchē guòlái de.",
     "t": [
@@ -629,6 +639,7 @@ window.HD_NGHE = [
     ]
    },
    {
+    "p": 2,
     "zh": "他们看见我们，非常高兴。",
     "py": "Tāmen kànjiàn wǒmen, fēicháng gāoxìng.",
     "t": [
@@ -664,6 +675,7 @@ window.HD_NGHE = [
     ]
    },
    {
+    "p": 2,
     "zh": "我马上跑过去，帮他们拿包。",
     "py": "Wǒ mǎshàng pǎo guòqù, bāng tāmen ná bāo.",
     "t": [
@@ -714,6 +726,7 @@ window.HD_NGHE = [
     ]
    },
    {
+    "p": 3,
     "zh": "到了晚上，全家人一起吃晚饭。",
     "py": "Dàole wǎnshang, quán jiā rén yìqǐ chī wǎnfàn.",
     "t": [
@@ -754,6 +767,7 @@ window.HD_NGHE = [
     ]
    },
    {
+    "p": 3,
     "zh": "桌子上面放着很多好吃的菜。",
     "py": "Zhuōzi shàngmian fàngzhe hěn duō hǎochī de cài.",
     "t": [
@@ -799,6 +813,7 @@ window.HD_NGHE = [
     ]
    },
    {
+    "p": 3,
     "zh": "我最喜欢鱼和饺子。",
     "py": "Wǒ zuì xǐhuan yú hé jiǎozi.",
     "t": [
@@ -839,6 +854,7 @@ window.HD_NGHE = [
     ]
    },
    {
+    "p": 3,
     "zh": "中国人希望每一年都生活得更好，所以过年的时候一定要吃鱼。",
     "py": "Zhōngguórén xīwàng měi yì nián dōu shēnghuó de gèng hǎo, suǒyǐ guònián de shíhou yídìng yào chī yú.",
     "t": [
@@ -929,6 +945,7 @@ window.HD_NGHE = [
     ]
    },
    {
+    "p": 3,
     "zh": "吃了晚饭，大家一起看电视、喝茶、说话。",
     "py": "Chīle wǎnfàn, dàjiā yìqǐ kàn diànshì, hē chá, shuōhuà.",
     "t": [
@@ -989,6 +1006,7 @@ window.HD_NGHE = [
     ]
    },
    {
+    "p": 3,
     "zh": "爷爷送给我一块新的手表，奶奶给我一个大红包，我非常喜欢。",
     "py": "Yéye sòng gěi wǒ yí kuài xīn de shǒubiǎo, nǎinai gěi wǒ yí ge dà hóngbāo, wǒ fēicháng xǐhuan.",
     "t": [
@@ -1089,6 +1107,7 @@ window.HD_NGHE = [
     ]
    },
    {
+    "p": 4,
     "zh": "过年的时候，全家人在一起是最快乐的事情。",
     "py": "Guònián de shíhou, quán jiā rén zài yìqǐ shì zuì kuàilè de shìqing.",
     "t": [
@@ -1158,6 +1177,7 @@ window.HD_NGHE = [
   "img": "img/nghe/2.jpg",
   "lines": [
    {
+    "p": 0,
     "zh": "妈妈教三岁的女儿认识左和右，她拿着笔说：“你看，拿笔的这只手是右手，没拿笔的这只手就是左手。”",
     "py": "Māma jiāo sān suì de nǚ'ér rènshi zuǒ hé yòu, tā názhe bǐ shuō: “Nǐ kàn, ná bǐ de zhè zhī shǒu shì yòushǒu, méi ná bǐ de zhè zhī shǒu jiù shì zuǒshǒu.”",
     "t": [
@@ -1323,6 +1343,7 @@ window.HD_NGHE = [
     ]
    },
    {
+    "p": 0,
     "zh": "女儿也拿了一支笔，很高兴地说：“妈妈，我知道啦！”",
     "py": "Nǚ'ér yě nále yì zhī bǐ, hěn gāoxìng de shuō: “Māma, wǒ zhīdào la!”",
     "t": [
@@ -1403,6 +1424,7 @@ window.HD_NGHE = [
     ]
    },
    {
+    "p": 0,
     "zh": "说完，她把笔放在桌子上，举着两只手说：“妈妈，你看，现在我两只手都没有笔，我有两只左手啦！”",
     "py": "Shuō wán, tā bǎ bǐ fàng zài zhuōzi shang, jǔzhe liǎng zhī shǒu shuō: “Māma, nǐ kàn, xiànzài wǒ liǎng zhī shǒu dōu méiyǒu bǐ, wǒ yǒu liǎng zhī zuǒshǒu la!”",
     "t": [
@@ -1557,6 +1579,7 @@ window.HD_NGHE = [
   "img": "img/nghe/3.jpg",
   "lines": [
    {
+    "p": 0,
     "zh": "王朋在北京一家公司工作。",
     "py": "Wáng Péng zài Běijīng yì jiā gōngsī gōngzuò.",
     "t": [
@@ -1597,6 +1620,7 @@ window.HD_NGHE = [
     ]
    },
    {
+    "p": 0,
     "zh": "因为平时的工作非常忙，所以到了星期六，他就会做一些自己喜欢的运动。",
     "py": "Yīnwèi píngshí de gōngzuò fēicháng máng, suǒyǐ dàole xīngqīliù, tā jiù huì zuò yìxiē zìjǐ xǐhuan de yùndòng.",
     "t": [
@@ -1697,6 +1721,7 @@ window.HD_NGHE = [
     ]
    },
    {
+    "p": 1,
     "zh": "上个星期六是晴天。",
     "py": "Shàng ge xīngqīliù shì qíngtiān.",
     "t": [
@@ -1727,6 +1752,7 @@ window.HD_NGHE = [
     ]
    },
    {
+    "p": 1,
     "zh": "王朋起得比工作日早。",
     "py": "Wáng Péng qǐ de bǐ gōngzuòrì zǎo.",
     "t": [
@@ -1767,6 +1793,7 @@ window.HD_NGHE = [
     ]
    },
    {
+    "p": 1,
     "zh": "早上七点半，他穿上运动的衣服，和朋友李明一起出门跑步。",
     "py": "Zǎoshang qī diǎn bàn, tā chuānshang yùndòng de yīfu, hé péngyou Lǐ Míng yìqǐ chūmén pǎobù.",
     "t": [
@@ -1842,6 +1869,7 @@ window.HD_NGHE = [
     ]
    },
    {
+    "p": 1,
     "zh": "家门口的车很少，几只小鸟在路边飞来飞去。",
     "py": "Jiā ménkǒu de chē hěn shǎo, jǐ zhī xiǎo niǎo zài lù biān fēi lái fēi qù.",
     "t": [
@@ -1902,6 +1930,7 @@ window.HD_NGHE = [
     ]
    },
    {
+    "p": 1,
     "zh": "他们一起跑了三十分钟。",
     "py": "Tāmen yìqǐ pǎole sānshí fēnzhōng.",
     "t": [
@@ -1942,6 +1971,7 @@ window.HD_NGHE = [
     ]
    },
    {
+    "p": 1,
     "zh": "虽然他们觉得有点儿累，但是身体很舒服，心里也很快乐。",
     "py": "Suīrán tāmen juéde yǒudiǎnr lèi, dànshì shēntǐ hěn shūfu, xīnli yě hěn kuàilè.",
     "t": [
@@ -2017,6 +2047,7 @@ window.HD_NGHE = [
     ]
    },
    {
+    "p": 2,
     "zh": "跑完步，他们去家门口的一家店吃早饭。",
     "py": "Pǎo wán bù, tāmen qù jiā ménkǒu de yì jiā diàn chī zǎofàn.",
     "t": [
@@ -2067,6 +2098,7 @@ window.HD_NGHE = [
     ]
    },
    {
+    "p": 2,
     "zh": "王朋吃了一碗面条，李明喝了一杯热牛奶、吃了一个鸡蛋。",
     "py": "Wáng Péng chīle yì wǎn miàntiáo, Lǐ Míng hēle yì bēi rè niúnǎi, chīle yí ge jīdàn.",
     "t": [
@@ -2152,6 +2184,7 @@ window.HD_NGHE = [
     ]
    },
    {
+    "p": 2,
     "zh": "李明问王朋：“今天下午你想在家，还是去打篮球？”",
     "py": "Lǐ Míng wèn Wáng Péng: “Jīntiān xiàwǔ nǐ xiǎng zài jiā, háishi qù dǎ lánqiú?”",
     "t": [
@@ -2227,6 +2260,7 @@ window.HD_NGHE = [
     ]
    },
    {
+    "p": 2,
     "zh": "王朋笑着说：“今天下午我想坐地铁去火车站买票。",
     "py": "Wáng Péng xiàozhe shuō: “Jīntiān xiàwǔ wǒ xiǎng zuò dìtiě qù huǒchēzhàn mǎi piào.",
     "t": [
@@ -2302,6 +2336,7 @@ window.HD_NGHE = [
     ]
    },
    {
+    "p": 2,
     "zh": "下个星期公司不上班，我准备坐火车去旅游。",
     "py": "Xià ge xīngqī gōngsī bú shàngbān, wǒ zhǔnbèi zuò huǒchē qù lǚyóu.",
     "t": [
@@ -2367,6 +2402,7 @@ window.HD_NGHE = [
     ]
    },
    {
+    "p": 2,
     "zh": "坐火车去旅游是一件很有意思的事情，你在路上可以看见很多漂亮的风景，也能认识新的朋友。”",
     "py": "Zuò huǒchē qù lǚyóu shì yí jiàn hěn yǒu yìsi de shìqing, nǐ zài lù shang kěyǐ kànjiàn hěn duō piàoliang de fēngjǐng, yě néng rènshi xīn de péngyou.”",
     "t": [
@@ -2507,6 +2543,7 @@ window.HD_NGHE = [
     ]
    },
    {
+    "p": 3,
     "zh": "到了晚上，王朋回到自己的家，开始准备旅游要用的东西。",
     "py": "Dàole wǎnshang, Wáng Péng huí dào zìjǐ de jiā, kāishǐ zhǔnbèi lǚyóu yào yòng de dōngxi.",
     "t": [
@@ -2587,6 +2624,7 @@ window.HD_NGHE = [
     ]
    },
    {
+    "p": 3,
     "zh": "他拿了钱、衣服、书、手机和手表放进大包里，早早地睡了。",
     "py": "Tā nále qián, yīfu, shū, shǒujī hé shǒubiǎo fàng jìn dà bāo li, zǎozǎo de shuì le.",
     "t": [
@@ -2682,6 +2720,7 @@ window.HD_NGHE = [
     ]
    },
    {
+    "p": 3,
     "zh": "因为明天早上八点，他就要坐火车出门了。",
     "py": "Yīnwèi míngtiān zǎoshang bā diǎn, tā jiù yào zuò huǒchē chūmén le.",
     "t": [

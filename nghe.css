@@ -22,24 +22,24 @@
 .nq-reveal .sub { margin-bottom: 10px; }
 .nq-text { margin-top: 20px; border-top: 1px solid var(--line); padding-top: 16px; }
 .nq-hint { font-size: 13px; margin: 10px 0; }
-.nq-lines { list-style: none; margin: 0; padding: 0; }
-.nq-line { padding: 8px; border-radius: 14px; cursor: pointer; }
-.nq-line:hover { background: var(--surface-2); }
-.nq-line.playing { background: var(--accent-soft); }
-.nq-row { display: flex; align-items: flex-start; gap: 10px; }
-.nq-han { flex: 1; min-width: 0; margin: 0; font: 400 21px/1.8 var(--f-han); }
-.nq-play, .nq-pyb { flex: none; margin-top: 4px; height: 30px; min-width: 34px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); font: 600 12px var(--f-py); cursor: pointer; }
-.nq-pyb.on { background: var(--accent); border-color: var(--accent); color: #fff; }
-.nq-py { margin: 2px 0 0 44px; font-family: var(--f-py); color: var(--accent); font-size: 15px; }
+.nq-body { font: 400 21px/2 var(--f-han); }
+.nq-body p { margin: 0 0 14px; }
+.nq-s { cursor: pointer; border-radius: 6px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+@media (hover: hover) { .nq-s:hover { background: var(--surface-2); } }
+.nq-s.playing { background: var(--accent-soft); }
+.nq-body rt { display: none; font: 400 12px/1.2 var(--f-py); color: var(--accent); }
+.nq-body.show-py { line-height: 2.5; }
+.nq-body.show-py rt { display: ruby-text; }
+.nq-body.show-py .nw { margin: 0 3px; }
 .nw { margin: 0 1px; border-bottom: 1px dotted var(--ink-3); cursor: help; }
 .nw:hover { background: var(--accent-soft); }
 .nq-foot { margin-top: 20px; display: flex; justify-content: center; }
 .nq-tip { position: fixed; z-index: 60; max-width: min(280px, calc(100vw - 16px)); display: flex; flex-direction: column; gap: 1px; padding: 10px 14px; border-radius: 12px; background: var(--panel); color: var(--panel-ink); box-shadow: var(--shadow); font: 400 13px/1.45 var(--f-ui); pointer-events: none; }
 .nq-tip[hidden] { display: none; }
+.nq-say { pointer-events: auto; align-self: flex-start; margin-top: 8px; padding: 6px 12px; border-radius: 99px; border: 1px solid currentColor; background: transparent; color: inherit; font: 600 13px var(--f-ui); cursor: pointer; }
 .nq-tip b { font: 700 18px var(--f-han); }
 .nq-tip .py { font-family: var(--f-py); opacity: .8; margin-top: 3px; }
 @media (max-width: 560px) {
   .nq-grid { grid-template-columns: minmax(0, 1fr); }
-  .nq-han { font-size: 19px; }
-  .nq-py { margin-left: 0; }
+  .nq-body { font-size: 19px; }
 }

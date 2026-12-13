@@ -204,8 +204,9 @@ def main():
         meta_file = src / f"audio{n}.json"
         meta = json.loads(meta_file.read_text(encoding="utf-8")) if meta_file.exists() else {}
         old = {ln["zh"]: ln for ln in meta.get("lines", [])}
-        lines = []
-        for zh in sentences(paragraphs):
+        lines, para = [], []
+        for p, zh in ((p, zh) for p, text in enumerate(paragraphs) for zh in sentences([text])):
+            para.append(p)  # giữ cách chia đoạn như trong file lời bài
             ln = dict(old.get(zh, {"zh": zh}))
             ln.setdefault("py", make_pinyin(zh))
             if "".join(w[0] for w in ln.get("words", [])) != "".join(re.findall(r"[一-鿿]", zh)):
@@ -227,7 +228,7 @@ def main():
                 break
         item = {"id": f"n{n}", "title": meta["title"] or f"Bài {n}", "level": meta["level"],
                 "audio": f"audio/nghe/{n}.mp3", "img": img,
-                "lines": [{k: ln[k] for k in ("zh", "py", "t", "words") if k in ln} for ln in lines]}
+                "lines": [{"p": p, **{k: ln[k] for k in ("zh", "py", "t", "words") if k in ln}} for p, ln in zip(para, lines)]}
         data.append(item)
         missing = sorted({w for ln in lines for w, _, v in ln["words"] if not v})
         if missing:
@@ -235,7 +236,7 @@ def main():
                         "(và dò lại pinyin)")
 
     head = ("/* HUYEN DIEU · dữ liệu mục \"Nghe tự luyện\". FILE TỰ SINH bằng tools/build_nghe.py, đừng sửa tay.\n"
-            "   words: [chữ, pinyin, nghĩa tiếng Việt] của từng từ trong câu (dùng cho tooltip). */\n")
+            "   p: số thứ tự đoạn. words: [chữ, pinyin, nghĩa tiếng Việt] của từng từ (tooltip, pinyin trên chữ). */\n")
     (ROOT / "nghe.js").write_text(head + "window.HD_NGHE = " + json.dumps(data, ensure_ascii=False, indent=1) + ";\n",
                                   encoding="utf-8", newline="\n")
     print(f"Đã ghi nghe.js: {len(data)} bài.")

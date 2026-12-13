@@ -52,17 +52,28 @@
     var out = "", i = 0;
     (l.words || []).forEach(function (w) {
       var at = l.zh.indexOf(w[0], i); if (at < 0) return;
-      out += esc(l.zh.slice(i, at)) + '<span class="nw" data-py="' + esc(w[1]) + '" data-vi="' + esc(w[2]) + '">' + esc(w[0]) + "</span>";
+      out += esc(l.zh.slice(i, at)) + '<span class="nw" data-w="' + esc(w[0]) + '" data-py="' + esc(w[1]) + '" data-vi="' + esc(w[2]) + '"><ruby>' + esc(w[0]) + "<rt>" + esc(w[1]) + "</rt></ruby></span>";
       i = at + w[0].length;
     });
     return out + esc(l.zh.slice(i));
   }
 
   /* ---------- tooltip ---------- */
+  function canHover() { return window.matchMedia("(hover: hover)").matches; }
   function hideTip() { tipFor = null; if (tip) tip.hidden = true; }
+  function makeTip() {
+    tip = document.createElement("div"); tip.className = "nq-tip"; tip.setAttribute("role", "tooltip");
+    tip.addEventListener("click", function (e) {
+      e.stopPropagation();
+      if (!e.target.closest(".nq-say") || !tipFor) return;
+      var sentence = tipFor.closest(".nq-s"); hideTip(); playLine(sentence);
+    });
+    document.body.appendChild(tip);
+  }
   function showTip(el) {
-    if (!tip) { tip = document.createElement("div"); tip.className = "nq-tip"; tip.setAttribute("role", "tooltip"); document.body.appendChild(tip); }
-    tip.innerHTML = '<b lang="zh-CN">' + esc(el.textContent) + '</b><span class="py">' + esc(el.getAttribute("data-py")) + "</span><span>" + esc(el.getAttribute("data-vi")) + "</span>";
+    if (!tip) makeTip();
+    tip.innerHTML = '<b lang="zh-CN">' + esc(el.getAttribute("data-w")) + '</b><span class="py">' + esc(el.getAttribute("data-py")) + "</span><span>" + esc(el.getAttribute("data-vi")) + "</span>" +
+      (!canHover() && CUR.lines[+el.closest(".nq-s").getAttribute("data-i")].t ? '<button type="button" class="nq-say">▶ Nghe câu này</button>' : "");
     tip.hidden = false; tipFor = el;
     var r = el.getBoundingClientRect(), vw = document.documentElement.clientWidth;
     var x = Math.max(8, Math.min(r.left + r.width / 2 - tip.offsetWidth / 2, vw - tip.offsetWidth - 8));
@@ -87,28 +98,32 @@
     a.addEventListener("pause", function () { if (a.paused) clearStop(); });
     a.addEventListener("error", function () { H.toast("Không tải được file nghe. Kiểm tra mạng rồi thử lại."); });
   }
+  /* Lời bài giữ nguyên đoạn văn; mỗi câu là một đoạn chữ liền, bấm vào để nghe lại. */
+  function passage(lines) {
+    var paras = [];
+    lines.forEach(function (l, i) {
+      (paras[l.p] || (paras[l.p] = [])).push('<span class="nq-s" data-i="' + i + '">' + words(l) + "</span>");
+    });
+    return paras.map(function (p) { return "<p>" + p.join("") + "</p>"; }).join("");
+  }
   function reveal() {
     var box = $(".nq-text");
     box.innerHTML = '<div class="nq-tools"><button type="button" class="lvtab" data-nq="allpy" aria-pressed="false">Pinyin cả bài</button></div>' +
-      '<p class="sub nq-hint">Bấm ▶ hoặc bấm vào câu để nghe lại. Rê chuột (trên điện thoại: chạm) vào từ để xem pinyin và nghĩa.</p><ol class="nq-lines">' +
-      CUR.lines.map(function (l, i) {
-        return '<li class="nq-line" data-i="' + i + '"><div class="nq-row">' + (l.t ? '<button type="button" class="nq-play" data-nq="line" aria-label="Nghe lại câu ' + (i + 1) + '">▶</button>' : "") +
-          '<p class="nq-han" lang="zh-CN">' + words(l) + '</p><button type="button" class="nq-pyb" data-nq="py" aria-pressed="false" aria-label="Pinyin câu ' + (i + 1) + '">pīn</button></div>' +
-          '<p class="nq-py" hidden>' + esc(l.py) + "</p></li>";
-      }).join("") + "</ol>";
+      '<p class="sub nq-hint">' + (canHover() ? "Bấm vào câu để nghe lại. Rê chuột vào từ để xem pinyin và nghĩa." : "Chạm vào từ để xem pinyin, nghĩa và nghe lại câu.") + "</p>" +
+      '<div class="nq-body" lang="zh-CN">' + passage(CUR.lines) + "</div>";
     box.hidden = false;
     $(".nq-reveal").hidden = true;
   }
 
-  function clearStop() { if (stopper) { clearInterval(stopper); stopper = null; } var on = $(".nq-line.playing"); if (on) on.classList.remove("playing"); }
-  function playLine(li) {
-    var l = CUR.lines[+li.getAttribute("data-i")], a = $(".nq-audio");
+  function clearStop() { if (stopper) { clearInterval(stopper); stopper = null; } var on = $(".nq-s.playing"); if (on) on.classList.remove("playing"); }
+  function playLine(el) {
+    var l = CUR.lines[+el.getAttribute("data-i")], a = $(".nq-audio");
     if (!l || !l.t || !a) return;
     clearStop();
     var go = function () {
       a.currentTime = l.t[0];
       var p = a.play(); if (p && p.catch) p.catch(function () { /* trình duyệt chặn phát: bỏ qua */ });
-      li.classList.add("playing");
+      el.classList.add("playing");
       stopper = setInterval(function () {
         if (!a.isConnected) return clearStop();
         if (a.currentTime >= l.t[1] || a.currentTime < l.t[0] - 0.5) { var past = a.currentTime >= l.t[1]; clearStop(); if (past) a.pause(); }
@@ -118,21 +133,20 @@
   }
 
   function toggle(btn, on) { btn.classList.toggle("on", on); btn.setAttribute("aria-pressed", on); }
-  function setPy(li, on) { li.querySelector(".nq-py").hidden = !on; toggle(li.querySelector(".nq-pyb"), on); }
 
   function onClick(e) {
     if (H.view() !== "nghe") return;
     var w = e.target.closest(".nw");
     if (w) {
       showTip(w); e.stopPropagation();
-      if (window.matchMedia("(hover: hover)").matches) playLine(w.closest(".nq-line"));
+      if (canHover()) playLine(w.closest(".nq-s"));
       return;
     }
     hideTip();
     var b = e.target.closest("[data-nq]");
     if (!b) {
-      var li = e.target.closest(".nq-line");
-      if (li && !String(window.getSelection())) playLine(li);
+      var sentence = e.target.closest(".nq-s");
+      if (sentence && !String(window.getSelection())) playLine(sentence);
       return;
     }
     var k = b.getAttribute("data-nq"), v = b.getAttribute("data-v");
@@ -149,11 +163,9 @@
       return;
     }
     if (k === "reveal") return reveal();
-    if (k === "line") return playLine(b.closest(".nq-line"));
-    if (k === "py") { var row = b.closest(".nq-line"); return setPy(row, row.querySelector(".nq-py").hidden); }
     if (k === "allpy") {
       var py = !b.classList.contains("on"); toggle(b, py);
-      H.app.querySelectorAll(".nq-line").forEach(function (x) { setPy(x, py); });
+      $(".nq-body").classList.toggle("show-py", py);
     }
   }
 
@@ -166,7 +178,7 @@
         QUERY = e.target.value; $(".nq-grid").innerHTML = cards();
       });
       H.app.addEventListener("mouseover", function (e) { var w = e.target.closest(".nw"); if (w) showTip(w); });
-      H.app.addEventListener("mouseout", function (e) { var w = e.target.closest(".nw"); if (w && w === tipFor) hideTip(); });
+      H.app.addEventListener("mouseout", function (e) { var w = e.target.closest(".nw"); if (w && w === tipFor && canHover()) hideTip(); });
       document.addEventListener("click", hideTip);
       window.addEventListener("scroll", hideTip, { passive: true });
       window.addEventListener("hashchange", function () { hideTip(); clearStop(); });
