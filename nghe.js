@@ -2893,8 +2893,8 @@ window.HD_NGHE = [
    },
    {
     "p": 0,
-    "zh": "小王又问：如果你的右耳朵也没有了呢？",
-    "py": "Xiǎo Wáng yòu wèn: rúguǒ nǐ de yòu ěrduo yě méiyǒu le ne?",
+    "zh": "小王又问：如果你的右耳朵也不见了呢？",
+    "py": "Xiǎo Wáng yòu wèn: rúguǒ nǐ de yòu ěrduo yě bújiàn le ne?",
     "t": [
      11.36,
      15.3
@@ -2946,9 +2946,9 @@ window.HD_NGHE = [
       "cũng"
      ],
      [
-      "没有",
-      "méiyǒu",
-      "không có"
+      "不见",
+      "bújiàn",
+      "mất, không còn nữa"
      ],
      [
       "了",
@@ -3031,8 +3031,8 @@ window.HD_NGHE = [
    },
    {
     "p": 0,
-    "zh": "小李说：因为我要戴眼镜才能看见。",
-    "py": "Xiǎo Lǐ shuō: yīnwèi wǒ yào dài yǎnjìng cái néng kànjiàn.",
+    "zh": "小李说：因为我需要戴眼镜才能看见。",
+    "py": "Xiǎo Lǐ shuō: yīnwèi wǒ xūyào dài yǎnjìng cái néng kànjiàn.",
     "t": [
      20.26,
      24.28
@@ -3059,9 +3059,9 @@ window.HD_NGHE = [
       "tôi, mình"
      ],
      [
-      "要",
-      "yào",
-      "phải, cần"
+      "需要",
+      "xūyào",
+      "cần"
      ],
      [
       "戴",
