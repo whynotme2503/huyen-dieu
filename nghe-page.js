@@ -86,7 +86,7 @@
     CUR = x;
     var on = !!heard()[x.id];
     H.app.innerHTML = '<div><a class="back" href="#nghe-tu-luyen">' + H.ICONS.back + 'Nghe tự luyện</a></div>' +
-      '<section class="card nq-card"><div class="eyebrow">HSK ' + esc(x.level) + '</div><h1 class="h1">' + esc(x.title) + "</h1>" +
+      '<section class="card nq-card"><div class="eyebrow">HSK ' + esc(x.level) + '</div><h1 class="h1">' + esc(x.title) + "</h1>" + (x.img ? '<img class="nq-hero" src="' + esc(x.img) + '" alt="">' : "") +
       '<audio class="nq-audio" controls preload="metadata" src="' + esc(x.audio) + '"></audio>' +
       '<div class="nq-speeds" role="group" aria-label="Tốc độ phát"><span class="sub">Tốc độ</span>' + SPEEDS.map(function (s) {
         return '<button type="button" class="lvtab' + (s === 1 ? " on" : "") + '" data-nq="speed" data-v="' + s + '" aria-pressed="' + (s === 1) + '">' + s + "x</button>";

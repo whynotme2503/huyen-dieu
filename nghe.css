@@ -15,6 +15,7 @@
 .nq-mark.on { background: var(--good-bg); border-color: var(--good); color: var(--good); }
 
 .nq-card { max-width: 760px; margin: 0 auto; }
+.nq-hero { display: block; width: 100%; max-width: 440px; aspect-ratio: 400 / 213; object-fit: cover; margin: 14px auto 0; border-radius: 16px; }
 .nq-audio { width: 100%; margin: 16px 0 10px; }
 .nq-speeds, .nq-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .nq-speeds .sub { margin: 0; }

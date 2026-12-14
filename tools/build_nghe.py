@@ -41,10 +41,15 @@ def find_source():
     sys.exit("Không thấy thư mục nguồn. Chạy: python tools/build_nghe.py <thư-mục>")
 
 
+def tidy(p):
+    """Bỏ khoảng trắng thừa sau dấu câu tiếng Trung."""
+    return re.sub(r"(?<=[，。！？、：；])\s+", "", p.strip())
+
+
 def read_text(src, n):
     txt = src / f"audio{n}.txt"
     if txt.exists():
-        return [p.strip() for p in txt.read_text(encoding="utf-8-sig").splitlines() if p.strip()]
+        return [tidy(p) for p in txt.read_text(encoding="utf-8-sig").splitlines() if p.strip()]
     docx = src / f"audio{n}.docx"
     if not docx.exists():
         return []
@@ -53,7 +58,7 @@ def read_text(src, n):
     for par in re.findall(r"<w:p[ >].*?</w:p>", xml, re.S):
         t = unescape("".join(re.findall(r"<w:t(?: [^>]*)?>([^<]*)</w:t>", par))).strip()
         if t:
-            out.append(t)
+            out.append(tidy(t))
     return out
 
 
@@ -164,6 +169,9 @@ def align(mp3, lines, title=""):
         if a.get("t") and b.get("t") and a["t"][1] > b["t"][0]:
             a["t"][1] = b["t"][0] = round((a["t"][1] + b["t"][0]) / 2, 2)
     snap(mp3, lines)
+    for a, b in zip(lines, lines[1:]):  # câu trước không được lấn sang câu sau
+        if a.get("t") and b.get("t") and a["t"][1] > b["t"][0]:
+            a["t"][1] = b["t"][0] = round((a["t"][1] + b["t"][0]) / 2, 2)
 
 
 def convert(mp3, dst):
