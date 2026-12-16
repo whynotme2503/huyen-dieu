@@ -66,7 +66,7 @@
   function task(t, key) {
     var st = ANS[key] || {};
     if (t.t === "choice") {
-      return '<div class="tb-task" id="tk-' + key + '">' + (t.pass ? '<div class="tb-pass tb-zh">' + esc(t.pass) + "</div>" : "") + '<div class="tb-tq' + (isZh(t.q.replace(/[（）()★：:]/g, "")) ? " tb-zh big" : "") + '">' + esc(t.q) + '</div><div class="tb-opts">' + t.opts.map(function (o, j) {
+      return '<div class="tb-task" id="tk-' + key + '">' + (t.pass ? '<div class="tb-pass tb-zh">' + esc(t.pass) + "</div>" : "") + (t.img ? '<img class="tb-timg" src="' + esc(t.img) + '" alt="" loading="lazy">' : "") /* [choice-img] tranh cho câu trắc nghiệm */ + '<div class="tb-tq' + (isZh(t.q.replace(/[（）()★：:]/g, "")) ? " tb-zh big" : "") + '">' + esc(t.q) + '</div><div class="tb-opts">' + t.opts.map(function (o, j) {
         var cls = st.pick === j ? (j === t.a ? " ok" : " bad") : (st.pick !== undefined && j === t.a ? " ok" : "");
         return '<button class="tb-opt' + cls + '" data-tb="pick" data-k="' + key + '" data-j="' + j + '"' + (st.pick !== undefined ? " disabled" : "") + '><span class="key">' + LET[j] + '</span><span class="' + (isZh(o.replace(/[a-zA-Z]/g, "")) ? "tb-zh" : "") + '">' + esc(o) + "</span></button>";
       }).join("") + "</div>" + (st.pick !== undefined ? '<div class="tb-fb ' + (st.pick === t.a ? "ok" : "bad") + '">' + (st.pick === t.a ? "Đúng rồi! " : "Chưa đúng. ") + esc(t.exp || "") + "</div>" : "") + "</div>";

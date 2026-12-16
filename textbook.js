@@ -21738,3 +21738,3038 @@ window.HD_TB = {
   ]
  }
 };
+
+/* HSK2 Bài 2, Bài 3 */
+window.HD_TB["2-2"] = {
+ "zh": "还是打车去北大吧",
+ "py": "Háishi dǎchē qù Běidà ba",
+ "vi": "Chúng ta vẫn nên gọi taxi đi Đại học Bắc Kinh nhé",
+ "texts": [
+  {
+   "title": "课文一",
+   "scene": {
+    "zh": "在宾馆前台，白家月和安妮向服务员咨询。",
+    "py": "Zài bīnguǎn qiántái, Bái Jiāyuè hé Ānnī xiàng fúwùyuán zīxún.",
+    "vi": "Ở quầy lễ tân khách sạn · Bạch Gia Nguyệt và Annie hỏi nhân viên"
+   },
+   "img": "img/tb/2-2-1.jpg",
+   "audio": "audio/tb/2-2-1.mp3",
+   "words": [
+    0,
+    7
+   ],
+   "listen": [
+    {
+     "q": "白家月和安妮想去哪儿？",
+     "opts": [
+      "饭店",
+      "车站",
+      "北京大学"
+     ],
+     "a": 2
+    },
+    {
+     "q": "白家月和安妮怎么去那儿？",
+     "opts": [
+      "开车",
+      "坐出租车",
+      "坐公交车"
+     ],
+     "a": 1
+    }
+   ],
+   "lines": [
+    {
+     "who": "白家月",
+     "zh": "请问，这儿有到北京大学的公交车吗？",
+     "py": "Qǐngwèn, zhèr yǒu dào Běijīng Dàxué de gōngjiāochē ma?",
+     "vi": "Xin hỏi, ở đây có xe buýt đến Đại học Bắc Kinh không?"
+    },
+    {
+     "who": "服务员",
+     "zh": "有，但车站有点儿远。",
+     "py": "Yǒu, dàn chēzhàn yǒudiǎnr yuǎn.",
+     "vi": "Có đấy, nhưng bến xe buýt hơi xa."
+    },
+    {
+     "who": "白家月",
+     "zh": "这儿好打车吗？",
+     "py": "Zhèr hǎo dǎchē ma?",
+     "vi": "Ở đây gọi taxi có dễ không?"
+    },
+    {
+     "who": "服务员",
+     "zh": "好打车。",
+     "py": "Hǎo dǎchē.",
+     "vi": "Dễ gọi."
+    },
+    {
+     "who": "白家月",
+     "zh": "谢谢。安妮，我们还是打车去吧。",
+     "py": "Xièxie. Ānnī, wǒmen háishi dǎchē qù ba.",
+     "vi": "Cảm ơn! Annie, chúng ta vẫn nên gọi taxi đi thôi."
+    },
+    {
+     "who": "安妮",
+     "zh": "好，没问题。",
+     "py": "Hǎo, méi wèntí.",
+     "vi": "Được, không vấn đề gì."
+    }
+   ],
+   "qs": [
+    [
+     "这儿有没有到北京大学的公交车？",
+     "有，但车站有点儿远。",
+     "Có, nhưng bến xe hơi xa."
+    ],
+    [
+     "她们为什么打车去北京大学？",
+     "因为车站有点儿远，这儿好打车。",
+     "Vì bến xe buýt hơi xa, ở đây lại dễ gọi taxi."
+    ]
+   ]
+  },
+  {
+   "title": "课文二",
+   "scene": {
+    "zh": "在北京大学，白家月和安妮在参观校园。",
+    "py": "Zài Běijīng Dàxué, Bái Jiāyuè hé Ānnī zài cānguān xiàoyuán.",
+    "vi": "Bạch Gia Nguyệt và Annie tham quan khuôn viên Đại học Bắc Kinh"
+   },
+   "img": "img/tb/2-2-2.jpg",
+   "audio": "audio/tb/2-2-2.mp3",
+   "words": [
+    7,
+    14
+   ],
+   "listen": [
+    {
+     "q": "北京大学有多少学生？",
+     "opts": [
+      "三千多",
+      "四万多",
+      "十万多"
+     ],
+     "a": 1
+    },
+    {
+     "q": "白家月想在北京大学做什么？",
+     "opts": [
+      "玩",
+      "学习",
+      "找教室"
+     ],
+     "a": 1
+    }
+   ],
+   "lines": [
+    {
+     "who": "白家月",
+     "zh": "学校里人真多啊！",
+     "py": "Xuéxiào li rén zhēn duō a!",
+     "vi": "Trường học đông người quá!"
+    },
+    {
+     "who": "安妮",
+     "zh": "是啊，北京大学有四万多名学生呢！",
+     "py": "Shì a, Běijīng Dàxué yǒu sì wàn duō míng xuésheng ne!",
+     "vi": "Đúng vậy, Đại học Bắc Kinh có hơn 40 000 sinh viên đấy!"
+    },
+    {
+     "who": "白家月",
+     "zh": "你是怎么知道的？",
+     "py": "Nǐ shì zěnme zhīdào de?",
+     "vi": "Làm sao bạn biết được thế?"
+    },
+    {
+     "who": "安妮",
+     "zh": "是网上说的，网上还说北京大学有三千多名外国学生。",
+     "py": "Shì wǎngshang shuō de, wǎngshang hái shuō Běijīng Dàxué yǒu sānqiān duō míng wàiguó xuésheng.",
+     "vi": "Là thông tin trên mạng nói vậy, trên mạng còn cho biết Đại học Bắc Kinh có hơn 3 000 sinh viên nước ngoài."
+    },
+    {
+     "who": "白家月",
+     "zh": "我也想来这儿学习。",
+     "py": "Wǒ yě xiǎng lái zhèr xuéxí.",
+     "vi": "Mình cũng muốn đến đây học tập."
+    },
+    {
+     "who": "安妮",
+     "zh": "那边就有一间教室，我们去看一下吧。",
+     "py": "Nàbiān jiù yǒu yì jiān jiàoshì, wǒmen qù kàn yíxià ba.",
+     "vi": "Đằng kia có một phòng học, chúng ta đến xem đi."
+    }
+   ],
+   "qs": [
+    [
+     "北京大学里人多不多？",
+     "很多，北京大学有四万多名学生。",
+     "Rất đông, Đại học Bắc Kinh có hơn 40 000 sinh viên."
+    ],
+    [
+     "北京大学有多少外国学生？安妮是怎么知道的？",
+     "有三千多名外国学生，是网上说的。",
+     "Có hơn 3 000 sinh viên nước ngoài; Annie biết là do trên mạng nói."
+    ]
+   ]
+  },
+  {
+   "title": "课文三",
+   "scene": {
+    "zh": "在北京大学，白家月和安妮在参观校园。",
+    "py": "Zài Běijīng Dàxué, Bái Jiāyuè hé Ānnī zài cānguān xiàoyuán.",
+    "vi": "Hai bạn nhìn thấy “rạp chiếu phim” trong trường"
+   },
+   "img": "img/tb/2-2-3.jpg",
+   "audio": "audio/tb/2-2-3.mp3",
+   "words": [
+    14,
+    16
+   ],
+   "listen": [
+    {
+     "q": "安妮说北京大学里有什么？",
+     "opts": [
+      "银行",
+      "电影院",
+      "公交车站"
+     ],
+     "a": 1
+    },
+    {
+     "q": "有的电影票还不到多少钱？",
+     "opts": [
+      "十块钱",
+      "二十块钱",
+      "三十块钱"
+     ],
+     "a": 1
+    }
+   ],
+   "lines": [
+    {
+     "who": "安妮",
+     "zh": "家月，你看，学校里有家电影院！",
+     "py": "Jiāyuè, nǐ kàn, xuéxiào li yǒu jiā diànyǐngyuàn!",
+     "vi": "Gia Nguyệt, bạn nhìn kìa, trong trường có rạp chiếu phim đấy!"
+    },
+    {
+     "who": "白家月",
+     "zh": "是啊，电影院还不小。",
+     "py": "Shì a, diànyǐngyuàn hái bù xiǎo.",
+     "vi": "Đúng rồi, rạp chiếu phim cũng không nhỏ."
+    },
+    {
+     "who": "安妮",
+     "zh": "他们卖的电影票也很便宜。",
+     "py": "Tāmen mài de diànyǐngpiào yě hěn piányi.",
+     "vi": "Họ bán vé xem phim cũng rất rẻ nhé."
+    },
+    {
+     "who": "白家月",
+     "zh": "天啊！有的还不到二十块钱。",
+     "py": "Tiān a! Yǒude hái bú dào èrshí kuài qián.",
+     "vi": "Trời, có loại vé còn không đến 20 đồng kìa."
+    },
+    {
+     "who": "安妮",
+     "zh": "那你想不想去看个电影？",
+     "py": "Nà nǐ xiǎng bu xiǎng qù kàn ge diànyǐng?",
+     "vi": "Thế bạn có muốn đi xem phim không?"
+    },
+    {
+     "who": "白家月",
+     "zh": "还是别看电影了，北京大学就很好看！",
+     "py": "Háishi bié kàn diànyǐng le, Běijīng Dàxué jiù hěn hǎokàn!",
+     "vi": "Thôi đừng xem phim nữa, Đại học Bắc Kinh đã rất đẹp rồi."
+    },
+    {
+     "note": "Ảnh trong sách thực chất là Giảng đường Kỷ niệm 100 năm của Đại học Bắc Kinh, đôi khi cũng được dùng để chiếu phim."
+    }
+   ],
+   "qs": [
+    [
+     "白家月和安妮觉得电影票贵不贵？",
+     "不贵，电影票很便宜，有的还不到二十块钱。",
+     "Không đắt, vé rất rẻ, có vé chưa đến 20 đồng."
+    ],
+    [
+     "白家月为什么不想去看电影？",
+     "因为她觉得北京大学就很好看。",
+     "Vì bạn ấy thấy chính Đại học Bắc Kinh đã rất đẹp rồi."
+    ]
+   ]
+  },
+  {
+   "title": "课文四",
+   "scene": {
+    "zh": "在北京大学门口，白家月给陈天中发信息。",
+    "py": "Zài Běijīng Dàxué ménkǒu, Bái Jiāyuè gěi Chén Tiānzhōng fā xìnxī.",
+    "vi": "Trước cổng Đại học Bắc Kinh, Bạch Gia Nguyệt nhắn tin cho Trần Thiên Trung"
+   },
+   "img": "img/tb/2-2-4.jpg",
+   "audio": "audio/tb/2-2-4.mp3",
+   "words": [
+    16,
+    17
+   ],
+   "prose": true,
+   "listen": [
+    {
+     "q": "北京大学有四万多名外国学生。（判断正误）",
+     "opts": [
+      "对",
+      "错"
+     ],
+     "a": 1
+    },
+    {
+     "q": "白家月和安妮现在要在北京大学看电影。（判断正误）",
+     "opts": [
+      "对",
+      "错"
+     ],
+     "a": 1
+    }
+   ],
+   "lines": [
+    {
+     "who": "",
+     "zh": "北京大学很大，有四万多名学生。",
+     "py": "Běijīng Dàxué hěn dà, yǒu sì wàn duō míng xuésheng.",
+     "vi": "Đại học Bắc Kinh rất lớn, có hơn 40 000 sinh viên."
+    },
+    {
+     "who": "",
+     "zh": "学校很漂亮，里边还有家电影院，电影票也不贵，",
+     "py": "Xuéxiào hěn piàoliang, lǐbian hái yǒu jiā diànyǐngyuàn, diànyǐngpiào yě bú guì,",
+     "vi": "Trường rất đẹp, trong trường còn có rạp chiếu phim, vé xem phim cũng không đắt,"
+    },
+    {
+     "who": "",
+     "zh": "我们有时间还想再过来看个电影。",
+     "py": "wǒmen yǒu shíjiān hái xiǎng zài guòlái kàn ge diànyǐng.",
+     "vi": "chúng mình vẫn muốn quay lại xem phim nếu có thời gian."
+    }
+   ],
+   "qs": [
+    [
+     "北京大学有多少名学生？",
+     "有四万多名学生。",
+     "Có hơn 40 000 sinh viên."
+    ],
+    [
+     "学校里边有什么？",
+     "有家电影院。",
+     "Có một rạp chiếu phim."
+    ],
+    [
+     "她们有时间还想做什么？",
+     "还想再过来看个电影。",
+     "Muốn quay lại xem phim."
+    ]
+   ]
+  }
+ ],
+ "words": [
+  {
+   "w": "公交车",
+   "py": "gōngjiāochē",
+   "mean": "xe buýt (danh từ)",
+   "lines": [
+    "Chiết tự: 公 = chung, công cộng; 交 = qua lại, giao nhau; 车 = xe. Xe chạy qua lại phục vụ chung → xe buýt.",
+    "坐公交车 zuò gōngjiāochē - đi xe buýt｜公交车站 gōngjiāo chēzhàn - bến xe buýt｜出租车 chūzūchē - taxi",
+    "这儿有到北京大学的公交车吗？",
+    "我坐公交车去学校。",
+    "Chú ý: Lượng từ của xe là 辆 liàng: 一辆公交车."
+   ]
+  },
+  {
+   "w": "但",
+   "py": "dàn",
+   "mean": "nhưng, nhưng mà (liên từ)",
+   "lines": [
+    "Chiết tự: 但 = 亻 (người) + 旦 (bình minh, gợi âm dàn).",
+    "但是 dànshì - nhưng mà｜虽然……但是…… suīrán… dànshì… - tuy… nhưng…",
+    "有，但车站有点儿远。",
+    "我想去，但今天没时间。",
+    "Chú ý: 但 đứng đầu vế sau, sau dấu phẩy. 但 = 但是, ngắn gọn hơn."
+   ]
+  },
+  {
+   "w": "车站",
+   "py": "chēzhàn",
+   "mean": "bến xe, nhà ga (danh từ)",
+   "lines": [
+    "Chiết tự: 车 (xe) + 站 (立 đứng + 占 gợi âm zhàn). Chỗ xe dừng, người đứng chờ → bến xe.",
+    "火车站 huǒchēzhàn - ga tàu hỏa｜公交车站 gōngjiāo chēzhàn - bến xe buýt｜站 zhàn - đứng; trạm",
+    "车站有点儿远。",
+    "车站就在学校前边。",
+    "Chú ý: 站 vừa là “đứng” (động từ) vừa là “trạm, ga” (danh từ)."
+   ]
+  },
+  {
+   "w": "远",
+   "py": "yuǎn",
+   "mean": "xa (tính từ)",
+   "lines": [
+    "Chiết tự: 远 = 辶 (bước đi) + 元 (âm đọc). Đường phải đi dài → xa.",
+    "很远 hěn yuǎn - rất xa｜离……远 lí… yuǎn - cách… xa｜远 ↔ 近 jìn - gần",
+    "车站有点儿远。",
+    "我家离学校不远。",
+    "Chú ý: 有点儿 + 远: hơi xa (ý chê, không vừa lòng)."
+   ]
+  },
+  {
+   "w": "打车",
+   "py": "dǎchē",
+   "mean": "gọi xe, đi taxi (động từ)",
+   "lines": [
+    "Chiết tự: 打 = 扌 (tay) + 丁 (âm đọc); 车 = xe. Giơ tay vẫy xe → gọi taxi.",
+    "打车去 dǎchē qù - đi bằng taxi｜好打车 hǎo dǎchē - dễ gọi xe｜打电话 dǎ diànhuà - gọi điện",
+    "这儿好打车吗？",
+    "太晚了，我们打车回家吧。",
+    "Chú ý: Trong 好打车, chữ 好 nghĩa là “dễ”, không phải “tốt”."
+   ]
+  },
+  {
+   "w": "还是",
+   "py": "háishi",
+   "mean": "vẫn nên, hay là… thì hơn (phó từ)",
+   "lines": [
+    "Chiết tự: 还 = 辶 (đi) + 不; 是 = 日 (mặt trời) + 一 + 龰. Cân đi nhắc lại rồi thì “cứ thế này là hơn”.",
+    "还是……吧 háishi… ba - hay là… đi｜还 hái - còn, vẫn｜或者 huòzhě - hoặc",
+    "我们还是打车去吧。",
+    "天太热了，还是在家休息吧。",
+    "Chú ý: 还是 còn có nghĩa “hay là” trong câu hỏi lựa chọn: 你喝茶还是喝水？"
+   ]
+  },
+  {
+   "w": "北京大学",
+   "py": "Běijīng Dàxué",
+   "mean": "Đại học Bắc Kinh (danh từ riêng)",
+   "lines": [
+    "Chiết tự: 北京 = kinh đô phía Bắc; 大学 = bậc học lớn (đại học). Gọi tắt là 北大 Běidà.",
+    "大学生 dàxuéshēng - sinh viên đại học｜北大 Běidà - Đại học Bắc Kinh｜中学 zhōngxué - trung học",
+    "我们去北京大学看看吧。",
+    "我哥哥在北京大学学习。",
+    "Chú ý: Tên bài dùng 北大, là cách gọi tắt của 北京大学."
+   ]
+  },
+  {
+   "w": "啊",
+   "py": "a",
+   "mean": "à, quá, nhé (trợ từ ngữ khí)",
+   "lines": [
+    "Chiết tự: 啊 = 口 (miệng) + 阿 (âm đọc). Tiếng thốt ra từ miệng → trợ từ cảm thán.",
+    "是啊 shì a - đúng vậy｜好啊 hǎo a - được thôi｜天啊 tiān a - trời ơi",
+    "学校里人真多啊！",
+    "今天天气真好啊！",
+    "Chú ý: 啊 đặt cuối câu, đọc nhẹ, làm câu nghe tự nhiên, có cảm xúc."
+   ]
+  },
+  {
+   "w": "万",
+   "py": "wàn",
+   "mean": "vạn, mười nghìn (số từ)",
+   "lines": [
+    "Chiết tự: 万 là dạng giản thể của 萬 (vốn vẽ con bọ cạp, mượn âm để chỉ số vạn).",
+    "一万 yí wàn - 10 000｜四万 sì wàn - 40 000｜十万 shí wàn - 100 000",
+    "北京大学有四万多名学生。",
+    "这个手机不到一万块钱。",
+    "Chú ý: Tiếng Trung đếm theo “vạn”: 40 000 = 四万, không nói 四十千."
+   ]
+  },
+  {
+   "w": "名",
+   "py": "míng",
+   "mean": "vị (lượng từ chỉ người); tên, thứ hạng (danh từ)",
+   "lines": [
+    "Chiết tự: 名 = 夕 (buổi tối) + 口 (miệng). Trời tối không thấy mặt, phải xưng tên → tên.",
+    "名字 míngzi - tên｜第一名 dì-yī míng - hạng nhất｜一名学生 yì míng xuésheng - một học sinh",
+    "有三千多名外国学生。",
+    "我们学校有五百名老师。",
+    "Chú ý: 名 là lượng từ trang trọng cho người có nghề, thân phận: 一名医生, 一名学生."
+   ]
+  },
+  {
+   "w": "网上",
+   "py": "wǎngshang",
+   "mean": "trên mạng (danh từ)",
+   "lines": [
+    "Chiết tự: 网 vẽ tấm lưới; 上 = trên. Trên “tấm lưới” → trên mạng.",
+    "上网 shàngwǎng - lên mạng｜网上买 wǎngshang mǎi - mua trên mạng｜网友 wǎngyǒu - bạn trên mạng",
+    "是网上说的。",
+    "我喜欢在网上买书。",
+    "Chú ý: 上网 (động từ: lên mạng) khác 网上 (nơi chốn: trên mạng)."
+   ]
+  },
+  {
+   "w": "外国",
+   "py": "wàiguó",
+   "mean": "nước ngoài (danh từ)",
+   "lines": [
+    "Chiết tự: 外 = 夕 + 卜 (bói vào buổi tối là việc ngoài lệ) → bên ngoài; 国 = 囗 (bờ cõi) + 玉 (ngọc) → đất nước.",
+    "外国人 wàiguórén - người nước ngoài｜外国学生 wàiguó xuésheng - du học sinh｜中国 Zhōngguó - Trung Quốc",
+    "北京大学有很多外国学生。",
+    "他有很多外国朋友。",
+    "Chú ý: 外国 đứng trước danh từ để bổ nghĩa: 外国电影 (phim nước ngoài)."
+   ]
+  },
+  {
+   "w": "间",
+   "py": "jiān",
+   "mean": "gian, phòng (lượng từ)",
+   "lines": [
+    "Chiết tự: 间 = 门 (cửa) + 日 (mặt trời). Ánh nắng lọt qua khe cửa → khoảng, gian.",
+    "一间教室 yì jiān jiàoshì - một phòng học｜房间 fángjiān - căn phòng｜时间 shíjiān - thời gian",
+    "那边就有一间教室。",
+    "我家有三间房间。",
+    "Chú ý: 间 là lượng từ cho phòng: 一间教室, 一间房间."
+   ]
+  },
+  {
+   "w": "教室",
+   "py": "jiàoshì",
+   "mean": "phòng học (danh từ)",
+   "lines": [
+    "Chiết tự: 教 = 孝 + 攵 (tay cầm roi dạy dỗ); 室 = 宀 (mái nhà) + 至 (đến). Ngôi phòng người ta đến để được dạy → phòng học.",
+    "教室里 jiàoshì li - trong phòng học｜上课 shàngkè - vào học｜办公室 bàngōngshì - văn phòng",
+    "我们去教室看一下吧。",
+    "教室里有二十多个学生。",
+    "Chú ý: 教 đọc jiào trong 教室, đọc jiāo khi là động từ “dạy” (教中文)."
+   ]
+  },
+  {
+   "w": "票",
+   "py": "piào",
+   "mean": "vé (danh từ)",
+   "lines": [
+    "Chiết tự: 票 = 覀 + 示 (bày cho thấy). Tờ giấy chìa ra cho người ta xem → vé.",
+    "电影票 diànyǐngpiào - vé xem phim｜车票 chēpiào - vé xe｜机票 jīpiào - vé máy bay",
+    "他们卖的电影票也很便宜。",
+    "请给我两张票。",
+    "Chú ý: Lượng từ của vé là 张 zhāng: 一张票."
+   ]
+  },
+  {
+   "w": "别",
+   "py": "bié",
+   "mean": "đừng (phó từ)",
+   "lines": [
+    "Chiết tự: 别 = 另 (tách riêng) + 刂 (dao). Dao tách ra → chia tay, khác; mượn dùng nghĩa “đừng”.",
+    "别去 bié qù - đừng đi｜别说话 bié shuōhuà - đừng nói chuyện｜别的 biéde - cái khác",
+    "还是别看电影了。",
+    "上课的时候别说话。",
+    "Chú ý: 别 + động từ = 不要 + động từ (đừng làm gì). 别……了: thôi đừng… nữa."
+   ]
+  },
+  {
+   "w": "过来",
+   "py": "guòlái",
+   "mean": "qua đây, đến đây (động từ)",
+   "lines": [
+    "Chiết tự: 过 = 辶 (bước đi) + 寸; 来 = đến. Bước qua để đến phía người nói → qua đây.",
+    "走过来 zǒu guòlái - đi lại đây｜过去 guòqù - đi qua đó｜回来 huílái - trở về",
+    "有时间还想再过来看个电影。",
+    "你明天过来吃饭吧。",
+    "Chú ý: 过来 là tiến về phía người nói; 过去 là đi ra xa người nói."
+   ]
+  }
+ ],
+ "grammar": [
+  {
+   "title": "固定格式 “还是……吧”",
+   "sub": "Hay là… đi · làm vậy thì hơn",
+   "intro": "“还是……吧” dùng để chọn hẳn một phương án sau khi cân nhắc, mang ý “làm thế này là tốt hơn”. 还是 đứng trước động từ, 吧 đứng cuối câu làm lời đề nghị nhẹ nhàng.",
+   "formula": [
+    "S",
+    "还是",
+    "V…",
+    "吧"
+   ],
+   "keys": [
+    1,
+    3
+   ],
+   "uses": [
+    [
+     "Tự quyết định",
+     "Sau khi cân nhắc, chọn một cách.",
+     "我们还是打车去吧。"
+    ],
+    [
+     "Khuyên người khác",
+     "",
+     "你第一次去北京，还是找个人接你吧。"
+    ],
+    [
+     "Khuyên đừng làm",
+     "还是别 + V + 了",
+     "还是别看电影了。"
+    ]
+   ],
+   "compare": [
+    [
+     "还是……吧",
+     "đã cân nhắc, chọn một phương án: 还是坐飞机去吧。"
+    ],
+    [
+     "A 还是 B？",
+     "câu hỏi lựa chọn “A hay B”: 你喝茶还是喝水？"
+    ],
+    [
+     "吧 đơn thuần",
+     "chỉ đề nghị, không có ý so sánh: 我们走吧。"
+    ]
+   ],
+   "ex": [
+    {
+     "zh": "我们还是打车去吧。",
+     "py": "Wǒmen háishi dǎchē qù ba.",
+     "vi": "Chúng ta vẫn nên gọi taxi đi thôi."
+    },
+    {
+     "zh": "那件衣服很好看，还是买那件吧。",
+     "py": "Nà jiàn yīfu hěn hǎokàn, háishi mǎi nà jiàn ba.",
+     "vi": "Cái áo đó rất đẹp, hay là mua cái đó đi."
+    },
+    {
+     "zh": "你第一次去北京，还是找个人接你吧。",
+     "py": "Nǐ dì-yī cì qù Běijīng, háishi zhǎo ge rén jiē nǐ ba.",
+     "vi": "Bạn lần đầu đến Bắc Kinh, hay là tìm người đón bạn đi."
+    }
+   ],
+   "tasks": [
+    {
+     "t": "open",
+     "q": "完成对话 · Hoàn thành hội thoại (bài trong sách)",
+     "items": [
+      [
+       "A：今天你怎么去公司？\nB：打车太贵了，________。",
+       "打车太贵了，我还是坐公交车去吧。"
+      ],
+      [
+       "A：不好意思，我今天太忙了，你________。\nB：好的，我们去找天中帮忙。",
+       "你还是找天中帮忙吧。"
+      ],
+      [
+       "A：明天有雨，我们________。\nB：好的，那就今天去。",
+       "我们还是今天去吧。"
+      ]
+     ]
+    },
+    {
+     "t": "choice",
+     "q": "外边太热了，我们 ____ 在家看电影吧。",
+     "opts": [
+      "还是",
+      "还有",
+      "已经"
+     ],
+     "a": 0,
+     "exp": "Chọn hẳn một phương án → 还是……吧."
+    },
+    {
+     "t": "choice",
+     "q": "Câu nào đúng?",
+     "opts": [
+      "我们打车还是去吧。",
+      "我们还是打车去吧。"
+     ],
+     "a": 1,
+     "exp": "还是 đứng trước cụm động từ."
+    },
+    {
+     "t": "order",
+     "q": "Sắp xếp thành câu đúng:",
+     "tok": [
+      "天太晚了",
+      "，",
+      "你",
+      "还是",
+      "别",
+      "去",
+      "了"
+     ],
+     "a": "天太晚了，你还是别去了"
+    },
+    {
+     "t": "order",
+     "q": "Sắp xếp thành câu đúng:",
+     "tok": [
+      "车站太远",
+      "，",
+      "我们",
+      "还是",
+      "打车",
+      "吧"
+     ],
+     "a": "车站太远，我们还是打车吧"
+    }
+   ],
+   "after": 0
+  },
+  {
+   "badge": "小语助力",
+   "title": "“好” + động từ · dễ làm",
+   "sub": "好打车 = dễ gọi xe",
+   "intro": "Trong 这儿好打车吗？, 好 không phải “tốt” mà là “dễ” (= 容易). Ngược lại là 不好 + V: khó làm.",
+   "uses": [
+    [
+     "好 + V",
+     "dễ…",
+     "这儿很好打车。"
+    ],
+    [
+     "不好 + V",
+     "khó…",
+     "这个汉字不好写。"
+    ]
+   ],
+   "after": 0
+  },
+  {
+   "title": "用 “多” 表达概数",
+   "sub": "Hơn… · số ước lượng (có lẻ)",
+   "intro": "多 đặt sau số từ hoặc sau lượng từ để nói “hơn…”. Số tròn chục, tròn trăm, tròn vạn (bội số của 10): 多 đứng ngay sau SỐ, trước lượng từ. Số không tròn chục: 多 đứng sau LƯỢNG TỪ.",
+   "formula": [
+    "số tròn chục",
+    "多",
+    "lượng từ",
+    "danh từ"
+   ],
+   "keys": [
+    1
+   ],
+   "uses": [
+    [
+     "Số tròn chục: số + 多 + lượng từ",
+     "Phần lẻ nhỏ hơn một chục.",
+     "教室里有二十多个学生。"
+    ],
+    [
+     "Số dưới 10: số + lượng từ + 多",
+     "Phần lẻ nhỏ hơn một đơn vị.",
+     "这两个苹果五块多钱。"
+    ],
+    [
+     "Tuổi",
+     "",
+     "我家的小狗三岁多了。"
+    ]
+   ],
+   "compare": [
+    [
+     "十多块钱",
+     "hơn mười đồng (11–19 đồng)"
+    ],
+    [
+     "十块多钱",
+     "mười đồng mấy (10 đồng và lẻ mấy hào)"
+    ]
+   ],
+   "ex": [
+    {
+     "zh": "北京大学有四万多名学生呢！",
+     "py": "Běijīng Dàxué yǒu sì wàn duō míng xuésheng ne!",
+     "vi": "Đại học Bắc Kinh có hơn 40 000 sinh viên đấy!"
+    },
+    {
+     "zh": "教室里有二十多个学生。",
+     "py": "Jiàoshì li yǒu èrshí duō ge xuésheng.",
+     "vi": "Trong lớp có hơn 20 học sinh."
+    },
+    {
+     "zh": "这两个苹果五块多钱。",
+     "py": "Zhè liǎng ge píngguǒ wǔ kuài duō qián.",
+     "vi": "Hai quả táo này hơn năm đồng."
+    }
+   ],
+   "tasks": [
+    {
+     "t": "open",
+     "q": "完成对话 · Hoàn thành hội thoại (bài trong sách)",
+     "items": [
+      [
+       "A：你这件衣服多少钱？\nB：________。",
+       "一百多块钱。"
+      ],
+      [
+       "A：家里还有苹果吗？\nB：还有________。",
+       "还有十多个。"
+      ],
+      [
+       "A：你家的小狗几岁了？\nB：________。",
+       "它三岁多了。"
+      ]
+     ]
+    },
+    {
+     "t": "choice",
+     "q": "“hơn 20 cái cốc” nói là:",
+     "opts": [
+      "二十多个杯子",
+      "二十个多杯子"
+     ],
+     "a": 0,
+     "exp": "20 là số tròn chục → 多 đứng sau số."
+    },
+    {
+     "t": "choice",
+     "q": "“hơn 5 đồng” (5 đồng mấy) nói là:",
+     "opts": [
+      "五多块钱",
+      "五块多钱"
+     ],
+     "a": 1,
+     "exp": "5 dưới 10 → 多 đứng sau lượng từ."
+    },
+    {
+     "t": "order",
+     "q": "Sắp xếp thành câu đúng:",
+     "tok": [
+      "我",
+      "有",
+      "三十多",
+      "本",
+      "中文书"
+     ],
+     "a": "我有三十多本中文书"
+    },
+    {
+     "t": "order",
+     "q": "Sắp xếp thành câu đúng:",
+     "tok": [
+      "这个",
+      "手机",
+      "两千多",
+      "块钱"
+     ],
+     "a": "这个手机两千多块钱"
+    }
+   ],
+   "after": 1
+  },
+  {
+   "title": "动词、主谓短语作定语",
+   "sub": "Cụm động từ / cụm chủ vị + 的 + danh từ",
+   "intro": "Trong tiếng Trung, phần bổ nghĩa luôn đứng TRƯỚC danh từ và nối bằng 的. Phần đó có thể là động từ, cụm động từ hoặc cả một cụm chủ vị (ai làm gì). Tiếng Việt thì ngược lại: danh từ đứng trước.",
+   "formula": [
+    "V / S + V",
+    "的",
+    "danh từ"
+   ],
+   "keys": [
+    0,
+    1
+   ],
+   "uses": [
+    [
+     "Cụm chủ vị + 的",
+     "cái mà ai đó…",
+     "这是朋友给我的杯子。"
+    ],
+    [
+     "Cụm động từ + 的",
+     "người / vật làm việc đó",
+     "现在学中文的学生很多。"
+    ],
+    [
+     "Hỏi người",
+     "",
+     "你认识那个唱歌的人吗？"
+    ]
+   ],
+   "compare": [
+    [
+     "他们卖的电影票",
+     "vé xem phim (mà) họ bán"
+    ],
+    [
+     "卖电影票的人",
+     "người bán vé xem phim"
+    ]
+   ],
+   "ex": [
+    {
+     "zh": "他们卖的电影票也很便宜。",
+     "py": "Tāmen mài de diànyǐngpiào yě hěn piányi.",
+     "vi": "Vé xem phim họ bán cũng rất rẻ."
+    },
+    {
+     "zh": "现在学中文的学生很多。",
+     "py": "Xiànzài xué Zhōngwén de xuésheng hěn duō.",
+     "vi": "Học sinh học tiếng Trung bây giờ rất nhiều."
+    },
+    {
+     "zh": "这是朋友给我的杯子。",
+     "py": "Zhè shì péngyou gěi wǒ de bēizi.",
+     "vi": "Đây là cái cốc bạn cho tôi."
+    }
+   ],
+   "tasks": [
+    {
+     "t": "open",
+     "q": "完成对话 · Hoàn thành hội thoại (bài trong sách)",
+     "items": [
+      [
+       "A：这是谁________的苹果？\nB：我买的，很好吃。",
+       "这是谁买的苹果？"
+      ],
+      [
+       "A：我觉得________很好看。\nB：你穿也好看，想不想买一件？",
+       "我觉得你穿的衣服很好看。"
+      ],
+      [
+       "A：________？\nB：很好吃，我很喜欢你做的菜。",
+       "我做的菜好吃吗？"
+      ]
+     ]
+    },
+    {
+     "t": "choice",
+     "q": "“quyển sách tôi mua” là:",
+     "opts": [
+      "书我买的",
+      "我买的书"
+     ],
+     "a": 1,
+     "exp": "Phần bổ nghĩa đứng trước danh từ."
+    },
+    {
+     "t": "choice",
+     "q": "唱歌 ____ 那个人是我姐姐。",
+     "opts": [
+      "的",
+      "得",
+      "了"
+     ],
+     "a": 0,
+     "exp": "Cụm động từ + 的 + danh từ."
+    },
+    {
+     "t": "order",
+     "q": "Sắp xếp thành câu đúng:",
+     "tok": [
+      "这是",
+      "我妈妈",
+      "做",
+      "的",
+      "菜"
+     ],
+     "a": "这是我妈妈做的菜"
+    },
+    {
+     "t": "order",
+     "q": "Sắp xếp thành câu đúng:",
+     "tok": [
+      "你",
+      "认识",
+      "那个",
+      "打电话",
+      "的",
+      "人",
+      "吗"
+     ],
+     "a": "你认识那个打电话的人吗"
+    }
+   ],
+   "after": 2
+  },
+  {
+   "badge": "小语助力",
+   "title": "“天啊” và “到”",
+   "sub": "Trời ơi! · đạt đến",
+   "intro": "天啊 dùng khi ngạc nhiên. Trong 还不到二十块钱, 到 nghĩa là “đạt đến”: 不到 + số = chưa tới, chưa đầy.",
+   "uses": [
+    [
+     "天啊！",
+     "biểu thị ngạc nhiên",
+     "天啊！人这么多！"
+    ],
+    [
+     "不到 + số",
+     "chưa đến…",
+     "有的还不到二十块钱。"
+    ]
+   ],
+   "after": 2
+  }
+ ],
+ "practice": [
+  {
+   "bank": [
+    "但",
+    "间",
+    "车站",
+    "打车",
+    "过来"
+   ],
+   "items": [
+    [
+     "你家太远了，我们是 ___ 过来的。",
+     "打车"
+    ],
+    [
+     "那是一 ___ 大教室，我们明天要去那儿上课。",
+     "间"
+    ],
+    [
+     "李文让我去接他的朋友，___ 我太忙了，没时间。",
+     "但"
+    ],
+    [
+     "A：请问，去北京大学的 ___ 在哪儿？\nB：就在前边，不远。",
+     "车站"
+    ],
+    [
+     "A：家月，我想请你 ___ 帮个忙，你有时间吗？\nB：不好意思，我在外边旅游呢。",
+     "过来"
+    ]
+   ]
+  },
+  {
+   "title": "短文填空 · Điền từ vào đoạn văn",
+   "bank": [
+    "远",
+    "还是",
+    "多",
+    "票",
+    "别",
+    "网上",
+    "外国",
+    "的"
+   ],
+   "passage": "今天我和安妮去北京大学。车站有点儿___，我们___打车去吧。___说北京大学有四万___名学生，有很多___学生。学校里他们卖___电影___很便宜，但我说：“___看电影了，北京大学就很好看！”",
+   "items": [
+    [
+     null,
+     "远"
+    ],
+    [
+     null,
+     "还是"
+    ],
+    [
+     null,
+     "网上"
+    ],
+    [
+     null,
+     "多"
+    ],
+    [
+     null,
+     "外国"
+    ],
+    [
+     null,
+     "的"
+    ],
+    [
+     null,
+     "票"
+    ],
+    [
+     null,
+     "别"
+    ]
+   ]
+  }
+ ],
+ "extra": [
+  {
+   "title": "热身 1 · Chọn từ ứng với tranh",
+   "sub": "Bài khởi động trong sách: mỗi tranh chọn một từ.",
+   "tasks": [
+    {
+     "t": "choice",
+     "q": "图一",
+     "opts": [
+      "票",
+      "教室",
+      "打车",
+      "公交车"
+     ],
+     "a": 3,
+     "exp": "",
+     "img": "img/tb/2-2-w1.jpg"
+    },
+    {
+     "t": "choice",
+     "q": "图二",
+     "opts": [
+      "票",
+      "教室",
+      "打车",
+      "公交车"
+     ],
+     "a": 2,
+     "exp": "",
+     "img": "img/tb/2-2-w2.jpg"
+    },
+    {
+     "t": "choice",
+     "q": "图三",
+     "opts": [
+      "票",
+      "教室",
+      "打车",
+      "公交车"
+     ],
+     "a": 1,
+     "exp": "",
+     "img": "img/tb/2-2-w3.jpg"
+    },
+    {
+     "t": "choice",
+     "q": "图四",
+     "opts": [
+      "票",
+      "教室",
+      "打车",
+      "公交车"
+     ],
+     "a": 0,
+     "exp": "",
+     "img": "img/tb/2-2-w4.jpg"
+    }
+   ]
+  },
+  {
+   "title": "热身 2 · 你更喜欢哪种方式？",
+   "sub": "Bài trong sách: trong mỗi tình huống bạn thích cách nào hơn? Trả lời bằng “我还是……吧”.",
+   "tasks": [
+    {
+     "t": "open",
+     "q": "说一说 · Nói về lựa chọn của bạn",
+     "items": [
+      [
+       "去旅游的时候：坐火车去 / 坐飞机去",
+       "去旅游的时候，我还是坐飞机去吧。"
+      ],
+      [
+       "很晚下班的时候：回家做饭 / 去饭店吃饭",
+       "很晚下班的时候，我还是去饭店吃饭吧。"
+      ],
+      [
+       "星期六的晚上：在家休息 / 去看电影",
+       "星期六的晚上，我还是在家休息吧。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "朗读课文四 · Đọc to rồi chọn đáp án",
+   "sub": "Bài trong sách (课文四).",
+   "tasks": [
+    {
+     "t": "choice",
+     "q": "北京大学怎么样？",
+     "opts": [
+      "人不多",
+      "很漂亮",
+      "东西很贵"
+     ],
+     "a": 1,
+     "exp": "学校很漂亮。"
+    },
+    {
+     "t": "choice",
+     "q": "白家月和安妮有时间还想再来北京大学做什么？",
+     "opts": [
+      "看学生",
+      "学中文",
+      "看电影"
+     ],
+     "a": 2,
+     "exp": "还想再过来看个电影。"
+    }
+   ]
+  },
+  {
+   "title": "看图说话 · Miêu tả tranh",
+   "sub": "Bài trong sách: dùng từ ngữ và ngữ pháp của bài để hoàn thành câu theo tranh.",
+   "tasks": [
+    {
+     "t": "open",
+     "q": "图一",
+     "items": [
+      [
+       "今天不忙，你________在家吃早饭吧。",
+       "今天不忙，你还是在家吃早饭吧。"
+      ]
+     ],
+     "img": "img/tb/2-2-q1.jpg"
+    },
+    {
+     "t": "open",
+     "q": "图二",
+     "items": [
+      [
+       "这件衣服________。",
+       "这件衣服两百多块钱。"
+      ]
+     ],
+     "img": "img/tb/2-2-q2.jpg"
+    },
+    {
+     "t": "open",
+     "q": "图三",
+     "items": [
+      [
+       "他在学习，我们________去找他玩了。",
+       "他在学习，我们还是别去找他玩了。"
+      ]
+     ],
+     "img": "img/tb/2-2-q3.jpg"
+    },
+    {
+     "t": "open",
+     "q": "图四",
+     "items": [
+      [
+       "新来的这个老师________岁。",
+       "新来的这个老师二十多岁。"
+      ]
+     ],
+     "img": "img/tb/2-2-q4.jpg"
+    }
+   ]
+  },
+  {
+   "title": "看图造句 · Đặt câu theo tranh",
+   "sub": "Bổ sung: mỗi tranh viết một câu, dùng từ cho sẵn.",
+   "tasks": [
+    {
+     "t": "open",
+     "q": "图一（公交车、车站、远）",
+     "items": [
+      [
+       "写一个句子：",
+       "公交车车站有点儿远。"
+      ]
+     ],
+     "img": "img/tb/2-2-w1.jpg"
+    },
+    {
+     "t": "open",
+     "q": "图二（还是、打车）",
+     "items": [
+      [
+       "写一个句子：",
+       "车站太远了，我们还是打车去吧。"
+      ]
+     ],
+     "img": "img/tb/2-2-w2.jpg"
+    },
+    {
+     "t": "open",
+     "q": "图三（间、教室、多）",
+     "items": [
+      [
+       "写一个句子：",
+       "这间教室里有很多桌子。／这是一间很大的教室。"
+      ]
+     ],
+     "img": "img/tb/2-2-w3.jpg"
+    },
+    {
+     "t": "open",
+     "q": "图四（卖、的、票）",
+     "items": [
+      [
+       "写一个句子：",
+       "他卖的电影票很便宜。"
+      ]
+     ],
+     "img": "img/tb/2-2-w4.jpg"
+    },
+    {
+     "t": "open",
+     "q": "图五（学校、漂亮、的）",
+     "items": [
+      [
+       "写一个句子：",
+       "我们参观的学校很漂亮。"
+      ]
+     ],
+     "img": "img/tb/2-2-4.jpg"
+    }
+   ]
+  },
+  {
+   "title": "语法专练 · Ôn ngữ pháp",
+   "sub": "Ôn 还是……吧, 多 (số ước lượng) và định ngữ với 的.",
+   "tasks": [
+    {
+     "t": "choice",
+     "q": "太晚了，你还是 ____ 回去了。",
+     "opts": [
+      "别",
+      "不",
+      "没"
+     ],
+     "a": 0,
+     "exp": "还是别……了: thôi đừng… nữa."
+    },
+    {
+     "t": "choice",
+     "q": "学校有三千 ____ 外国学生。",
+     "opts": [
+      "名多",
+      "多名",
+      "很多"
+     ],
+     "a": 1,
+     "exp": "Số tròn nghìn → số + 多 + lượng từ."
+    },
+    {
+     "t": "choice",
+     "q": "这本书十九块 ____ 钱。",
+     "opts": [
+      "很",
+      "多",
+      "几"
+     ],
+     "a": 1,
+     "exp": "19 không tròn chục → 多 đứng sau lượng từ."
+    },
+    {
+     "t": "choice",
+     "q": "Câu nào đúng?",
+     "opts": [
+      "他们卖的电影票很便宜。",
+      "电影票他们卖的很便宜很。",
+      "他们的卖电影票很便宜。"
+     ],
+     "a": 0,
+     "exp": "Cụm chủ vị + 的 + danh từ."
+    },
+    {
+     "t": "choice",
+     "q": "____！这儿的人真多！",
+     "opts": [
+      "天啊",
+      "好啊",
+      "对了"
+     ],
+     "a": 0,
+     "exp": "Ngạc nhiên → 天啊."
+    },
+    {
+     "t": "choice",
+     "q": "这儿很 ____ 打车，你等一下就有。",
+     "opts": [
+      "好",
+      "远",
+      "别"
+     ],
+     "a": 0,
+     "exp": "好 + V = dễ làm."
+    },
+    {
+     "t": "choice",
+     "q": "有的电影票还 ____ 二十块钱。",
+     "opts": [
+      "不到",
+      "没有到了",
+      "别到"
+     ],
+     "a": 0,
+     "exp": "不到 + số = chưa đến."
+    },
+    {
+     "t": "open",
+     "q": "改错 · Tìm lỗi sai và sửa lại",
+     "items": [
+      [
+       "我们打车还是去吧。",
+       "我们还是打车去吧。"
+      ],
+      [
+       "教室里有二十个多学生。",
+       "教室里有二十多个学生。"
+      ],
+      [
+       "这是买我的衣服。",
+       "这是我买的衣服。"
+      ],
+      [
+       "别还是看电影了。",
+       "还是别看电影了。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "连词成句 · Sắp xếp thành câu",
+   "sub": "",
+   "tasks": [
+    {
+     "t": "order",
+     "q": "Sắp xếp thành câu đúng:",
+     "tok": [
+      "这儿",
+      "有",
+      "到北京大学",
+      "的",
+      "公交车",
+      "吗"
+     ],
+     "a": "这儿有到北京大学的公交车吗"
+    },
+    {
+     "t": "order",
+     "q": "Sắp xếp thành câu đúng:",
+     "tok": [
+      "车站",
+      "有点儿",
+      "远"
+     ],
+     "a": "车站有点儿远"
+    },
+    {
+     "t": "order",
+     "q": "Sắp xếp thành câu đúng:",
+     "tok": [
+      "我",
+      "也",
+      "想",
+      "来这儿",
+      "学习"
+     ],
+     "a": "我也想来这儿学习"
+    },
+    {
+     "t": "order",
+     "q": "Sắp xếp thành câu đúng:",
+     "tok": [
+      "学校里",
+      "有",
+      "一家",
+      "电影院"
+     ],
+     "a": "学校里有一家电影院"
+    },
+    {
+     "t": "order",
+     "q": "Sắp xếp thành câu đúng:",
+     "tok": [
+      "他们",
+      "卖的",
+      "电影票",
+      "很",
+      "便宜"
+     ],
+     "a": "他们卖的电影票很便宜"
+    }
+   ]
+  },
+  {
+   "title": "阅读理解 · Đọc hiểu",
+   "sub": "",
+   "tasks": [
+    {
+     "t": "choice",
+     "q": "他们怎么去饭店？",
+     "opts": [
+      "坐公交车",
+      "打车",
+      "开车"
+     ],
+     "a": 1,
+     "exp": "“还是打车去吧”.",
+     "pass": "今天晚上我们去饭店吃饭。车站很远，天也很晚了，我们还是打车去吧。"
+    },
+    {
+     "t": "choice",
+     "q": "学校里的外国学生有多少？",
+     "opts": [
+      "两百个",
+      "两百多个",
+      "两千多个"
+     ],
+     "a": 1,
+     "exp": "有两百多名外国学生。",
+     "pass": "我们学校不太大，有两千多名学生，里边有两百多名外国学生。我的同学安娜就是外国人，她说她很喜欢这儿。"
+    },
+    {
+     "t": "choice",
+     "q": "“我”为什么不买那件衣服？",
+     "opts": [
+      "不好看",
+      "太贵了",
+      "太小了"
+     ],
+     "a": 1,
+     "exp": "三百多块钱，太贵了。",
+     "pass": "妈妈说那件红衣服很好看。我也觉得好看，但三百多块钱，太贵了，还是别买了。"
+    }
+   ]
+  },
+  {
+   "title": "翻译 · Dịch sang tiếng Trung",
+   "sub": "",
+   "tasks": [
+    {
+     "t": "open",
+     "q": "翻译",
+     "items": [
+      [
+       "Bến xe hơi xa, chúng ta vẫn nên gọi taxi thì hơn.",
+       "车站有点儿远，我们还是打车去吧。"
+      ],
+      [
+       "Trường chúng tôi có hơn 3 000 học sinh.",
+       "我们学校有三千多名学生。"
+      ],
+      [
+       "Cái áo này hơn 200 đồng.",
+       "这件衣服两百多块钱。"
+      ],
+      [
+       "Vé xem phim họ bán rất rẻ.",
+       "他们卖的电影票很便宜。"
+      ],
+      [
+       "Muộn quá rồi, thôi đừng đi nữa.",
+       "太晚了，还是别去了。"
+      ],
+      [
+       "Bạn biết người đang nói chuyện kia không?",
+       "你认识那个说话的人吗？"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "角色扮演 · Đóng vai hỏi đường",
+   "sub": "Hoạt động trên lớp trong sách: một người hỏi đường đến rạp phim 新新, một người trả lời (có bến xe buýt không, bến có xa không, đi mất bao lâu…).",
+   "tasks": [
+    {
+     "t": "open",
+     "q": "Viết đoạn hội thoại của bạn",
+     "items": [
+      [
+       "A：请问，这儿有到新新电影院的公交车吗？\nB：有，但车站有点儿远。\n……（viết tiếp）",
+       "A：请问，这儿有到新新电影院的公交车吗？\nB：有，但车站有点儿远。\nA：这儿好打车吗？\nB：好打车。\nA：打车去要多长时间？\nB：十多分钟。\nA：那我还是打车去吧。谢谢！\nB：不客气。"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+};
+window.HD_TB["2-3"] = {
+ "zh": "我想去西安旅游",
+ "py": "Wǒ xiǎng qù Xī'ān lǚyóu",
+ "vi": "Em muốn đi Tây An du lịch",
+ "texts": [
+  {
+   "title": "课文一",
+   "scene": {
+    "zh": "在家门口，刘明开门进到家里。",
+    "py": "Zài jiā ménkǒu, Liú Míng kāi mén jìndào jiā li.",
+    "vi": "Ở cửa nhà · Lưu Minh mở cửa đi vào trong nhà"
+   },
+   "img": "img/tb/2-3-1.jpg",
+   "audio": "audio/tb/2-3-1.mp3",
+   "words": [
+    0,
+    3
+   ],
+   "listen": [
+    {
+     "q": "刘明为什么回来晚了？",
+     "opts": [
+      "没做完工作",
+      "去外边吃饭",
+      "在公司休息"
+     ],
+     "a": 0
+    },
+    {
+     "q": "刘明现在要做什么？",
+     "opts": [
+      "吃饭",
+      "喝水",
+      "工作"
+     ],
+     "a": 1
+    }
+   ],
+   "lines": [
+    {
+     "who": "王一雪",
+     "zh": "今天回来这么晚啊！",
+     "py": "Jīntiān huílái zhème wǎn a!",
+     "vi": "Hôm nay anh về muộn thế!"
+    },
+    {
+     "who": "刘明",
+     "zh": "工作太多了，下班的时候没做完。",
+     "py": "Gōngzuò tài duō le, xiàbān de shíhou méi zuòwán.",
+     "vi": "Anh có nhiều việc quá, đến giờ tan làm mà vẫn chưa xong."
+    },
+    {
+     "who": "王一雪",
+     "zh": "菜都做好了，过来吃饭吧。",
+     "py": "Cài dōu zuòhǎo le, guòlái chīfàn ba.",
+     "vi": "Cơm nấu xong rồi. Anh ra ăn cơm nhé."
+    },
+    {
+     "who": "刘明",
+     "zh": "我想休息一下，喝杯水。",
+     "py": "Wǒ xiǎng xiūxi yíxià, hē bēi shuǐ.",
+     "vi": "Anh muốn nghỉ ngơi một lát, uống cốc nước đã."
+    },
+    {
+     "who": "王一雪",
+     "zh": "好的。",
+     "py": "Hǎo de.",
+     "vi": "Vâng ạ."
+    }
+   ],
+   "qs": [
+    [
+     "今天刘明的工作多不多？",
+     "很多，下班的时候没做完。",
+     "Rất nhiều, đến giờ tan làm vẫn chưa xong."
+    ],
+    [
+     "王一雪已经做好什么了？",
+     "她已经做好菜了。",
+     "Cô ấy đã nấu xong thức ăn rồi."
+    ]
+   ]
+  },
+  {
+   "title": "课文二",
+   "scene": {
+    "zh": "在客厅，刘明和王一雪在聊天儿。",
+    "py": "Zài kètīng, Liú Míng hé Wáng Yīxuě zài liáotiānr.",
+    "vi": "Trong phòng khách · Lưu Minh và Vương Nhất Tuyết đang trò chuyện"
+   },
+   "img": "img/tb/2-3-2.jpg",
+   "audio": "audio/tb/2-3-2.mp3",
+   "words": [
+    3,
+    5
+   ],
+   "listen": [
+    {
+     "q": "刘明想找时间做什么？",
+     "opts": [
+      "去吃饭",
+      "去旅游",
+      "买东西"
+     ],
+     "a": 1
+    },
+    {
+     "q": "刘明让王一雪做什么？",
+     "opts": [
+      "去买票",
+      "看一下时间",
+      "想想去哪儿玩"
+     ],
+     "a": 2
+    }
+   ],
+   "lines": [
+    {
+     "who": "刘明",
+     "zh": "我们找个时间去旅游，怎么样？",
+     "py": "Wǒmen zhǎo ge shíjiān qù lǚyóu, zěnmeyàng?",
+     "vi": "Chúng ta sắp xếp thời gian đi du lịch, em thấy thế nào?"
+    },
+    {
+     "who": "王一雪",
+     "zh": "好啊，我也很想一起出去玩。",
+     "py": "Hǎo a, wǒ yě hěn xiǎng yìqǐ chūqù wán.",
+     "vi": "Nhất trí! Em cũng rất muốn đi chơi cùng anh."
+    },
+    {
+     "who": "刘明",
+     "zh": "你想去哪儿？",
+     "py": "Nǐ xiǎng qù nǎr?",
+     "vi": "Em muốn đi đâu?"
+    },
+    {
+     "who": "王一雪",
+     "zh": "我还没想好呢。",
+     "py": "Wǒ hái méi xiǎnghǎo ne.",
+     "vi": "Em vẫn chưa nghĩ ra."
+    },
+    {
+     "who": "刘明",
+     "zh": "那你再想一想，你想好了，我来买票。",
+     "py": "Nà nǐ zài xiǎng yi xiǎng, nǐ xiǎnghǎo le, wǒ lái mǎi piào.",
+     "vi": "Vậy em cứ nghĩ thêm nhé. Khi nào em nghĩ xong, anh sẽ mua vé."
+    }
+   ],
+   "qs": [
+    [
+     "王一雪想好去哪儿了吗？",
+     "还没想好。",
+     "Vẫn chưa nghĩ ra."
+    ],
+    [
+     "谁来买票？",
+     "刘明来买票。",
+     "Lưu Minh sẽ mua vé."
+    ]
+   ]
+  },
+  {
+   "title": "课文三",
+   "scene": {
+    "zh": "在客厅，刘明和王一雪在聊天儿。",
+    "py": "Zài kètīng, Liú Míng hé Wáng Yīxuě zài liáotiānr.",
+    "vi": "Trong phòng khách · bàn chuyện đi Tây An (ảnh: tháp chuông Tây An)"
+   },
+   "img": "img/tb/2-3-3.jpg",
+   "audio": "audio/tb/2-3-3.mp3",
+   "words": [
+    5,
+    11
+   ],
+   "listen": [
+    {
+     "q": "刘明让王一雪做什么？",
+     "opts": [
+      "洗手",
+      "洗苹果",
+      "吃苹果"
+     ],
+     "a": 2
+    },
+    {
+     "q": "王一雪想去哪儿旅游？",
+     "opts": [
+      "西安",
+      "北京",
+      "上海"
+     ],
+     "a": 0
+    }
+   ],
+   "lines": [
+    {
+     "who": "刘明",
+     "zh": "吃个苹果吧，我都洗好了。",
+     "py": "Chī ge píngguǒ ba, wǒ dōu xǐhǎo le.",
+     "vi": "Ăn quả táo đi, anh đã rửa sạch rồi."
+    },
+    {
+     "who": "王一雪",
+     "zh": "好的。",
+     "py": "Hǎo de.",
+     "vi": "Vâng ạ."
+    },
+    {
+     "who": "刘明",
+     "zh": "就在桌子上，你自己拿。",
+     "py": "Jiù zài zhuōzi shang, nǐ zìjǐ ná.",
+     "vi": "Táo để trên bàn, em tự lấy nhé."
+    },
+    {
+     "who": "王一雪",
+     "zh": "我去洗洗手。对了，我们去西安旅游，怎么样？",
+     "py": "Wǒ qù xǐxi shǒu. Duì le, wǒmen qù Xī'ān lǚyóu, zěnmeyàng?",
+     "vi": "Em đi rửa tay đã. À đúng rồi, mình đi Tây An du lịch, anh thấy thế nào?"
+    },
+    {
+     "who": "刘明",
+     "zh": "为什么想去西安？",
+     "py": "Wèi shénme xiǎng qù Xī'ān?",
+     "vi": "Vì sao em muốn đi Tây An?"
+    },
+    {
+     "who": "王一雪",
+     "zh": "我看了看网上的介绍，这个时候去西安很不错！",
+     "py": "Wǒ kànle kàn wǎngshang de jièshào, zhège shíhou qù Xī'ān hěn búcuò!",
+     "vi": "Em có xem qua giới thiệu ở trên mạng. Thời điểm này đi Tây An rất tuyệt!"
+    }
+   ],
+   "qs": [
+    [
+     "苹果在哪儿？",
+     "就在桌子上。",
+     "Ở ngay trên bàn."
+    ],
+    [
+     "王一雪为什么想去西安旅游？",
+     "她看了网上的介绍，觉得这个时候去西安很不错。",
+     "Cô ấy xem giới thiệu trên mạng, thấy lúc này đi Tây An rất tuyệt."
+    ]
+   ]
+  },
+  {
+   "title": "课文四",
+   "scene": {
+    "zh": "在家里，王一雪给好朋友打电话。",
+    "py": "Zài jiā li, Wáng Yīxuě gěi hǎo péngyou dǎ diànhuà.",
+    "vi": "Ở nhà · Vương Nhất Tuyết gọi điện cho bạn thân"
+   },
+   "audio": "audio/tb/2-3-4.mp3",
+   "words": [
+    11,
+    15
+   ],
+   "prose": true,
+   "listen": [
+    {
+     "q": "刘明今天没去医院上班。（判断正误）",
+     "opts": [
+      "对",
+      "错"
+     ],
+     "a": 1
+    },
+    {
+     "q": "今天早上是刘明送孩子去学校的。（判断正误）",
+     "opts": [
+      "对",
+      "错"
+     ],
+     "a": 0
+    }
+   ],
+   "lines": [
+    {
+     "who": "",
+     "zh": "早上，刘明开车送孩子去学校，",
+     "py": "Zǎoshang, Liú Míng kāichē sòng háizi qù xuéxiào,",
+     "vi": "Buổi sáng, Lưu Minh lái xe đưa con đi đến trường,"
+    },
+    {
+     "who": "",
+     "zh": "送完孩子回家后，医院就来电话了，让他回去上班。",
+     "py": "sòngwán háizi huí jiā hòu, yīyuàn jiù lái diànhuà le, ràng tā huíqù shàngbān.",
+     "vi": "đưa con xong quay về nhà thì bệnh viện gọi điện đến, yêu cầu anh ấy quay về làm việc."
+    },
+    {
+     "who": "",
+     "zh": "我觉得他这个月每天都很累，真想让他休息休息。",
+     "py": "Wǒ juéde tā zhège yuè měi tiān dōu hěn lèi, zhēn xiǎng ràng tā xiūxi xiūxi.",
+     "vi": "Tôi cảm thấy tháng này ngày nào anh ấy cũng rất mệt, thật muốn anh ấy được nghỉ ngơi một chút."
+    }
+   ],
+   "qs": [
+    [
+     "刘明早上做什么了？",
+     "他开车送孩子去学校。",
+     "Anh ấy lái xe đưa con đến trường."
+    ],
+    [
+     "医院让刘明做什么？",
+     "让他回去上班。",
+     "Yêu cầu anh ấy quay lại làm việc."
+    ],
+    [
+     "王一雪想让刘明做什么？",
+     "想让他休息休息。",
+     "Muốn anh ấy được nghỉ ngơi."
+    ]
+   ]
+  }
+ ],
+ "words": [
+  {
+   "w": "回来",
+   "py": "huílái",
+   "mean": "trở về, quay lại (động từ)",
+   "lines": [
+    "Chiết tự: 回 vẽ vòng xoáy quay về; 来 = đến. Quay một vòng rồi đến phía người nói → về đây.",
+    "回来了 huílái le - về rồi｜回家 huí jiā - về nhà｜回去 huíqù - quay về đó",
+    "今天回来这么晚啊！",
+    "爸爸六点回来。",
+    "Chú ý: 回来 là về phía người nói; 回去 là rời người nói để về chỗ cũ."
+   ]
+  },
+  {
+   "w": "这么",
+   "py": "zhème",
+   "mean": "như vậy, thế này (đại từ)",
+   "lines": [
+    "Chiết tự: 这 = 辶 (đi) + 文; 么 là hậu tố đọc nhẹ. 这么 = theo kiểu “này”.",
+    "这么晚 zhème wǎn - muộn thế này｜这么多 zhème duō - nhiều thế｜那么 nàme - như thế kia",
+    "你怎么这么忙？",
+    "今天天气这么好啊！",
+    "Chú ý: 这么 + tính từ: nhấn mạnh mức độ (thế này, thế)."
+   ]
+  },
+  {
+   "w": "完",
+   "py": "wán",
+   "mean": "xong, hết (động từ)",
+   "lines": [
+    "Chiết tự: 完 = 宀 (mái nhà) + 元 (âm đọc). Nhà lợp xong mái là xong việc → hoàn thành.",
+    "做完 zuòwán - làm xong｜吃完 chīwán - ăn xong｜看完 kànwán - xem xong",
+    "下班的时候没做完。",
+    "我吃完饭了。",
+    "Chú ý: 完 hay làm bổ ngữ kết quả: V + 完. Phủ định: 没 + V + 完."
+   ]
+  },
+  {
+   "w": "一起",
+   "py": "yìqǐ",
+   "mean": "cùng nhau (phó từ)",
+   "lines": [
+    "Chiết tự: 一 = một; 起 = 走 (chạy) + 己. Cùng đứng dậy một lượt → cùng nhau.",
+    "一起去 yìqǐ qù - cùng đi｜和……一起 hé… yìqǐ - cùng với…｜起床 qǐchuáng - thức dậy",
+    "我也很想一起出去玩。",
+    "我和朋友一起学中文。",
+    "Chú ý: 一起 đứng trước động từ: 一起 + V."
+   ]
+  },
+  {
+   "w": "出去",
+   "py": "chūqù",
+   "mean": "đi ra ngoài (động từ)",
+   "lines": [
+    "Chiết tự: 出 vẽ bàn chân bước ra khỏi cửa hang; 去 = đi. Bước ra rồi đi xa người nói → đi ra ngoài.",
+    "出去玩 chūqù wán - đi chơi｜出来 chūlái - đi ra (đây)｜出租车 chūzūchē - taxi",
+    "我们一起出去玩吧。",
+    "妈妈出去买菜了。",
+    "Chú ý: 出去 đi ra xa người nói; 出来 đi ra phía người nói."
+   ]
+  },
+  {
+   "w": "洗",
+   "py": "xǐ",
+   "mean": "rửa, giặt (động từ)",
+   "lines": [
+    "Chiết tự: 洗 = 氵 (nước) + 先 (trước; gợi âm). Dùng nước làm sạch → rửa, giặt.",
+    "洗手 xǐ shǒu - rửa tay｜洗衣服 xǐ yīfu - giặt quần áo｜洗好 xǐhǎo - rửa xong",
+    "我去洗洗手。",
+    "苹果我都洗好了。",
+    "Chú ý: Một chữ 洗 dùng cho cả rửa, giặt, gội, tắm (洗澡 xǐzǎo)."
+   ]
+  },
+  {
+   "w": "自己",
+   "py": "zìjǐ",
+   "mean": "tự mình, bản thân (đại từ)",
+   "lines": [
+    "Chiết tự: 自 vẽ cái mũi (người Trung Quốc chỉ mũi khi nói “tôi”); 己 = bản thân.",
+    "你自己 nǐ zìjǐ - tự bạn｜自己做 zìjǐ zuò - tự làm｜自我介绍 zìwǒ jièshào - tự giới thiệu",
+    "你自己拿。",
+    "这是我自己做的菜。",
+    "Chú ý: 己 (jǐ, hở) khác 已 (yǐ, hở một nửa)."
+   ]
+  },
+  {
+   "w": "拿",
+   "py": "ná",
+   "mean": "cầm, lấy (động từ)",
+   "lines": [
+    "Chiết tự: 拿 = 合 (chụm lại) + 手 (tay). Chụm bàn tay lại → cầm, nắm.",
+    "拿着 názhe - đang cầm｜拿走 názǒu - lấy đi｜拿来 nálái - mang lại đây",
+    "就在桌子上，你自己拿。",
+    "请帮我拿一下。",
+    "Chú ý: 拿 là cầm bằng tay; 带 dài là mang theo người."
+   ]
+  },
+  {
+   "w": "手",
+   "py": "shǒu",
+   "mean": "tay (danh từ)",
+   "lines": [
+    "Chiết tự: 手 là chữ tượng hình: bàn tay xòe năm ngón. Khi làm bộ thủ viết thành 扌.",
+    "洗手 xǐ shǒu - rửa tay｜手机 shǒujī - điện thoại di động｜左手 zuǒshǒu - tay trái",
+    "吃饭以前要洗手。",
+    "他手里拿着一本书。",
+    "Chú ý: Nhiều chữ chỉ động tác tay có bộ 扌: 打、找、接、拿."
+   ]
+  },
+  {
+   "w": "为什么",
+   "py": "wèi shénme",
+   "mean": "tại sao, vì sao (đại từ)",
+   "lines": [
+    "Chiết tự: 为 = vì; 什么 = cái gì. “Vì cái gì” → tại sao.",
+    "因为 yīnwèi - bởi vì｜为什么不 wèi shénme bù - sao không｜怎么 zěnme - sao, thế nào",
+    "为什么想去西安？",
+    "你为什么没去上课？",
+    "Chú ý: Trả lời 为什么 thường dùng 因为…… Câu hỏi 为什么 không thêm 吗."
+   ]
+  },
+  {
+   "w": "不错",
+   "py": "búcuò",
+   "mean": "khá tốt, không tệ (tính từ)",
+   "lines": [
+    "Chiết tự: 不 = không; 错 = 钅 (kim loại) + 昔 (âm đọc) → sai. “Không sai” → khá ổn, hay.",
+    "很不错 hěn búcuò - rất khá｜错了 cuò le - sai rồi｜好看 hǎokàn - đẹp",
+    "这个时候去西安很不错！",
+    "这家饭店很不错。",
+    "Chú ý: 不错 là lời khen thật lòng nhưng nhẹ hơn 非常好."
+   ]
+  },
+  {
+   "w": "送",
+   "py": "sòng",
+   "mean": "đưa, tiễn; tặng (động từ)",
+   "lines": [
+    "Chiết tự: 送 = 辶 (đi) + 关. Đi cùng ai tới cổng ải → tiễn, đưa.",
+    "送孩子 sòng háizi - đưa con đi｜送给 sòng gěi - tặng cho｜送花 sòng huā - tặng hoa",
+    "刘明开车送孩子去学校。",
+    "朋友送给我一本书。",
+    "Chú ý: 送 (tiễn, đưa đi) ↔ 接 (đón)."
+   ]
+  },
+  {
+   "w": "回去",
+   "py": "huíqù",
+   "mean": "quay về, trở lại (động từ)",
+   "lines": [
+    "Chiết tự: 回 (quay về) + 去 (đi). Đi ngược về chỗ cũ, rời người nói → quay về đó.",
+    "回去上班 huíqù shàngbān - quay lại làm việc｜回国 huí guó - về nước｜回来 huílái - về đây",
+    "医院让他回去上班。",
+    "天晚了，我们回去吧。",
+    "Chú ý: Đang đứng ở công ty mà nói “về nhà” → 回去; đang ở nhà chờ → 回来."
+   ]
+  },
+  {
+   "w": "每",
+   "py": "měi",
+   "mean": "mỗi, hàng (đại từ)",
+   "lines": [
+    "Chiết tự: 每 vốn vẽ người mẹ (母) cài trâm; mượn âm để chỉ “mỗi”.",
+    "每天 měi tiān - mỗi ngày｜每个人 měi ge rén - mỗi người｜每年 měi nián - hằng năm",
+    "他这个月每天都很累。",
+    "我每个星期都去看爸爸妈妈。",
+    "Chú ý: 每 thường đi với 都: 每天都……"
+   ]
+  },
+  {
+   "w": "累",
+   "py": "lèi",
+   "mean": "mệt (tính từ)",
+   "lines": [
+    "Chiết tự: 累 = 田 (ruộng) + 糸 (sợi tơ). Làm ruộng, quay tơ cả ngày → mệt.",
+    "很累 hěn lèi - rất mệt｜累了 lèi le - mệt rồi｜忙 máng - bận",
+    "今天工作太多，我很累。",
+    "你累不累？",
+    "Chú ý: Đọc lèi là “mệt”; chữ này còn đọc lěi trong 积累 (tích lũy)."
+   ]
+  }
+ ],
+ "grammar": [
+  {
+   "title": "结果补语",
+   "sub": "Bổ ngữ kết quả · V + 好 / 完 / 晚 / 懂 / 会…",
+   "intro": "Một số động từ hoặc tính từ đứng ngay sau động từ để nói hành động đó đạt kết quả gì: 做好 (làm xong đâu vào đấy), 吃完 (ăn hết), 来晚 (đến muộn). Phủ định dùng 没 và bỏ 了.",
+   "formula": [
+    "S",
+    "V",
+    "kết quả",
+    "O",
+    "了"
+   ],
+   "keys": [
+    2
+   ],
+   "uses": [
+    [
+     "Khẳng định",
+     "V + kết quả + 了",
+     "我吃完饭了。"
+    ],
+    [
+     "Phủ định",
+     "没 + V + kết quả (bỏ 了)",
+     "我没吃完饭。"
+    ],
+    [
+     "Hỏi",
+     "……了吗？ / ……（了）没有？ / V 没 V + kết quả？",
+     "你学没学会？"
+    ]
+   ],
+   "compare": [
+    [
+     "吃饭了",
+     "đã ăn (chưa chắc đã xong)"
+    ],
+    [
+     "吃完饭了",
+     "đã ăn xong"
+    ],
+    [
+     "看书",
+     "đọc sách"
+    ],
+    [
+     "看懂了",
+     "đọc hiểu được"
+    ]
+   ],
+   "notes": [
+    [
+     "Phủ định không dùng 不 và không giữ 了:",
+     "我不吃完了",
+     "✗ → 我没吃完 ✓"
+    ]
+   ],
+   "ex": [
+    {
+     "zh": "菜都做好了。",
+     "py": "Cài dōu zuòhǎo le.",
+     "vi": "Thức ăn nấu xong cả rồi."
+    },
+    {
+     "zh": "小雪今天来晚了。",
+     "py": "Xiǎoxuě jīntiān láiwǎn le.",
+     "vi": "Hôm nay Tiểu Tuyết đến muộn."
+    },
+    {
+     "zh": "小雪没来晚。",
+     "py": "Xiǎoxuě méi láiwǎn.",
+     "vi": "Tiểu Tuyết không đến muộn."
+    },
+    {
+     "zh": "小雪来晚了没有？",
+     "py": "Xiǎoxuě láiwǎn le méiyǒu?",
+     "vi": "Tiểu Tuyết có đến muộn không?"
+    }
+   ],
+   "tasks": [
+    {
+     "t": "open",
+     "q": "完成对话 · Hoàn thành hội thoại (bài trong sách)",
+     "items": [
+      [
+       "A：小明，你________衣服没有？\nB：我穿好了。",
+       "小明，你穿好衣服没有？"
+      ],
+      [
+       "A：老师，我写完了。\nB：很好，这几个字都________了。（对）",
+       "这几个字都写对了。"
+      ],
+      [
+       "A：这本书你________？\nB：没看懂，我有很多问题。",
+       "这本书你看懂了吗？"
+      ]
+     ]
+    },
+    {
+     "t": "choice",
+     "q": "Câu nào đúng?",
+     "opts": [
+      "我没吃完了饭。",
+      "我没吃完饭。",
+      "我不吃完饭。"
+     ],
+     "a": 1,
+     "exp": "Phủ định: 没 + V + kết quả, không có 了."
+    },
+    {
+     "t": "choice",
+     "q": "老师说的话，你听 ____ 了吗？",
+     "opts": [
+      "懂",
+      "完好",
+      "晚"
+     ],
+     "a": 0,
+     "exp": "听懂 = nghe hiểu."
+    },
+    {
+     "t": "order",
+     "q": "Sắp xếp thành câu đúng:",
+     "tok": [
+      "菜",
+      "都",
+      "做好",
+      "了"
+     ],
+     "a": "菜都做好了"
+    },
+    {
+     "t": "order",
+     "q": "Sắp xếp thành câu đúng:",
+     "tok": [
+      "这本书",
+      "我",
+      "还",
+      "没",
+      "看完"
+     ],
+     "a": "这本书我还没看完"
+    }
+   ],
+   "after": 0
+  },
+  {
+   "title": "动词重叠（1）",
+   "sub": "Lặp động từ: làm một chút, làm thử",
+   "intro": "Động từ chỉ hành động (làm lặp đi lặp lại hoặc kéo dài được) có thể lặp lại để nói: làm trong thời gian ngắn, làm một ít, hoặc làm thử. Giọng nhẹ nhàng, thân mật, hay dùng khi nói.",
+   "formula": [
+    "1 âm tiết: A (一) A",
+    "2 âm tiết: ABAB",
+    "ly hợp: AAB"
+   ],
+   "keys": [
+    0,
+    1,
+    2
+   ],
+   "uses": [
+    [
+     "A（一）A",
+     "看看、想一想、听听",
+     "你再想一想。"
+    ],
+    [
+     "ABAB",
+     "休息休息、介绍介绍",
+     "现在想休息休息。"
+    ],
+    [
+     "AAB (từ ly hợp)",
+     "帮帮忙、洗洗手",
+     "你能过来帮帮忙吗？"
+    ]
+   ],
+   "compare": [
+    [
+     "我想休息。",
+     "muốn nghỉ"
+    ],
+    [
+     "我想休息休息。",
+     "muốn nghỉ một chút (nhẹ nhàng, tự nhiên)"
+    ]
+   ],
+   "notes": [
+    [
+     "Động từ đã lặp thì không thêm 一下 nữa:",
+     "看看一下",
+     "✗"
+    ]
+   ],
+   "ex": [
+    {
+     "zh": "那你再想一想，你想好了，我来买票。",
+     "py": "Nà nǐ zài xiǎng yi xiǎng, nǐ xiǎnghǎo le, wǒ lái mǎi piào.",
+     "vi": "Vậy em nghĩ thêm đi, nghĩ xong anh mua vé."
+    },
+    {
+     "zh": "我有点儿累，现在想休息休息。",
+     "py": "Wǒ yǒudiǎnr lèi, xiànzài xiǎng xiūxi xiūxi.",
+     "vi": "Tôi hơi mệt, giờ muốn nghỉ một chút."
+    },
+    {
+     "zh": "你能过来帮帮忙吗？",
+     "py": "Nǐ néng guòlái bāngbang máng ma?",
+     "vi": "Bạn qua giúp một tay được không?"
+    }
+   ],
+   "tasks": [
+    {
+     "t": "open",
+     "q": "完成对话 · Hoàn thành hội thoại (bài trong sách)",
+     "items": [
+      [
+       "A：家月，学校里有没有超市？\nB：我也不知道，你去________老师吧。",
+       "你去问问老师吧。"
+      ],
+      [
+       "A：那个人是谁？\nB：你不认识？那我给你________。",
+       "那我给你介绍介绍。"
+      ],
+      [
+       "A：他的歌真好听！\nB：是吗？让我________。",
+       "让我听听。"
+      ]
+     ]
+    },
+    {
+     "t": "choice",
+     "q": "休息 lặp lại là:",
+     "opts": [
+      "休休息息",
+      "休息休息"
+     ],
+     "a": 1,
+     "exp": "Từ hai âm tiết: ABAB."
+    },
+    {
+     "t": "choice",
+     "q": "帮忙 (từ ly hợp) lặp lại là:",
+     "opts": [
+      "帮忙帮忙",
+      "帮帮忙"
+     ],
+     "a": 1,
+     "exp": "Từ ly hợp: AAB."
+    },
+    {
+     "t": "order",
+     "q": "Sắp xếp thành câu đúng:",
+     "tok": [
+      "让",
+      "我",
+      "看看",
+      "你的",
+      "书"
+     ],
+     "a": "让我看看你的书"
+    },
+    {
+     "t": "order",
+     "q": "Sắp xếp thành câu đúng:",
+     "tok": [
+      "你",
+      "帮我",
+      "想",
+      "一",
+      "想"
+     ],
+     "a": "你帮我想一想"
+    }
+   ],
+   "after": 1
+  },
+  {
+   "title": "动词重叠（2）",
+   "sub": "Việc đã xảy ra: A了A · AB了一下 · A了AB",
+   "intro": "Khi việc đã xảy ra, động từ một âm tiết lặp thành A了A (看了看). Động từ hai âm tiết thường không lặp mà dùng AB了一下 (休息了一下). Từ ly hợp dùng A了AB (帮了帮忙).",
+   "formula": [
+    "A了A",
+    "AB了一下",
+    "A了AB"
+   ],
+   "keys": [
+    0,
+    1,
+    2
+   ],
+   "uses": [
+    [
+     "A了A",
+     "động từ 1 âm tiết",
+     "我看了看网上的介绍。"
+    ],
+    [
+     "AB了一下",
+     "động từ 2 âm tiết",
+     "我休息了一下。"
+    ],
+    [
+     "A了AB",
+     "từ ly hợp",
+     "他昨天来帮了帮忙。"
+    ]
+   ],
+   "compare": [
+    [
+     "看看",
+     "xem thử (chưa làm / đề nghị)"
+    ],
+    [
+     "看了看",
+     "đã xem qua"
+    ]
+   ],
+   "ex": [
+    {
+     "zh": "我看了看网上的介绍。",
+     "py": "Wǒ kànle kàn wǎngshang de jièshào.",
+     "vi": "Tôi đã xem qua giới thiệu trên mạng."
+    },
+    {
+     "zh": "我休息了一下，现在觉得不累了。",
+     "py": "Wǒ xiūxile yíxià, xiànzài juéde bú lèi le.",
+     "vi": "Tôi nghỉ một lát, giờ thấy không mệt nữa."
+    },
+    {
+     "zh": "他昨天来帮了帮忙。",
+     "py": "Tā zuótiān lái bāngle bāng máng.",
+     "vi": "Hôm qua anh ấy đến giúp một tay."
+    }
+   ],
+   "tasks": [
+    {
+     "t": "open",
+     "q": "完成对话 · Hoàn thành hội thoại (bài trong sách)",
+     "items": [
+      [
+       "A：昨天你在家吗？\nB：我有点儿事，________了一下。",
+       "我有点儿事，出去了一下。"
+      ],
+      [
+       "A：你的手机是不是在桌子上？\nB：我在桌子上________，但没有。",
+       "我在桌子上找了找，但没有。"
+      ],
+      [
+       "A：昨天下午你做什么了？\nB：我在房间________书，________字。",
+       "我在房间看了看书，写了写字。"
+      ]
+     ]
+    },
+    {
+     "t": "choice",
+     "q": "Đã nghỉ một lát:",
+     "opts": [
+      "我休息了休息一下。",
+      "我休息了一下。"
+     ],
+     "a": 1,
+     "exp": "Động từ hai âm tiết: AB了一下."
+    },
+    {
+     "t": "choice",
+     "q": "Đã xem qua:",
+     "opts": [
+      "看了看",
+      "看看了"
+     ],
+     "a": 0,
+     "exp": "A了A."
+    },
+    {
+     "t": "order",
+     "q": "Sắp xếp thành câu đúng:",
+     "tok": [
+      "我",
+      "看了看",
+      "网上",
+      "的",
+      "介绍"
+     ],
+     "a": "我看了看网上的介绍"
+    },
+    {
+     "t": "order",
+     "q": "Sắp xếp thành câu đúng:",
+     "tok": [
+      "他",
+      "想了想",
+      "，",
+      "说",
+      "好的"
+     ],
+     "a": "他想了想，说好的"
+    }
+   ],
+   "after": 2
+  },
+  {
+   "badge": "小语助力",
+   "title": "“对了”",
+   "sub": "À đúng rồi…",
+   "intro": "对了 dùng khi người nói chợt nhớ ra một việc khác hoặc muốn chuyển sang chủ đề mới.",
+   "uses": [
+    [
+     "Chợt nhớ ra",
+     "",
+     "对了，我们去西安旅游，怎么样？"
+    ],
+    [
+     "Chuyển chủ đề",
+     "",
+     "对了，明天你有时间吗？"
+    ]
+   ],
+   "after": 2
+  }
+ ],
+ "practice": [
+  {
+   "bank": [
+    "一起",
+    "送",
+    "回去",
+    "拿",
+    "累"
+   ],
+   "items": [
+    [
+     "已经下班了，你为什么还不 ___？",
+     "回去"
+    ],
+    [
+     "他每天早上都 ___ 女朋友去上班。",
+     "送"
+    ],
+    [
+     "爸爸 ___ 了一些水果给孩子们吃。",
+     "拿"
+    ],
+    [
+     "A：我昨天晚上没睡好，今天觉得很 ___。\nB：那你休息休息吧。",
+     "累"
+    ],
+    [
+     "A：你认识家月吗？\nB：认识啊，我们每天 ___ 坐公交车来学校。",
+     "一起"
+    ]
+   ]
+  },
+  {
+   "title": "短文填空 · Điền từ vào đoạn văn",
+   "bank": [
+    "这么",
+    "完",
+    "出去",
+    "自己",
+    "为什么",
+    "不错",
+    "每",
+    "洗"
+   ],
+   "passage": "今天刘明回来___晚，因为工作没做___。他___天都很忙。王一雪说：“我们___玩玩吧。”吃饭以前，她去___手，让刘明___拿苹果。刘明问她___想去西安，她说网上的介绍很___。",
+   "items": [
+    [
+     null,
+     "这么"
+    ],
+    [
+     null,
+     "完"
+    ],
+    [
+     null,
+     "每"
+    ],
+    [
+     null,
+     "出去"
+    ],
+    [
+     null,
+     "洗"
+    ],
+    [
+     null,
+     "自己"
+    ],
+    [
+     null,
+     "为什么"
+    ],
+    [
+     null,
+     "不错"
+    ]
+   ]
+  }
+ ],
+ "extra": [
+  {
+   "title": "热身 1 · Chọn từ ứng với tranh",
+   "sub": "Bài khởi động trong sách: mỗi tranh chọn một từ.",
+   "tasks": [
+    {
+     "t": "choice",
+     "q": "图一",
+     "opts": [
+      "洗",
+      "累",
+      "拿",
+      "不错"
+     ],
+     "a": 3,
+     "exp": "",
+     "img": "img/tb/2-3-w1.jpg"
+    },
+    {
+     "t": "choice",
+     "q": "图二",
+     "opts": [
+      "洗",
+      "累",
+      "拿",
+      "不错"
+     ],
+     "a": 0,
+     "exp": "",
+     "img": "img/tb/2-3-w2.jpg"
+    },
+    {
+     "t": "choice",
+     "q": "图三",
+     "opts": [
+      "洗",
+      "累",
+      "拿",
+      "不错"
+     ],
+     "a": 1,
+     "exp": "",
+     "img": "img/tb/2-3-w3.jpg"
+    },
+    {
+     "t": "choice",
+     "q": "图四",
+     "opts": [
+      "洗",
+      "累",
+      "拿",
+      "不错"
+     ],
+     "a": 2,
+     "exp": "",
+     "img": "img/tb/2-3-w4.jpg"
+    }
+   ]
+  },
+  {
+   "title": "热身 2 · 动词 + 名词",
+   "sub": "Bài trong sách: thêm danh từ thích hợp sau mỗi động từ.",
+   "tasks": [
+    {
+     "t": "open",
+     "q": "给动词加上合适的名词",
+     "items": [
+      [
+       "送______",
+       "送孩子／送花"
+      ],
+      [
+       "拿______",
+       "拿东西／拿书"
+      ],
+      [
+       "做______",
+       "做饭／做菜"
+      ],
+      [
+       "吃______",
+       "吃苹果／吃饭"
+      ],
+      [
+       "洗______",
+       "洗手／洗衣服"
+      ],
+      [
+       "看______",
+       "看电影／看书"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "朗读课文四 · Đọc to rồi chọn đáp án",
+   "sub": "Bài trong sách (课文四).",
+   "tasks": [
+    {
+     "t": "choice",
+     "q": "刘明是怎么送的孩子？",
+     "opts": [
+      "打车",
+      "开车",
+      "坐公交车"
+     ],
+     "a": 1,
+     "exp": "刘明开车送孩子去学校。"
+    },
+    {
+     "t": "choice",
+     "q": "医院来电话有什么事？",
+     "opts": [
+      "让刘明休息",
+      "让刘明去上班",
+      "让刘明去开车"
+     ],
+     "a": 1,
+     "exp": "让他回去上班。"
+    }
+   ]
+  },
+  {
+   "title": "看图说话 · Miêu tả tranh",
+   "sub": "Bài trong sách: dùng từ ngữ và ngữ pháp của bài để hoàn thành câu theo tranh.",
+   "tasks": [
+    {
+     "t": "open",
+     "q": "图一",
+     "items": [
+      [
+       "你吃苹果吗？我去给你________。",
+       "你吃苹果吗？我去给你洗洗。"
+      ]
+     ],
+     "img": "img/tb/2-3-q1.jpg"
+    },
+    {
+     "t": "open",
+     "q": "图二",
+     "items": [
+      [
+       "每天回家后他就想________。",
+       "每天回家后他就想休息休息。"
+      ]
+     ],
+     "img": "img/tb/2-3-q2.jpg"
+    },
+    {
+     "t": "open",
+     "q": "图三",
+     "items": [
+      [
+       "这本书她还没________。",
+       "这本书她还没看完。"
+      ]
+     ],
+     "img": "img/tb/2-3-q3.jpg"
+    },
+    {
+     "t": "open",
+     "q": "图四",
+     "items": [
+      [
+       "饭菜________，你们来吃饭吧。",
+       "饭菜做好了，你们来吃饭吧。"
+      ]
+     ],
+     "img": "img/tb/2-3-q4.jpg"
+    }
+   ]
+  },
+  {
+   "title": "看图造句 · Đặt câu theo tranh",
+   "sub": "Bổ sung: mỗi tranh viết một câu, dùng từ cho sẵn.",
+   "tasks": [
+    {
+     "t": "open",
+     "q": "图一（工作、不错）",
+     "items": [
+      [
+       "写一个句子：",
+       "他的工作做得很不错。／他觉得今天很不错。"
+      ]
+     ],
+     "img": "img/tb/2-3-w1.jpg"
+    },
+    {
+     "t": "open",
+     "q": "图二（洗、车）",
+     "items": [
+      [
+       "写一个句子：",
+       "他在洗车，车还没洗完。"
+      ]
+     ],
+     "img": "img/tb/2-3-w2.jpg"
+    },
+    {
+     "t": "open",
+     "q": "图三（累、休息休息）",
+     "items": [
+      [
+       "写一个句子：",
+       "她太累了，想休息休息。"
+      ]
+     ],
+     "img": "img/tb/2-3-w3.jpg"
+    },
+    {
+     "t": "open",
+     "q": "图四（拿、手）",
+     "items": [
+      [
+       "写一个句子：",
+       "她手里拿着一杯水。／请帮我拿一下这个杯子。"
+      ]
+     ],
+     "img": "img/tb/2-3-w4.jpg"
+    },
+    {
+     "t": "open",
+     "q": "图五（这么、晚、回来）",
+     "items": [
+      [
+       "写一个句子：",
+       "你今天怎么这么晚回来？"
+      ]
+     ],
+     "img": "img/tb/2-3-1.jpg"
+    },
+    {
+     "t": "open",
+     "q": "图六（一起、旅游）",
+     "items": [
+      [
+       "写一个句子：",
+       "他们想一起去旅游。"
+      ]
+     ],
+     "img": "img/tb/2-3-2.jpg"
+    }
+   ]
+  },
+  {
+   "title": "语法专练 · Ôn ngữ pháp",
+   "sub": "Ôn bổ ngữ kết quả và hai dạng lặp động từ.",
+   "tasks": [
+    {
+     "t": "choice",
+     "q": "我写 ____ 作业了，现在可以出去玩了。",
+     "opts": [
+      "完",
+      "懂",
+      "晚"
+     ],
+     "a": 0,
+     "exp": "写完 = viết xong."
+    },
+    {
+     "t": "choice",
+     "q": "对不起，我来 ____ 了。",
+     "opts": [
+      "完",
+      "晚",
+      "会"
+     ],
+     "a": 1,
+     "exp": "来晚 = đến muộn."
+    },
+    {
+     "t": "choice",
+     "q": "Câu nào đúng?",
+     "opts": [
+      "你看懂了没有？",
+      "你看懂没了有？",
+      "你没看懂了吗？"
+     ],
+     "a": 0,
+     "exp": "Hỏi: V + kết quả + 了没有."
+    },
+    {
+     "t": "choice",
+     "q": "A：你学 ____ 学会开车？　B：学会了。",
+     "opts": [
+      "不",
+      "没",
+      "吗"
+     ],
+     "a": 1,
+     "exp": "V + 没 + V + kết quả."
+    },
+    {
+     "t": "choice",
+     "q": "周末我喜欢在家看看书、____。",
+     "opts": [
+      "听听音乐",
+      "听一下了音乐",
+      "听听了音乐"
+     ],
+     "a": 0,
+     "exp": "Cùng dạng lặp A A."
+    },
+    {
+     "t": "choice",
+     "q": "昨天晚上我 ____ 电视就睡觉了。",
+     "opts": [
+      "看看",
+      "看了看"
+     ],
+     "a": 1,
+     "exp": "Việc đã xảy ra → A了A."
+    },
+    {
+     "t": "choice",
+     "q": "____，你明天有时间吗？（chợt nhớ ra）",
+     "opts": [
+      "对了",
+      "好的",
+      "天啊"
+     ],
+     "a": 0,
+     "exp": "Chuyển chủ đề → 对了."
+    },
+    {
+     "t": "open",
+     "q": "改错 · Tìm lỗi sai và sửa lại",
+     "items": [
+      [
+       "我没吃完了饭。",
+       "我没吃完饭。"
+      ],
+      [
+       "我们休休息息吧。",
+       "我们休息休息吧。"
+      ],
+      [
+       "让我看看一下。",
+       "让我看看。／让我看一下。"
+      ],
+      [
+       "为什么你想去西安吗？",
+       "你为什么想去西安？"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "连词成句 · Sắp xếp thành câu",
+   "sub": "",
+   "tasks": [
+    {
+     "t": "order",
+     "q": "Sắp xếp thành câu đúng:",
+     "tok": [
+      "今天",
+      "你",
+      "回来",
+      "这么",
+      "晚"
+     ],
+     "a": "今天你回来这么晚"
+    },
+    {
+     "t": "order",
+     "q": "Sắp xếp thành câu đúng:",
+     "tok": [
+      "我",
+      "想",
+      "休息",
+      "一下"
+     ],
+     "a": "我想休息一下"
+    },
+    {
+     "t": "order",
+     "q": "Sắp xếp thành câu đúng:",
+     "tok": [
+      "我们",
+      "一起",
+      "出去",
+      "玩"
+     ],
+     "a": "我们一起出去玩"
+    },
+    {
+     "t": "order",
+     "q": "Sắp xếp thành câu đúng:",
+     "tok": [
+      "苹果",
+      "我",
+      "都",
+      "洗好",
+      "了"
+     ],
+     "a": "苹果我都洗好了"
+    },
+    {
+     "t": "order",
+     "q": "Sắp xếp thành câu đúng:",
+     "tok": [
+      "他",
+      "开车",
+      "送",
+      "孩子",
+      "去学校"
+     ],
+     "a": "他开车送孩子去学校"
+    }
+   ]
+  },
+  {
+   "title": "阅读理解 · Đọc hiểu",
+   "sub": "",
+   "tasks": [
+    {
+     "t": "choice",
+     "q": "他为什么很晚回家？",
+     "opts": [
+      "去旅游了",
+      "工作没做完",
+      "去买菜了"
+     ],
+     "a": 1,
+     "exp": "工作没做完。",
+     "pass": "今天他的工作很多，下班的时候还没做完，晚上九点才回家。妈妈做的菜都不热了。"
+    },
+    {
+     "t": "choice",
+     "q": "他们打算什么时候去西安？",
+     "opts": [
+      "这个星期",
+      "下个月",
+      "明年"
+     ],
+     "a": 1,
+     "exp": "下个月一起去。",
+     "pass": "我和姐姐都想出去旅游。我们看了看网上的介绍，觉得西安很不错，想下个月一起去。票我来买。"
+    },
+    {
+     "t": "choice",
+     "q": "妈妈现在最想做什么？",
+     "opts": [
+      "做饭",
+      "洗衣服",
+      "休息休息"
+     ],
+     "a": 2,
+     "exp": "她很累，想休息一下。",
+     "pass": "妈妈每天很早起床，做早饭，送我去学校，然后去上班。她很累，现在最想休息休息。"
+    }
+   ]
+  },
+  {
+   "title": "翻译 · Dịch sang tiếng Trung",
+   "sub": "",
+   "tasks": [
+    {
+     "t": "open",
+     "q": "翻译",
+     "items": [
+      [
+       "Sao hôm nay bạn về muộn thế?",
+       "你今天怎么回来这么晚？"
+      ],
+      [
+       "Bài tập tôi vẫn chưa làm xong.",
+       "作业我还没做完。"
+      ],
+      [
+       "Cơm nấu xong rồi, qua ăn đi.",
+       "饭做好了，过来吃吧。"
+      ],
+      [
+       "Để tôi nghĩ một chút.",
+       "让我想一想。"
+      ],
+      [
+       "Tôi đã xem qua giới thiệu trên mạng.",
+       "我看了看网上的介绍。"
+      ],
+      [
+       "Ngày nào anh ấy cũng đưa con đi học.",
+       "他每天都送孩子去学校。"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "双人活动 · Hỏi đáp về chuyến du lịch",
+   "sub": "Hoạt động trên lớp trong sách: hỏi nhau có muốn đi du lịch không, đã nghĩ ra đi đâu chưa, vì sao chọn nơi đó.",
+   "tasks": [
+    {
+     "t": "open",
+     "q": "Viết đoạn hội thoại của bạn",
+     "items": [
+      [
+       "A：你想去旅游吗？\nB：我想去旅游。\n……（viết tiếp）",
+       "A：你想去旅游吗？\nB：我想去旅游。\nA：你想好去哪儿旅游了吗？\nB：想好了，我想去西安。\nA：为什么想去西安？\nB：我看了看网上的介绍，这个时候去西安很不错。\nA：那我们一起去吧！"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+};
