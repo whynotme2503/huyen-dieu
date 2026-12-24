@@ -132,13 +132,28 @@
   }
   /* Đáp án bắt đầu bằng "re:" là biểu thức chính quy, so với câu trả lời đã bỏ dấu câu/khoảng trắng (chữ thường).
      Dùng cho câu có nhiều cách trả lời đúng (thứ tự, chủ ngữ, câu dài/ngắn). */
+  /* Quy tắc chấm tương đương (chỉ NỚI thêm, không bao giờ làm câu đang đúng thành sai):
+     边/面 sau phương vị từ; 前/外/里 có hay không có 边/面; 这儿=这里, 那儿=那里=那边, 哪儿=哪里;
+     有点儿=有点, 一点儿=一点, 一会儿=一会, 好玩儿=好玩; 我妈妈=我的妈妈 (người thân, bạn bè);
+     很=非常; 看书=读书. Áp cho cả đáp án lẫn câu trả lời rồi mới so. Không áp cho đáp án "re:". */
+  function canon(s) {
+    return s.replace(/那里|那边/g, "那儿").replace(/这里/g, "这儿").replace(/哪里/g, "哪儿")
+      .replace(/([前后里外上下左右])面/g, "$1边").replace(/([前外里])边/g, "$1")
+      .replace(/(有点|一点|一会|好玩)儿/g, "$1")
+      .replace(/([我你他她])的(妈妈|爸爸|哥哥|姐姐|弟弟|妹妹|儿子|女儿|爷爷|奶奶|朋友|同学|老师|家人)/g, "$1$2")
+      .replace(/非常/g, "很").replace(/读书/g, "看书");
+  }
+  function okAns1(a, v, pre, nv, na0) {
+    if ((pre || [""]).some(function (p) { return nv === (p ? na0(p) : "") + na0(a); })) return true;
+    /* câu đọc hiểu: chấp nhận trả lời dài, có thêm chủ ngữ lấy từ chính câu hỏi (vd: Lan妈妈今年四十六岁) */
+    if (pre && PREQ) { var na = na0(a); if (na && nv.length > na.length && nv.slice(-na.length) === na) { var head = nv.slice(0, nv.length - na.length), okc = PREQ + "她他们的有是今年"; return head.split("").every(function (c) { return okc.indexOf(c) >= 0; }); } }
+    return false;
+  }
   function okAns(a, v, pre) {
     var nv = norm(v);
     if (/^re:/.test(a)) { try { return new RegExp("^(?:" + a.slice(3) + ")$").test(nv); } catch (e) { return false; } }
-    if ((pre || [""]).some(function (p) { return norm(p) + norm(a) === nv; })) return true;
-    /* câu đọc hiểu: chấp nhận trả lời dài, có thêm chủ ngữ lấy từ chính câu hỏi (vd: Lan妈妈今年四十六岁) */
-    if (pre && PREQ) { var na = norm(a); if (na && nv.length > na.length && nv.slice(-na.length) === na) { var head = nv.slice(0, nv.length - na.length), okc = PREQ + "她他们的有是今年"; return head.split("").every(function (c) { return okc.indexOf(c) >= 0; }); } }
-    return false;
+    if (okAns1(a, v, pre, nv, norm)) return true;
+    return okAns1(a, v, pre, canon(nv), function (x) { return canon(norm(x)); });
   }
   var PREQ = "";
   function multiCount(q, v) { var nv = norm(v), seen = {}, k = 0; q.valid.forEach(function (w) { if (!seen[w] && nv.indexOf(norm(w)) >= 0) { seen[w] = 1; k++; } }); return k; }
