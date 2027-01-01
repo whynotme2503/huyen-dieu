@@ -4,7 +4,7 @@
   var H, T = { tab: "overview", data: null, cls: "", range: 30, lesson: "", student: "", search: "", newCodes: null, err: "", busy: false, openAssign: {}, aCls: "", aStatus: "open", addCls: "", accCls: "", confirmCls: null, full: false };
   var SKILLS = { "listen-hanzi": "Nghe", "listen-pinyin": "Nghe", "dictation": "Nghe", "hanzi-pinyin": "Mặt chữ", "match": "Mặt chữ", "pinyin-hanzi": "Pinyin", "write": "Viết" };
   var SKILL_ORDER = ["Nghe", "Mặt chữ", "Pinyin", "Viết"];
-  var TABS = [["overview", "Tổng quan"], ["classes", "Lớp"], ["lessons", "Theo bài"], ["students", "Theo học sinh"], ["assign", "Bài tập"], ["accounts", "Tài khoản"], ["teachers", "Giáo viên"], ["guide", "Hướng dẫn"]];
+  var TABS = [["overview", "Tổng quan"], ["classes", "Lớp"], ["lessons", "Theo bài"], ["students", "Theo học sinh"], ["assign", "Bài tập"], ["accounts", "Tài khoản"], ["teachers", "Giáo viên"], ["tuhoc", "Web tự học"], ["guide", "Hướng dẫn"]];
   /* [VÁ GIÁO VIÊN THEO LỚP] chỉ quản trị viên (mã gốc) có tab Giáo viên và quyền toàn hệ thống; máy chủ vẫn tự kiểm lại mọi thao tác */
   function master() { return !T.data || T.data.master !== false; }
   function canMgmt() { return master(); }
@@ -325,11 +325,22 @@
   function shell() {
     var cl = classes(), scopeBn = master() ? "" : '<div class="demo-banner"><b>Giáo viên phụ trách:</b> ' + ((T.data.scope || []).length ? (T.data.scope || []).map(esc).join(", ") : "chưa được giao lớp nào, hãy nhờ quản trị viên") + ". Bạn chỉ thấy và chỉnh sửa các lớp này.</div>", banner = scopeBn + (H.api.demo ? '<div class="demo-banner"><b>Chế độ thử:</b> đây là dữ liệu mẫu trong trình duyệt, chưa kết nối Google Sheet. Xem tab Hướng dẫn để kết nối thật.</div>' : "");
     var filters = '<div class="t-filters"><label>Lớp<select class="t-input" id="f-cls"><option value="">Tất cả lớp</option>' + cl.map(function (c) { return '<option value="' + esc(c) + '"' + (c === T.cls ? " selected" : "") + ">" + esc(c) + "</option>"; }).join("") + '</select></label><label>Thời gian<select class="t-input" id="f-range">' + [[7, "7 ngày"], [30, "30 ngày"], [0, "Tất cả"]].map(function (o) { return '<option value="' + o[0] + '"' + (o[0] === T.range ? " selected" : "") + ">" + o[1] + "</option>"; }).join("") + '</select></label><button class="btn ghost small" data-ta="reload">Tải lại dữ liệu</button></div>';
-    var tabs = '<div class="t-tabs" role="tablist">' + TABS.filter(function (t) { return t[0] !== "teachers" || master(); }).map(function (t) { return '<button role="tab" class="t-tab' + (t[0] === T.tab ? " on" : "") + '" data-ta="tab" data-v="' + t[0] + '">' + t[1] + "</button>"; }).join("") + "</div>";
-    var body = ({ overview: tabOverview, classes: tabClasses, lessons: tabLessons, students: tabStudents, assign: tabAssign, accounts: tabAccounts, teachers: tabTeachers, guide: tabGuide })[T.tab || "overview"]();
-    return banner + '<div class="t-head"><h1 class="h1">Bảng giáo viên</h1><p class="sub">Kết quả học tập của lớp, được ghi tự động vào Google Sheet.</p></div>' + tabs + (T.tab === "guide" || T.tab === "teachers" || T.tab === "accounts" || T.tab === "assign" || T.tab === "classes" ? "" : filters) + '<div class="t-body">' + body + "</div>";
+    var tabs = '<div class="t-tabs" role="tablist">' + TABS.filter(function (t) { return (t[0] !== "teachers" && t[0] !== "tuhoc") || master(); }).map(function (t) { return '<button role="tab" class="t-tab' + (t[0] === T.tab ? " on" : "") + '" data-ta="tab" data-v="' + t[0] + '">' + t[1] + "</button>"; }).join("") + "</div>";
+    var body = ({ overview: tabOverview, classes: tabClasses, lessons: tabLessons, students: tabStudents, assign: tabAssign, accounts: tabAccounts, teachers: tabTeachers, tuhoc: tabTuHoc, guide: tabGuide })[T.tab || "overview"]();
+    return banner + '<div class="t-head"><h1 class="h1">Bảng giáo viên</h1><p class="sub">Kết quả học tập của lớp, được ghi tự động vào Google Sheet.</p></div>' + tabs + (T.tab === "guide" || T.tab === "tuhoc" || T.tab === "teachers" || T.tab === "accounts" || T.tab === "assign" || T.tab === "classes" ? "" : filters) + '<div class="t-body">' + body + "</div>";
   }
-  function paint() { H.app.innerHTML = shell(); }
+  /* [WEB TỰ HỌC] mục quản lý riêng cho web Tự học HSK, toàn bộ nội dung nằm trong tuhoc.js */
+  function tabTuHoc() { return '<div id="th-root"><div class="card t-card"><p class="t-empty">Đang tải…</p></div></div>'; }
+  function mountTuHoc() {
+    var el = document.getElementById("th-root"); if (!el) return;
+    if (window.HD_TUHOC) return window.HD_TUHOC.mount(el, H, T.data);
+    if (T.thLoad) return; T.thLoad = true;
+    var s = document.createElement("script"); s.src = "tuhoc.js";
+    s.onload = function () { T.thLoad = false; mountTuHoc(); };
+    s.onerror = function () { T.thLoad = false; s.remove(); var e = document.getElementById("th-root"); if (e) e.innerHTML = '<div class="card t-card"><p class="t-empty">Không tải được mục này. Kiểm tra mạng rồi bấm lại tab Web tự học.</p></div>'; };
+    document.head.appendChild(s);
+  }
+  function paint() { H.app.innerHTML = shell(); if (T.tab === "tuhoc") mountTuHoc(); }
   function load(force) {
     if (T.data && !force) return paint();
     H.app.innerHTML = '<div class="card t-card"><p class="t-empty">Đang tải dữ liệu…</p></div>';
